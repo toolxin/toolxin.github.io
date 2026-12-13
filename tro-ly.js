@@ -11,6 +11,15 @@
   var SP = "Bộ Skill Video Tiếng Việt";
   // Máy bán hàng tự động (Cloudflare Worker + payOS). Để trống = chuyển khoản tay như cũ.
   var MAY = "";
+  // Báo tin khách về Telegram của Tool Xịn (qua máy bán Cloudflare). Để trống = tắt.
+  var BAO = "https://toolxin-ban.toolxin.workers.dev";
+  function bao(loai, noi, lh, ma) {
+    if (!BAO) return;
+    try {
+      fetch(BAO + "/bao", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ loai: loai, noi: noi || "", lh: lh || "", ma: ma || "" }), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
 
   var css = [
     ".tl-nut{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:none;padding:0;font:inherit}",
@@ -164,7 +173,7 @@
       if (d > diem) { diem = d; tot = Y[i]; }
     }
     if (tot) return tot;
-    return { t: "Câu này Bíp chưa trả lời được. Bạn thử chọn một nút bên dưới, hoặc để lại Zalo hay email để Tool Xịn trả lời bạn.", hoiLai: true,
+    return { t: "Câu này Bíp chưa trả lời được. Bạn thử chọn một nút bên dưới, hoặc để lại Zalo hay email để Tool Xịn trả lời bạn.", hoiLai: true, khongBiet: true,
       goi: ["Có những bộ nào?", "Giá bao nhiêu?", "Cần máy gì?"] };
   }
 
@@ -317,6 +326,7 @@
     if (MAY) { datTuDong(); return; }
     don.ma = maDon();
     luuDon("ĐƠN " + don.ma + " | " + SP + " | " + GIA + "đ").catch(function () {});
+    bao("don", SP + " · " + GIA.toLocaleString("vi-VN") + "đ · chờ chuyển khoản · GitHub: " + gh, don.lh, don.ma);
     them("Đơn của bạn: " + SP + "\nGiá: " + GIA.toLocaleString("vi-VN") + "đ (giá gốc " + GIA_GOC.toLocaleString("vi-VN") + "đ)\nMã đơn: " + don.ma, "bip");
     setTimeout(hienQR, 400);
   }
@@ -381,6 +391,7 @@
       don.lh = cau.slice(0, 120);
       if (don.hoi) {
         buoc = null;
+        bao("lienhe", don.hoi, don.lh);
         luuDon("HỎI | " + don.hoi).then(function () { them("Xong! Tool Xịn sẽ trả lời bạn qua " + don.lh + " sớm nhất.", "bip"); })
           .catch(function () { them("Mạng đang lỗi, bạn thử gửi lại giúp Bíp nhé.", "bip"); });
         return;
@@ -406,6 +417,7 @@
       if (r.hoiLai) l.push([r.hoiLaiChu || "Để lại liên hệ", function () { batDauDat(cau.slice(0, 200)); }]);
       them(r.t, "bip", l);
       if (r.goi) datGoi(r.goi);
+      if (r.khongBiet) bao("hoi", cau);
     }, Math.min(1400, 450 + r.t.length * 4));
   }
 
@@ -437,7 +449,7 @@
     nut.setAttribute("aria-expanded", "true");
     if (!daMo) {
       daMo = true;
-      them("Chào bạn, mình là Bíp của Tool Xịn! Mình trả lời nhanh về bộ skill, giá, cách mua và các kênh của Tool Xịn. Bạn muốn hỏi gì?", "bip");
+      them("Chào bạn, mình là Bíp của Tool Xịn! Mình trả lời nhanh về bộ skill, giá, cách mua và các kênh của Tool Xịn. Bạn muốn hỏi gì?\n(Câu Bíp chưa trả lời được sẽ được chuyển tới Tool Xịn.)", "bip");
     }
     if (window.innerWidth >= 640) o.focus();
   }
