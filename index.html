@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tool Xịn · Link</title>
-<meta name="claude:search" content="Trang giới thiệu chính thức của kênh Tool Xịn và Tool Xịn News, nền xanh đêm hiện đại với robot Bíp đi qua đi lại. Có lưới nút sang YouTube, TikTok, Facebook, Shorts, và các phần giới thiệu kênh, cam kết nội dung, bản tin công nghệ. Giống Linktree kết hợp trang giới thiệu thương hiệu.">
+<meta name="claude:search" content="Trang giới thiệu chính thức của kênh Tool Xịn và Tool Xịn News, nền xanh đêm hiện đại với robot Bíp đi qua đi lại. Có lưới nút sang YouTube, TikTok, Facebook, Shorts, thư viện công cụ AI đã review chia theo nhóm có tìm kiếm, và các phần giới thiệu kênh, cam kết nội dung, bản tin công nghệ. Giống Linktree kết hợp trang giới thiệu thương hiệu.">
 <meta name="description" content="Tool Xịn: thử thật các công cụ AI, nói thật, có link. Tool Xịn News: bản tin AI, công nghệ, khoa học bằng ảnh, có nguồn.">
 <meta name="theme-color" content="#0F1233">
 <meta property="og:title" content="Tool Xịn · Thử thật · Nói thật · Có link">
@@ -101,6 +101,23 @@ h2{font-size:clamp(26px,4.4vw,38px);line-height:1.12;font-weight:800;letter-spac
 .k.lon svg{width:48px;height:48px}
 .k.lon b{font-size:19px}
 @media(min-width:860px){.k.lon{grid-column:span 1;grid-row:span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end}.k.lon svg{width:64px;height:64px;margin-bottom:auto}}
+/* thu vien */
+.loc{margin-top:18px;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.loc button{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--mo);background:rgba(255,255,255,.05);border:1px solid var(--vien);border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer}
+.loc button[aria-pressed=true]{background:var(--chanh);color:var(--muc);border-color:var(--chanh)}
+.tim{margin-top:10px;width:100%;font:inherit;font-size:16px;color:var(--suong);background:rgba(255,255,255,.05);border:1px solid var(--vien);border-radius:14px;padding:11px 14px}
+.tim:focus,.loc button:focus-visible{outline:2px solid var(--ngoc);outline-offset:2px}
+.cc{margin-top:14px;display:grid;gap:12px}
+@media(min-width:700px){.cc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.cc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cc article{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--vien)}
+.cc .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(46,230,214,.12);color:var(--ngoc)}
+.cc h3{font-size:18px;line-height:1.25}
+.cc p{font-size:14.5px;color:var(--mo);flex:1}
+.cc .hd{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.cc .hd a{font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--vien);background:rgba(255,255,255,.04)}
+.cc .hd a.v{background:rgba(123,92,255,.3);border-color:rgba(123,92,255,.6)}
+.trong{color:var(--mo);font-size:14px;margin-top:12px}
 /* features */
 .tinh{margin-top:20px;display:grid;gap:12px}
 @media(min-width:760px){.tinh{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -143,7 +160,7 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--suong)}
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#"><img src="bip.webp" width="30" height="44" alt="">Tool <span>Xịn</span></a>
-<div class="menu"><a href="#kenh">Kênh</a><a href="#cam-ket">Cam kết</a><a href="#news">Tool Xịn News</a></div>
+<div class="menu"><a href="#kenh">Kênh</a><a href="#thu-vien">Thư viện</a><a href="#cam-ket">Cam kết</a><a href="#news">Tool Xịn News</a></div>
 <a class="nho" href="https://www.youtube.com/@toolxinvn?sub_confirmation=1" rel="noopener">Đăng ký</a>
 </div></nav>
 
@@ -174,6 +191,14 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--suong)}
 <a class="k " href="https://www.youtube.com/@toolxinvn/shorts" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="2" width="20" height="30" rx="6" fill="#FF0033"/><path d="M14 12v10l8-5z" fill="#fff"/></svg><span><em>YouTube Shorts</em><b>@toolxinvn</b><small>Bản ngắn dưới 1 phút</small></span><i aria-hidden="true">↗</i></a>
 <a class="k " href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#111"/><path d="M19.5 7h3.3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.6c0 3.7-2.8 6.1-6 6.1-3.3 0-5.9-2.5-5.9-5.8 0-3.6 3.1-6.2 6.8-5.6v3.4c-1.8-.5-3.5.6-3.5 2.3 0 1.4 1.1 2.4 2.6 2.4 1.6 0 2.7-1 2.7-3z" fill="#fff"/><path d="M19.5 7h3.3" stroke="#2EE6D6" stroke-width="1.2"/></svg><span><em>TikTok</em><b>Tool Xịn News</b><small>Bản tin AI có nguồn</small></span><i aria-hidden="true">↗</i></a>
 </div>
+</section>
+
+<section id="thu-vien">
+<div class="tieude"><em>Thư viện công cụ</em><h2>Các công cụ đã review, chia theo nhóm</h2><p>Bấm GitHub để tới trang gốc, bấm Video để xem Tool Xịn dùng thử.</p></div>
+<div class="loc" role="group" aria-label="Lọc theo nhóm" id="loc"></div>
+<input class="tim" id="tim" type="search" placeholder="Tìm công cụ, ví dụ: video, Claude, giọng" aria-label="Tìm công cụ">
+<div class="cc" id="cc"></div>
+<p class="trong" id="trong" hidden>Chưa có công cụ nào khớp.</p>
 </section>
 
 <section id="gioi-thieu">
@@ -225,5 +250,21 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--suong)}
 <span>© 2026 Tool Xịn · Bíp chào bạn</span>
 <div class="lk"><a href="https://www.youtube.com/@toolxinvn" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nhaminhreviewvn" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61597143993713" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener">Tool Xịn News</a></div>
 </div></footer>
+<script>
+{
+const NHOM={skill:'Skill & Claude Code',video:'Video & giọng nói',anh:'Hình ảnh & 3D',tienich:'Tiện ích & chạy AI'};
+const e=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loc=document.getElementById('loc'),cc=document.getElementById('cc'),tim=document.getElementById('tim'),trong=document.getElementById('trong');
+let ds=[],chon='tat';
+const ve=()=>{const q=tim.value.trim().toLowerCase();
+const r=ds.filter(x=>(chon==='tat'||x.nhom===chon)&&(!q||(x.ten+' '+x.mota+' '+(NHOM[x.nhom]||'')).toLowerCase().includes(q)));
+cc.innerHTML=r.map(x=>`<article><span class="tag">${e(NHOM[x.nhom]||x.nhom)}</span><h3>${e(x.ten)}</h3><p>${e(x.mota)}</p><div class="hd">${x.github?`<a href="${e(x.github)}" rel="noopener">GitHub ↗</a>`:''}${x.video?`<a class="v" href="${e(x.video)}" rel="noopener">▶ Video</a>`:''}</div></article>`).join('');
+trong.hidden=r.length>0;};
+const nut=()=>{loc.innerHTML=[['tat','Tất cả'],...Object.entries(NHOM)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===chon}">${v} <small>${k==='tat'?ds.length:ds.filter(x=>x.nhom===k).length}</small></button>`).join('');};
+loc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;chon=b.dataset.k;nut();ve();});
+tim.addEventListener('input',ve);
+fetch('cong-cu.json').then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;trong.textContent='Không tải được danh sách, bạn thử tải lại trang.';});
+}
+</script>
 </body>
 </html>
