@@ -43,6 +43,12 @@
     ".tl-tn a.tl-lk{display:inline-block;margin-top:8px;margin-right:6px;padding:7px 12px;border-radius:10px;background:#0a6cff;color:#fff;font-weight:600;font-size:13px;text-decoration:none}",
     ".tl-go{display:flex;gap:4px;padding:12px 14px}.tl-go i{width:7px;height:7px;border-radius:50%;background:#7b8fd6;animation:tlgo 1s infinite}.tl-go i:nth-child(2){animation-delay:.15s}.tl-go i:nth-child(3){animation-delay:.3s}",
     "@keyframes tlgo{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}",
+    ".tl-form{display:flex;flex-direction:column;gap:8px;min-width:min(300px,100%);white-space:normal}.tl-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}",
+    ".tl-form select,.tl-form input{font:inherit;font-size:14px;font-weight:400;padding:9px 10px;border:1px solid #cfdcff;border-radius:10px;background:#fff;color:#0b1b4d}",
+    ".tl-form .tl-gia{font-size:14px;padding:8px 10px;border-radius:10px;background:#eef4ff}.tl-form .tl-gia s{opacity:.6;margin-left:4px}",
+    ".tl-form small{font-size:12px;opacity:.85}.tl-form small a{color:#0a6cff}.tl-loi{color:#c62828;font-size:13px;margin:0}",
+    ".tl-nutf{display:flex;gap:8px}.tl-nutf button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.tl-dat{background:#0a6cff;color:#fff}.tl-huy{background:#e8eefc;color:#0a4fd1}.tl-nutf button:disabled{opacity:.6;cursor:default}",
+    "html.toi .tl-form select,html.toi .tl-form input{background:#141845;color:#eef0ff;border-color:rgba(255,255,255,.15)}html.toi .tl-form .tl-gia{background:#141845}html.toi .tl-huy{background:#1c2160;color:#9fd8ff}",
     ".tl-goi{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#f3f7ff;border-top:1px solid #e3ebff}",
     ".tl-goi button{border:1px solid #b9cdfb;background:#fff;color:#0a4fd1;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}",
     ".tl-nhap{display:flex;gap:8px;padding:10px;border-top:1px solid #e3ebff;background:#fff}",
@@ -76,16 +82,16 @@
 
   // Các bộ sản phẩm. Chỉ bộ "ban" mới nhận đơn; bộ "sap" là Sắp mở, chưa có giá.
   var BO = [
-    { id: "video", ten: "Bộ Skill Video Tiếng Việt", tt: "ban", k: ["skill video", "bo video", "video tieng viet", "bo skill video"] },
-    { id: "web", ten: "Bộ Skill Làm Web Bán Hàng", tt: "sap", k: ["lam web", "web ban hang", "bo web", "landing", "trang ban hang", "chatbot ban hang", "tro ly ban hang"],
+    { id: "video", ma: "TXV01", gia: 249000, goc: 399000, ten: "Bộ Skill Video Tiếng Việt", tt: "ban", k: ["skill video", "bo video", "video tieng viet", "bo skill video"] },
+    { id: "web", ma: "TXW01", ten: "Bộ Skill Làm Web Bán Hàng", tt: "sap", k: ["lam web", "web ban hang", "bo web", "landing", "trang ban hang", "chatbot ban hang", "tro ly ban hang"],
       mo: "Bộ này giúp bạn làm trang giới thiệu, link bio và một trợ lý chat bán hàng như Bíp, đơn tự ghi vào Google Form." },
-    { id: "anh", ten: "Bộ Skill Ảnh Sản Phẩm", tt: "sap", k: ["anh san pham", "bo anh", "thumbnail", "anh bia", "lam anh"],
+    { id: "anh", ma: "TXA01", ten: "Bộ Skill Ảnh Sản Phẩm", tt: "sap", k: ["anh san pham", "bo anh", "thumbnail", "anh bia", "lam anh"],
       mo: "Bộ này làm ảnh bìa, thumbnail, ảnh so sánh có chữ tiếng Việt chuẩn cho Shopee, TikTok Shop." },
-    { id: "codex", ten: "Bộ Skill Video cho Codex", tt: "sap", k: ["codex", "ban codex", "cho chatgpt", "ban gpt", "skill gpt", "ban chatgpt"],
+    { id: "codex", ma: "TXC01", ten: "Bộ Skill Video cho Codex", tt: "sap", k: ["codex", "ban codex", "cho chatgpt", "ban gpt", "skill gpt", "ban chatgpt"],
       mo: "Bộ này đưa các skill video của Tool Xịn sang Codex cho người dùng ChatGPT." },
-    { id: "antigravity", ten: "Bộ Skill Video cho Antigravity", tt: "sap", k: ["antigravity", "anti gravity"],
+    { id: "antigravity", ma: "TXG01", ten: "Bộ Skill Video cho Antigravity", tt: "sap", k: ["antigravity", "anti gravity"],
       mo: "Bộ này đưa các skill video của Tool Xịn sang Google Antigravity." },
-    { id: "combo", ten: "Combo Tool Xịn", tt: "sap", k: ["combo", "tron bo", "mua het", "tat ca cac bo"],
+    { id: "combo", ma: "TXCB01", ten: "Combo Tool Xịn", tt: "sap", k: ["combo", "tron bo", "mua het", "tat ca cac bo"],
       mo: "Combo gồm bộ Video, bộ Làm Web và bộ Ảnh trong một lần mua, cập nhật miễn phí." }
   ];
   function timBo(c) {
@@ -268,7 +274,63 @@
 
   // Luồng mua: email → GitHub → mã QR VietQR → lưu đơn vào Google Form.
   var buoc = null, don = {};
+  // Khung điền đơn: chọn sản phẩm (mã + giá), email, GitHub.
+  var formDang = null;
+  function hienForm(emailSan) {
+    buoc = "form";
+    datGoi(["Hủy đặt hàng"]);
+    var d = document.createElement("div");
+    d.className = "tl-tn tl-bip tl-form";
+    var op = BO.map(function (b) {
+      return '<option value="' + b.id + '"' + (b.tt === "ban" ? "" : " disabled") + ">" + b.ma + " · " + b.ten +
+        (b.tt === "ban" ? " · " + b.gia.toLocaleString("vi-VN") + "đ" : " · Sắp mở") + "</option>";
+    }).join("");
+    d.innerHTML = '<b>Thông tin đặt hàng</b>' +
+      '<label>Sản phẩm<select name="sp">' + op + '</select></label>' +
+      '<div class="tl-gia"></div>' +
+      '<label>Email nhận hàng<input name="em" type="email" maxlength="120" placeholder="ten@gmail.com" autocomplete="email"></label>' +
+      '<label>Tên tài khoản GitHub<input name="gh" maxlength="60" placeholder="vd: nguyenvana" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+      '<small>Chưa có GitHub? <a href="https://github.com/signup" target="_blank" rel="noopener">Tạo miễn phí</a></small>' +
+      '<p class="tl-loi" hidden></p>' +
+      '<div class="tl-nutf"><button type="button" class="tl-dat">Đặt hàng</button><button type="button" class="tl-huy">Hủy</button></div>';
+    var sel = d.querySelector("select"), em = d.querySelector('[name="em"]'), gh = d.querySelector('[name="gh"]');
+    var giaO = d.querySelector(".tl-gia"), loi = d.querySelector(".tl-loi"), nDat = d.querySelector(".tl-dat");
+    if (emailSan) em.value = emailSan;
+    function veGia() {
+      var b = BO.filter(function (x) { return x.id === sel.value; })[0];
+      giaO.innerHTML = "Mã: <b>" + b.ma + "</b> · Giá: <b>" + b.gia.toLocaleString("vi-VN") + "đ</b>" + (b.goc ? " <s>" + b.goc.toLocaleString("vi-VN") + "đ</s>" : "");
+    }
+    sel.addEventListener("change", veGia); veGia();
+    function baoLoi(t) { loi.textContent = t; loi.hidden = false; nDat.disabled = false; nDat.textContent = "Đặt hàng"; }
+    d.querySelector(".tl-huy").addEventListener("click", function () { if (!d.classList.contains("xong")) { d.classList.add("xong"); hoi("Hủy"); } });
+    nDat.addEventListener("click", function () {
+      loi.hidden = true;
+      var e = em.value.trim(), g = gh.value.trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\/.*$/, "");
+      if (!hopLe(e)) { baoLoi("Email chưa đúng, ví dụ ten@gmail.com."); em.focus(); return; }
+      if (!hopLeGh(g)) { baoLoi("Tên GitHub chỉ gồm chữ, số, dấu gạch ngang, không dấu cách."); gh.focus(); return; }
+      nDat.disabled = true; nDat.textContent = "Đang kiểm tra…";
+      var tiep = function () {
+        var b = BO.filter(function (x) { return x.id === sel.value; })[0];
+        d.classList.add("xong");
+        [sel, em, gh, nDat, d.querySelector(".tl-huy")].forEach(function (x) { x.disabled = true; });
+        nDat.textContent = "Đã gửi";
+        don = { hoi: "", lh: e, sp: b }; formDang = null; buoc = null;
+        them(b.ma + " · " + b.ten + "\nEmail: " + e + "\nGitHub: " + g, "ban");
+        xongGithub(g);
+      };
+      fetch("https://api.github.com/users/" + encodeURIComponent(g)).then(function (r) {
+        if (r.status === 404) { baoLoi("Không tìm thấy tài khoản GitHub \"" + g + "\". Bạn kiểm tra lại tên nhé."); gh.focus(); return; }
+        tiep();
+      }).catch(tiep);
+    });
+    if (formDang) { formDang.classList.add("xong"); formDang.querySelectorAll("select,input,button").forEach(function (x) { x.disabled = true; }); }
+    formDang = d;
+    ds.appendChild(d);
+    ds.scrollTop = ds.scrollHeight;
+    if (window.innerWidth >= 640) (emailSan ? gh : em).focus();
+  }
   function batDauDat(cauHoi) {
+    if (!cauHoi) { them("Bíp tạo đơn cho bạn nhé. Bạn chọn sản phẩm và điền thông tin bên dưới:", "bip"); hienForm(); return; }
     don = { hoi: cauHoi || "" };
     buoc = "lh";
     datGoi(["Hủy đặt hàng"]);
@@ -294,7 +356,7 @@
   }
   function hienQR() {
     var ma = don.ma;
-    var url = "https://img.vietqr.io/image/" + NH.bin + "-" + NH.stk + "-compact2.png?amount=" + GIA +
+    var url = "https://img.vietqr.io/image/" + NH.bin + "-" + NH.stk + "-compact2.png?amount=" + (don.sp || BO[0]).gia +
       "&addInfo=" + encodeURIComponent(ma) + "&accountName=" + encodeURIComponent(NH.chu);
     var d = document.createElement("div");
     d.className = "tl-tn tl-bip tl-qr";
@@ -302,11 +364,11 @@
     t.textContent = "Quét mã bằng app ngân hàng để thanh toán đơn " + ma + ":";
     var img = document.createElement("img");
     img.src = url;
-    img.alt = "Mã QR chuyển khoản " + GIA.toLocaleString("vi-VN") + "đ, nội dung " + ma;
+    img.alt = "Mã QR chuyển khoản " + (don.sp || BO[0]).gia.toLocaleString("vi-VN") + "đ, nội dung " + ma;
     img.width = 260;
     var tt = document.createElement("div");
     tt.textContent = "Ngân hàng: " + NH.ten_nh + " (Tool Xịn)\nSố tài khoản: " + NH.stk + "\nChủ tài khoản: " + NH.chu +
-      "\nSố tiền: " + GIA.toLocaleString("vi-VN") + "đ\nNội dung: " + ma;
+      "\nSố tiền: " + (don.sp || BO[0]).gia.toLocaleString("vi-VN") + "đ\nNội dung: " + ma;
     d.appendChild(t); d.appendChild(img); d.appendChild(tt);
     ds.appendChild(d);
     img.addEventListener("load", function () { ds.scrollTop = ds.scrollHeight; });
@@ -321,9 +383,10 @@
     datGoi(["Mua xong nhận hàng thế nào?", "Đã chuyển khoản rồi", "Có những bộ nào?"]);
     if (MAY) { datTuDong(); return; }
     don.ma = maDon();
-    luuDon("ĐƠN " + don.ma + " | " + SP + " | " + GIA + "đ").catch(function () {});
-    bao("don", SP + " · " + GIA.toLocaleString("vi-VN") + "đ · chờ chuyển khoản · GitHub: " + gh, don.lh, don.ma);
-    them("Đơn của bạn: " + SP + "\nGiá: " + GIA.toLocaleString("vi-VN") + "đ (giá gốc " + GIA_GOC.toLocaleString("vi-VN") + "đ)\nMã đơn: " + don.ma, "bip");
+    var b = don.sp || BO[0];
+    luuDon("ĐƠN " + don.ma + " | " + b.ma + " " + b.ten + " | " + b.gia + "đ").catch(function () {});
+    bao("don", b.ma + " · " + b.ten + " · " + b.gia.toLocaleString("vi-VN") + "đ · chờ chuyển khoản · GitHub: " + gh, don.lh, don.ma);
+    them("Đơn của bạn:\nSản phẩm: " + b.ma + " · " + b.ten + "\nGiá: " + b.gia.toLocaleString("vi-VN") + "đ" + (b.goc ? " (giá gốc " + b.goc.toLocaleString("vi-VN") + "đ)" : "") + "\nMã đơn: " + don.ma, "bip");
     setTimeout(hienQR, 400);
   }
   // Tự động: payOS tạo mã QR riêng, tiền về là repo tự mời GitHub của khách.
@@ -391,6 +454,7 @@
     var cc = chuan(cau).replace(/^huy dat hang$/, "huy");
     if (buoc && /^(huy|huy dat hang|thoi|khong mua|dung lai|cancel)$/.test(cc)) {
       buoc = null; datGoi(GOI);
+      if (formDang) { formDang.classList.add("xong"); formDang.querySelectorAll("select,input,button").forEach(function (x) { x.disabled = true; }); formDang = null; }
       setTimeout(function () { them("Bíp đã hủy đơn đang tạo. Bạn cần gì cứ hỏi tiếp nhé.", "bip"); }, 300);
       return;
     }
@@ -447,7 +511,7 @@
       var em = cau.trim().slice(0, 120);
       setTimeout(function () {
         them("Bíp nhận được email " + em + ". Bạn muốn làm gì với email này?", "bip", [
-          ["Đặt mua với email này", function () { don = { hoi: "", lh: em }; buoc = "gh"; hoi("@@gh"); }],
+          ["Đặt mua với email này", function () { hienForm(em); }],
           ["Chỉ để lại liên hệ", function () { bao("lienhe", "Khách để lại email trong khung chat", em); them("Xong! Tool Xịn sẽ trả lời bạn qua " + em + " sớm nhất.", "bip"); }]
         ]);
       }, 300);
@@ -516,7 +580,7 @@
   });
   window.ToolXinBip = { mo: mo, dat: function () { mo(); batDauDat(); } };
   var nutMua = document.getElementById("mua");
-  if (nutMua) nutMua.addEventListener("click", function (e) { e.preventDefault(); mo(); hoi("Giá bao nhiêu?"); });
+  if (nutMua) nutMua.addEventListener("click", function (e) { e.preventDefault(); mo(); batDauDat(); });
   if (location.hash === "#mua") mo();
   var donCu = null;
   try { donCu = new URLSearchParams(location.search).get("don"); } catch (e) {}
