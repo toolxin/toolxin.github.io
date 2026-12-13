@@ -1,9 +1,10 @@
 /* Trợ lý Bíp: khung hỏi đáp nhanh, chạy hoàn toàn trên trình duyệt (không gửi dữ liệu đi đâu). */
 (function () {
   "use strict";
-  var MESS = "https://m.me/61597143993713";
-  var MESS_MUA = MESS + "?text=" + encodeURIComponent("Mình muốn mua Máy Làm Video Tiếng Việt Pro");
   var FORM = "https://forms.gle/rYPbqzEQsvvgnYaa7";
+  // Google Form nhận đơn (đơn về Google Sheet của Tool Xịn)
+  var GF = "https://docs.google.com/forms/d/e/1FAIpQLSetPvWeKQoFEhDoKk-JoV-VYKuK9faqzkMk97zCiH_yTLcGHw/formResponse";
+  var O_TEN = "entry.1369197650", O_LH = "entry.402997904", O_MAY = "entry.504550208";
 
   var css = [
     ".tl-nut{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:none;padding:0;font:inherit}",
@@ -47,24 +48,22 @@
 
   // Mỗi mục: từ khóa (không dấu), câu trả lời, các nút link.
   var Y = [
-    { k: ["mua", "gia", "bao nhieu", "tien", "phi", "dat hang", "order"],
-      t: "Giá và cách mua Máy Làm Video Tiếng Việt Pro, Bíp gửi riêng qua Messenger của Tool Xịn. Bấm nút dưới đây, tin nhắn đã soạn sẵn, bạn chỉ cần gửi.",
-      l: [["Nhắn để mua", MESS_MUA]] },
+    { k: ["mua", "gia", "bao nhieu", "tien", "phi", "dat hang", "order", "dat truoc"],
+      t: "Máy Làm Video Tiếng Việt Pro đang nhận đặt mua sớm:\n• 30 người đầu tiên: 249.000đ\n• Giá chính thức: 399.000đ\nMua một lần, dùng trên 1 máy Windows, có nhóm hỗ trợ 6 tháng.\nBạn muốn giữ suất 249k thì bấm Đặt mua, Bíp ghi nhận ngay ở đây.",
+      dat: true },
     { k: ["may lam video", "pro", "goi", "gom gi", "co gi", "tinh nang", "san pham"],
       t: "Máy Làm Video Tiếng Việt Pro giúp bạn làm video dọc 9:16 ngay trên máy tính:\n• Cài một lần là chạy, có video hướng dẫn\n• Giọng đọc tiếng Việt đã chỉnh sẵn\n• 40 phong cách video, phụ đề chạy theo giọng\n• Mẫu kịch bản có câu mở đầu giữ chân\n• Cập nhật và nhóm hỗ trợ 6 tháng",
-      l: [["Xem chi tiết", "#sap-ra-mat"], ["Nhắn để mua", MESS_MUA]] },
+      l: [["Xem chi tiết", "#sap-ra-mat"]], dat: true },
     { k: ["windows", "mac", "cau hinh", "may tinh", "laptop", "dien thoai", "yeu cau", "ram", "card"],
-      t: "Bản đầu tiên chạy trên máy tính Windows. Bản cho Mac và điện thoại chưa có. Bạn muốn biết máy mình có chạy được không thì nhắn Tool Xịn cấu hình máy, Bíp kiểm tra giúp.",
-      l: [["Hỏi qua Messenger", MESS]] },
+      t: "Bản đầu tiên chạy trên máy tính Windows. Bản cho Mac và điện thoại chưa có. Khi đặt mua bạn cho Bíp biết máy đang dùng, Tool Xịn sẽ kiểm tra giúp trước khi bạn trả tiền." },
     { k: ["khi nao", "mo ban", "ra mat", "bao gio", "dang ky", "nhan tin"],
-      t: "Sản phẩm đang nhận đăng ký sớm. Bạn để lại thông tin, khi mở bán Tool Xịn sẽ báo cho bạn trước.",
-      l: [["Đăng ký nhận tin", FORM]] },
+      t: "Sản phẩm đang nhận đặt mua sớm. Bạn để lại Zalo hoặc email, khi mở bán Tool Xịn báo bạn trước và giữ giá 249k nếu bạn nằm trong 30 suất đầu.",
+      dat: true },
     { k: ["thanh toan", "chuyen khoan", "momo", "the", "ngan hang"],
-      t: "Cách thanh toán Bíp sẽ gửi qua Messenger khi bạn đặt mua.",
-      l: [["Nhắn để mua", MESS_MUA]] },
+      t: "Bây giờ bạn chưa phải trả tiền. Khi mở bán, Tool Xịn gửi hướng dẫn thanh toán qua Zalo hoặc email bạn để lại.",
+      dat: true },
     { k: ["ho tro", "loi", "khong chay", "cai dat", "huong dan"],
-      t: "Người mua được vào nhóm hỗ trợ 6 tháng. Còn câu hỏi khác thì bạn cứ nhắn Tool Xịn trên Messenger.",
-      l: [["Nhắn Messenger", MESS]] },
+      t: "Người mua được vào nhóm hỗ trợ 6 tháng, có video hướng dẫn cài đặt từng bước." },
     { k: ["cong cu", "tool", "thu vien", "skill", "github", "review"],
       t: "Các công cụ Tool Xịn đã dùng thử nằm ở mục Thư viện, lọc được theo nhóm, có link GitHub và video.",
       l: [["Mở Thư viện", "#thu-vien"]] },
@@ -75,10 +74,9 @@
       t: "Tool Xịn có YouTube @toolxinvn (video hướng dẫn dài), TikTok, Facebook và Tool Xịn News. Tất cả nằm ở mục Kênh.",
       l: [["Xem các kênh", "#kenh"]] },
     { k: ["chao", "hello", "hi", "alo", "xin chao"],
-      t: "Chào bạn! Bạn muốn hỏi gì? Chọn một nút bên dưới hoặc gõ câu hỏi nhé.",
-      l: [] }
+      t: "Chào bạn! Bạn muốn hỏi gì? Chọn một nút bên dưới hoặc gõ câu hỏi nhé." }
   ];
-  var GOI = ["Máy Làm Video có gì?", "Giá bao nhiêu?", "Máy Mac dùng được không?", "Khi nào mở bán?", "Xem công cụ đã review"];
+  var GOI = ["Giá bao nhiêu?", "Đặt mua", "Máy Làm Video có gì?", "Máy Mac dùng được không?", "Xem công cụ đã review"];
 
   function traLoi(cau) {
     var c = khongDau(cau);
@@ -87,7 +85,7 @@
         if (c.indexOf(Y[i].k[j]) !== -1) return Y[i];
       }
     }
-    return { t: "Câu này Bíp chưa trả lời được. Bạn nhắn Tool Xịn trên Messenger, người thật sẽ trả lời bạn.", l: [["Nhắn Messenger", MESS]] };
+    return { t: "Câu này Bíp chưa trả lời được. Bạn để lại Zalo hoặc email, Tool Xịn sẽ trả lời bạn.", hoiLai: true };
   }
 
   var nut = document.createElement("button");
@@ -123,6 +121,13 @@
       var a = document.createElement("a");
       a.className = "tl-lk";
       a.textContent = l[0];
+      if (typeof l[1] === "function") {
+        a.href = "#";
+        a.addEventListener("click", function (e) { e.preventDefault(); l[1](); });
+        d.appendChild(document.createElement("br"));
+        d.appendChild(a);
+        return;
+      }
       a.href = l[1];
       if (l[1].charAt(0) === "#") {
         a.addEventListener("click", function () { if (window.innerWidth < 640) dong(); });
@@ -137,12 +142,69 @@
     ds.scrollTop = ds.scrollHeight;
   }
 
+  // Luồng đặt mua: hỏi tên → Zalo/email → loại máy → gửi vào Google Form.
+  var buoc = null, don = {};
+  function batDauDat(cauHoi) {
+    don = { hoi: cauHoi || "" };
+    buoc = "ten";
+    them(cauHoi ? "Bạn cho Bíp xin tên hoặc biệt danh nhé." : "Tuyệt! Bíp giữ suất cho bạn. Bạn cho Bíp xin tên hoặc biệt danh nhé.", "bip");
+    if (window.innerWidth >= 640) o.focus();
+  }
+  function hopLe(lh) {
+    return /@[^\s]+\.[^\s]+/.test(lh) || lh.replace(/\D/g, "").length >= 9;
+  }
+  function guiDon() {
+    var fd = new URLSearchParams();
+    fd.append(O_TEN, don.hoi ? don.ten + " | Hỏi: " + don.hoi : don.ten);
+    fd.append(O_LH, don.lh);
+    fd.append(O_MAY, don.may || "Chưa rõ");
+    them("Bíp đang ghi nhận…", "bip");
+    fetch(GF, { method: "POST", mode: "no-cors", body: fd }).then(function () {
+      them(don.hoi
+        ? "Xong! Tool Xịn sẽ trả lời bạn qua " + don.lh + " sớm nhất."
+        : "Xong! Bíp đã ghi nhận đơn đặt sớm của " + don.ten + ". Khi mở bán, Tool Xịn liên hệ bạn qua " + don.lh + " để gửi hướng dẫn thanh toán và cài đặt. Bạn chưa phải trả tiền bây giờ.", "bip");
+    }).catch(function () {
+      them("Mạng đang lỗi nên Bíp chưa gửi được. Bạn thử lại hoặc điền form này giúp Bíp nhé.", "bip", [["Mở form đăng ký", FORM]]);
+    });
+    buoc = null;
+  }
+  function chonMay(m) {
+    if (buoc !== "may") return;
+    them(m, "ban");
+    don.may = m;
+    guiDon();
+  }
   function hoi(cau) {
     cau = cau.trim();
     if (!cau) return;
     them(cau, "ban");
+    if (buoc === "ten") {
+      don.ten = cau.slice(0, 80);
+      buoc = "lh";
+      setTimeout(function () { them("Chào " + don.ten + "! Bạn cho Bíp số Zalo hoặc email để Tool Xịn liên hệ nhé.", "bip"); }, 300);
+      return;
+    }
+    if (buoc === "lh") {
+      if (!hopLe(cau)) {
+        setTimeout(function () { them("Bíp chưa nhận ra số Zalo hay email. Bạn gõ lại giúp Bíp nhé (ví dụ 0912345678 hoặc ten@gmail.com).", "bip"); }, 300);
+        return;
+      }
+      don.lh = cau.slice(0, 120);
+      if (don.hoi) { guiDon(); return; }
+      buoc = "may";
+      setTimeout(function () { them("Máy tính bạn đang dùng là gì?", "bip", [["Windows", function () { chonMay("Windows"); }], ["Mac", function () { chonMay("Mac"); }], ["Chưa có máy tính", function () { chonMay("Chưa có máy tính"); }]]); }, 300);
+      return;
+    }
+    if (buoc === "may") { chonMay(cau.slice(0, 40)); return; }
+    var c = khongDau(cau);
+    if (c === "dat mua" || c.indexOf("dat mua") === 0) { setTimeout(function () { batDauDat(); }, 300); return; }
     var r = traLoi(cau);
-    setTimeout(function () { them(r.t, "bip", r.l); }, 350);
+    setTimeout(function () {
+      var l = (r.l || []).slice();
+      if (r.dat) l.push(["Đặt mua", function () { batDauDat(); }]);
+      if (r.hoiLai) l.push(["Để lại liên hệ", function () { batDauDat(cau.slice(0, 200)); }]);
+      them(r.t, "bip", l);
+    }, 350);
   }
 
   GOI.forEach(function (g) {
@@ -169,6 +231,9 @@
   }
   nut.addEventListener("click", function () { khung.hidden ? mo() : dong(); });
   khung.querySelector(".tl-dong").addEventListener("click", dong);
+  window.ToolXinBip = { mo: mo, dat: function () { mo(); batDauDat(); } };
+  var nutMua = document.getElementById("mua");
+  if (nutMua) nutMua.addEventListener("click", function (e) { e.preventDefault(); mo(); hoi("Giá bao nhiêu?"); });
   form.addEventListener("submit", function (e) { e.preventDefault(); hoi(o.value); o.value = ""; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !khung.hidden) dong(); });
 })();
