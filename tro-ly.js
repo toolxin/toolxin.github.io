@@ -124,7 +124,7 @@
       t: "Bạn chuyển khoản bằng mã QR ngân hàng (VietQR), Bíp tạo mã có sẵn số tiền và mã đơn. App ngân hàng nào cũng quét được. Tool Xịn kiểm tra và gửi hàng trong vòng 24 giờ.",
       dat: true },
     { id: "dachuyen", k: ["da chuyen", "chuyen roi", "da thanh toan", "thanh toan roi", "chua nhan", "chua thay", "kiem tra don"],
-      t: "Cảm ơn bạn! Tool Xịn đối chiếu theo mã đơn TX… trong nội dung chuyển khoản và gửi hàng trong vòng 24 giờ. Nếu quá 24 giờ chưa nhận, bạn để lại Zalo hoặc email kèm mã đơn, Tool Xịn kiểm tra ngay.",
+      t: "Cảm ơn bạn! Tool Xịn đối chiếu theo mã đơn TX… trong nội dung chuyển khoản và gửi hàng trong vòng 24 giờ. Nếu quá 24 giờ chưa nhận, bạn để lại email kèm mã đơn, Tool Xịn kiểm tra ngay.",
       hoiLai: true },
     { id: "hotro", k: ["ho tro", "loi", "khong chay", "bi loi", "sua loi", "cap nhat", "update", "bao hanh"],
       t: "Người mua được hỗ trợ 6 tháng và nhận bản cập nhật. Skill bắt đầu trong bộ tự kiểm tra máy và chỉ cách sửa lỗi thường gặp. Lỗi khác thì bạn để lại liên hệ, Tool Xịn hỗ trợ trực tiếp.",
@@ -133,13 +133,13 @@
       t: "Bộ skill là sản phẩm số nên khó trả lại sau khi đã gửi. Nếu cài trên máy đáp ứng yêu cầu mà không chạy, Tool Xịn hỗ trợ tới khi chạy được. Trường hợp riêng, bạn để lại liên hệ để Tool Xịn trao đổi.",
       hoiLai: true },
     { id: "hoadon", k: ["hoa don", "vat", "xuat hoa don", "cong ty", "mua nhieu", "mua cho team", "nhieu may", "ban quyen", "bao nhieu may"],
-      t: "Mỗi bộ dùng cho một người. Mua cho nhóm, cần hóa đơn hoặc giá riêng, bạn để lại Zalo hoặc email, Tool Xịn báo lại.",
+      t: "Mỗi bộ dùng cho một người. Mua cho nhóm, cần hóa đơn hoặc giá riêng, bạn để lại email, Tool Xịn báo lại.",
       hoiLai: true },
     { id: "kenh", k: ["kenh", "youtube", "tiktok", "facebook", "fb", "theo doi", "fanpage", "page"],
       t: "Tool Xịn có YouTube @toolxinvn (video hướng dẫn dài), TikTok, Facebook và Tool Xịn News. Tất cả nằm ở mục Kênh.",
       l: [["Xem các kênh", "#kenh"]] },
-    { id: "lienhe", k: ["lien he", "zalo", "email", "sdt", "so dien thoai", "nhan tin", "inbox", "gap nguoi", "admin", "nguoi that", "tu van"],
-      t: "Bạn để lại Zalo hoặc email ngay ở đây, Tool Xịn sẽ nhắn lại cho bạn.",
+    { id: "lienhe", k: ["lien he", "zalo", "email", "mail", "gmail", "sdt", "so dien thoai", "nhan tin", "inbox", "gap nguoi", "admin", "nguoi that", "tu van"],
+      t: "Bạn để lại email ngay ở đây, Tool Xịn sẽ trả lời bạn qua email.",
       hoiLai: true },
     { id: "congcu", k: ["cong cu", "tool", "thu vien", "review"],
       t: "Các công cụ Tool Xịn đã dùng thử nằm ở mục Thư viện, lọc được theo nhóm, có link GitHub và video.",
@@ -173,7 +173,7 @@
       if (d > diem) { diem = d; tot = Y[i]; }
     }
     if (tot) return tot;
-    return { t: "Câu này Bíp chưa trả lời được. Bạn thử chọn một nút bên dưới, hoặc để lại Zalo hay email để Tool Xịn trả lời bạn.", hoiLai: true, khongBiet: true,
+    return { t: "Câu này Bíp chưa trả lời được. Bạn thử chọn một nút bên dưới, hoặc để lại email để Tool Xịn trả lời bạn.", hoiLai: true, khongBiet: true,
       goi: ["Có những bộ nào?", "Giá bao nhiêu?", "Cần máy gì?"] };
   }
 
@@ -274,18 +274,18 @@
     ds.scrollTop = ds.scrollHeight;
   }
 
-  // Luồng mua: Zalo/email → GitHub → mã QR VietQR → lưu đơn vào Google Form.
+  // Luồng mua: email → GitHub → mã QR VietQR → lưu đơn vào Google Form.
   var buoc = null, don = {};
   function batDauDat(cauHoi) {
     don = { hoi: cauHoi || "" };
     buoc = "lh";
     them(cauHoi
-      ? "Bạn để lại số Zalo hoặc email, Tool Xịn sẽ trả lời bạn."
-      : "Bíp tạo đơn cho bạn nhé. Đầu tiên, bạn cho Bíp số Zalo hoặc email để nhận hàng.", "bip");
+      ? "Bạn để lại email, Tool Xịn sẽ trả lời bạn qua email."
+      : "Bíp tạo đơn cho bạn nhé. Đầu tiên, bạn cho Bíp địa chỉ email để nhận hàng.", "bip");
     if (window.innerWidth >= 640) o.focus();
   }
   function hopLe(lh) {
-    return /@[^\s]+\.[^\s]+/.test(lh) || lh.replace(/\D/g, "").length >= 9;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lh.trim());
   }
   function maDon() {
     return "TX" + String(Date.now()).slice(-4) + Math.floor(Math.random() * 10);
@@ -385,7 +385,7 @@
     them(cau, "ban");
     if (buoc === "lh") {
       if (!hopLe(cau)) {
-        setTimeout(function () { them("Bíp chưa nhận ra số Zalo hay email. Bạn gõ lại giúp Bíp nhé (ví dụ 0912345678 hoặc ten@gmail.com).", "bip"); }, 300);
+        setTimeout(function () { them("Bíp chưa nhận ra địa chỉ email. Bạn gõ lại giúp Bíp nhé (ví dụ ten@gmail.com).", "bip"); }, 300);
         return;
       }
       don.lh = cau.slice(0, 120);
