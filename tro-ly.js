@@ -221,7 +221,7 @@
   nut.type = "button";
   nut.className = "tl-nut";
   nut.setAttribute("aria-label", "Mở trợ lý Bíp");
-  nut.innerHTML = '<span class="tl-nhan">Mua hàng · Hỏi giá</span><span class="tl-tron">' + bipSVG() + '</span>';
+  nut.innerHTML = '<span class="tl-nhan">Trợ Lý Bíp</span><span class="tl-tron">' + bipSVG() + '</span>';
 
   var khung = document.createElement("div");
   khung.className = "tl-khung";
