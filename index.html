@@ -359,8 +359,8 @@ const lai=document.getElementById('loc-ai'),ais=document.getElementById('ais');l
 const veA=()=>{const r=dsa.filter(x=>ca==='tat'||x.nhom===ca);ais.innerHTML=r.map(x=>`<article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:${e(x.mau)}">${x.logo?`<img src="logo/${e(x.logo)}.svg" alt="" width="34" height="34" loading="lazy" onerror="this.remove()">`:''}<b>${e(x.ten[0])}</b></span><div><h3>${e(x.ten)}</h3><small>${e(x.hang)} · ${e(NHOM_AI[x.nhom]||'')}</small></div></div>${x.aff?'<span class="aff">Link tiếp thị</span>':''}${x.mh?`<p class="ai-mh">Mô hình chính: ${e(x.mh)}</p>`:''}<ul>${x.diem.map(d=>`<li>${e(d)}</li>`).join('')}</ul><p class="ai-hop"><b>Hợp với:</b> ${e(x.hop)}</p><p class="ai-gia">${e(x.gia)}</p><a class="ai-lk${x.aff?' mua':''}" href="${e(x.link)}" rel="${x.aff?'sponsored noopener':'noopener'}">${x.aff?'Dùng thử qua link Tool Xịn ↗':'Dùng thử ↗'}</a></article>`).join('');};
 const nutA=()=>{lai.innerHTML=[['tat','Tất cả'],...Object.entries(NHOM_AI)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===ca}">${v} <small>${k==='tat'?dsa.length:dsa.filter(x=>x.nhom===k).length}</small></button>`).join('');};
 lai.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;ca=b.dataset.k;nutA();veA();});
-fetch('ai.json').then(r=>r.json()).then(d=>{dsa=d;nutA();veA();}).catch(()=>{ais.textContent='Không tải được danh sách AI, bạn thử tải lại trang.';});
-fetch('cong-cu.json').then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
+fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{dsa=d;nutA();veA();}).catch(()=>{ais.textContent='Không tải được danh sách AI, bạn thử tải lại trang.';});
+fetch('cong-cu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
 }
 </script>
 </body>
