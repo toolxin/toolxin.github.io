@@ -9,6 +9,8 @@
   var NH = { bin: "970407", ten_nh: "Techcombank", stk: "446599999999", chu: "TA ANH QUAN" };
   var GIA = 249000, GIA_GOC = 399000;
   var SP = "Bộ Skill Video Tiếng Việt";
+  // Máy bán hàng tự động (Cloudflare Worker + payOS). Để trống = chuyển khoản tay như cũ.
+  var MAY = "";
 
   var css = [
     ".tl-nut{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:none;padding:0;font:inherit}",
@@ -194,11 +196,61 @@
   }
   function xongGithub(gh) {
     don.gh = gh;
-    don.ma = maDon();
     buoc = null;
+    if (MAY) { datTuDong(); return; }
+    don.ma = maDon();
     luuDon("ĐƠN " + don.ma + " | " + SP + " | " + GIA + "đ").catch(function () {});
     them("Đơn của bạn: " + SP + "\nGiá: " + GIA.toLocaleString("vi-VN") + "đ (giá gốc " + GIA_GOC.toLocaleString("vi-VN") + "đ)\nMã đơn: " + don.ma, "bip");
     setTimeout(hienQR, 400);
+  }
+  // Tự động: payOS tạo mã QR riêng, tiền về là repo tự mời GitHub của khách.
+  function datTuDong() {
+    var gh = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i.test(don.gh) ? don.gh : "";
+    them("Bíp đang tạo mã thanh toán…", "bip");
+    fetch(MAY + "/tao-don", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lh: don.lh, gh: gh }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+      .then(function (d) {
+        don.ma = d.ma;
+        them("Đơn của bạn: " + SP + "\nGiá: " + GIA.toLocaleString("vi-VN") + "đ (giá gốc " + GIA_GOC.toLocaleString("vi-VN") + "đ)\nMã đơn: " + d.ma, "bip");
+        var dv = document.createElement("div");
+        dv.className = "tl-tn tl-bip tl-qr";
+        var t = document.createElement("div");
+        t.textContent = "Quét mã bằng app ngân hàng, tiền về là Bíp tự gửi hàng:";
+        var img = document.createElement("img");
+        img.src = "https://img.vietqr.io/image/" + d.bin + "-" + d.accountNumber + "-compact2.png?amount=" + d.amount +
+          "&addInfo=" + encodeURIComponent(d.description) + "&accountName=" + encodeURIComponent(d.accountName);
+        img.alt = "Mã QR thanh toán " + d.amount.toLocaleString("vi-VN") + "đ, nội dung " + d.description;
+        img.width = 260;
+        var tt = document.createElement("div");
+        tt.textContent = "Chủ tài khoản: " + d.accountName + "\nSố tiền: " + d.amount.toLocaleString("vi-VN") + "đ\nNội dung: " + d.description;
+        var a = document.createElement("a");
+        a.className = "tl-lk"; a.href = d.checkoutUrl; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Mở trang thanh toán";
+        dv.appendChild(t); dv.appendChild(img); dv.appendChild(tt); dv.appendChild(a);
+        ds.appendChild(dv);
+        img.addEventListener("load", function () { ds.scrollTop = ds.scrollHeight; });
+        ds.scrollTop = ds.scrollHeight;
+        theoDoi(d.orderCode, 0);
+      })
+      .catch(function (e) {
+        them((e && e.loi ? e.loi + " " : "") + "Bíp chuyển sang cách chuyển khoản thường nhé.", "bip");
+        don.ma = maDon();
+        luuDon("ĐƠN " + don.ma + " | " + SP + " | " + GIA + "đ | máy tự động lỗi").catch(function () {});
+        setTimeout(hienQR, 400);
+      });
+  }
+  // Hỏi máy bán hàng mỗi 5 giây (tối đa 20 phút) xem tiền đã về chưa.
+  function theoDoi(orderCode, lan) {
+    if (lan > 240) return;
+    setTimeout(function () {
+      fetch(MAY + "/don/" + orderCode).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.tt === "KHONG_CO") return;
+        if (d.tt !== "DA_TRA") { theoDoi(orderCode, lan + 1); return; }
+        them(d.github === "ok"
+          ? "Đã nhận tiền đơn " + d.ma + ". Cảm ơn bạn! GitHub đã gửi lời mời vào repo toolxin/bo-skill-video, bạn mở email GitHub hoặc github.com/notifications để chấp nhận. Sau đó trong Claude Code gõ:\n/plugin marketplace add toolxin/bo-skill-video\n/plugin install video-tieng-viet@tool-xin"
+          : "Đã nhận tiền đơn " + d.ma + ". Cảm ơn bạn! Tool Xịn sẽ gửi bộ skill qua liên hệ bạn để lại trong vòng 24 giờ.", "bip");
+      }).catch(function () { theoDoi(orderCode, lan + 1); });
+    }, 5000);
   }
   function hoi(cau) {
     cau = cau.trim();
@@ -263,6 +315,9 @@
   var nutMua = document.getElementById("mua");
   if (nutMua) nutMua.addEventListener("click", function (e) { e.preventDefault(); mo(); hoi("Giá bao nhiêu?"); });
   if (location.hash === "#mua") mo();
+  var donCu = null;
+  try { donCu = new URLSearchParams(location.search).get("don"); } catch (e) {}
+  if (MAY && donCu && /^\d{1,16}$/.test(donCu)) { mo(); them("Bíp đang kiểm tra đơn của bạn…", "bip"); theoDoi(donCu, 0); }
   form.addEventListener("submit", function (e) { e.preventDefault(); hoi(o.value); o.value = ""; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !khung.hidden) dong(); });
 })();
