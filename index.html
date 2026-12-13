@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tool Xịn · Link</title>
-<meta name="claude:search" content="Trang giới thiệu chính thức của kênh Tool Xịn và Tool Xịn News, nền xanh nhạt sáng với viền neon xanh dương, có công tắc chuyển sang nền tối với robot Bíp đi qua đi lại. Có lưới nút sang YouTube, TikTok, Facebook, Shorts, thư viện công cụ AI đã review chia theo nhóm có tìm kiếm, bảng so sánh các AI lớn (ChatGPT, Claude, Gemini, Grok, DeepSeek, Mistral), và các phần giới thiệu kênh, cam kết nội dung, bản tin công nghệ. Giống Linktree kết hợp trang giới thiệu thương hiệu.">
+<meta name="claude:search" content="Trang giới thiệu chính thức của kênh Tool Xịn và Tool Xịn News, nền xanh nhạt sáng với viền neon xanh dương, có công tắc chuyển sang nền tối với robot Bíp đi qua đi lại. Có lưới nút sang YouTube, TikTok, Facebook, Shorts, thư viện công cụ AI đã review chia theo nhóm có tìm kiếm, danh sách AI nổi bật có logo, chia theo công dụng (chat, giọng nói, nhạc, ảnh, video, slide, code), và các phần giới thiệu kênh, cam kết nội dung, bản tin công nghệ. Giống Linktree kết hợp trang giới thiệu thương hiệu.">
 <meta name="description" content="Tool Xịn: thử thật các công cụ AI, nói thật, có link. Tool Xịn News: bản tin AI, công nghệ, khoa học bằng ảnh, có nguồn.">
 <meta name="theme-color" content="#e9f6ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#050a24" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Tool Xịn · Thử thật · Nói thật · Có link">
@@ -171,16 +171,34 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--suong)}
 @media(min-width:1100px){.ais{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ai{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:rgba(4,22,110,.45);border:1px solid rgba(160,240,255,.45)}
 .ai-dau{display:flex;gap:12px;align-items:center}
-.ai-logo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff;font-weight:800;font-size:20px;flex:none}
+.ai-logo{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;color:#fff;font-weight:800;font-size:20px;flex:none;overflow:hidden}
+.ai-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff;border-radius:12px;border:1px solid rgba(10,108,255,.2)}
 .ai h3{font-size:20px;line-height:1.1}.ai-dau small{font-size:13px;color:var(--mo)}
 .ai-mh{font-size:13.5px;color:var(--mo)}
 .ai ul{list-style:none;display:grid;gap:6px;font-size:14.5px}
 .ai li{padding-left:22px;position:relative}.ai li:before{content:"★";position:absolute;left:0;color:var(--neon,#0a6cff)}
 .ai-hop{font-size:14px}.ai-gia{font-size:13.5px;font-weight:700;color:var(--neon,#4da3ff);margin-top:auto}
 .ai-lk{align-self:flex-start;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid rgba(10,108,255,.4)}
+.ai .aff{align-self:flex-start;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#ffd84d;color:#3a2a00}
+.ai-lk.mua{background:var(--neon,#0a6cff);color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(0,200,255,.5)}
 .nguon{margin-top:12px;font-size:13px;color:var(--mo)}.nguon a{text-decoration:underline}
 html:not(.toi) .ai{background:rgba(255,255,255,.92);border-color:rgba(10,108,255,.35);box-shadow:0 0 16px rgba(0,200,255,.3),0 8px 24px rgba(10,108,255,.12)}
 html.toi .ai-gia{color:#7fc4ff}html.toi .ai li:before{color:#4da3ff}
+/* truot ngang */
+.truot{position:relative}
+.ais,.cc{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(270px,78%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 4px;padding:4px 4px 14px;gap:12px;scrollbar-width:thin}
+.ais>*,.cc>*{scroll-snap-align:start;min-width:0}
+.ai{padding:14px!important;gap:6px!important}
+.ai h3{font-size:17px}.ai-logo{width:40px!important;height:40px!important}
+.ai-mh{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ai ul{font-size:13.5px;gap:4px}.ai li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai-hop,.ai-gia{font-size:13px}
+.cc article{padding:14px!important}.cc h3{font-size:16.5px}.cc p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.dk{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.dk button{width:44px;height:44px;border-radius:50%;font-size:20px;font-weight:800;cursor:pointer;border:1px solid rgba(10,108,255,.4);background:#fff;color:#0a6cff;box-shadow:0 0 12px rgba(0,200,255,.35)}
+html.toi .dk button{background:rgba(10,20,70,.8);color:#7fc4ff}
+.dk button:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}
+.dk span{margin-right:auto;align-self:center;font-size:13px;color:var(--mo)}
 /* giao dien sang: xanh nhat + neon */
 html:not(.toi){--suong:#0b1b4d;--mo:#3d4f86;--vien:rgba(10,108,255,.22);--neon:#0a6cff;--cyan:#00c8ff}
 html:not(.toi){background:#e9f6ff}
@@ -287,27 +305,18 @@ html:not(.toi) .pro .hop{background:#fff;box-shadow:0 0 0 1px rgba(10,108,255,.2
 <div class="tieude co"><div><em>Thư viện công cụ</em><h2>Các công cụ đã review, chia theo nhóm</h2><p>Bấm GitHub để tới trang gốc, bấm TikTok hoặc YouTube để xem Tool Xịn dùng thử.</p></div><img src="bip-nghe.webp" width="120" height="122" alt="Bíp đang nghe"></div>
 <div class="loc" role="group" aria-label="Lọc theo nhóm" id="loc"></div>
 <input class="tim" id="tim" type="search" placeholder="Tìm công cụ, ví dụ: video, Claude, giọng" aria-label="Tìm công cụ">
+<div class="dk"><span>Vuốt ngang để xem thêm</span><button type="button" data-t="cc" data-d="-1" aria-label="Xem trước">‹</button><button type="button" data-t="cc" data-d="1" aria-label="Xem tiếp">›</button></div>
 <div class="cc" id="cc"></div>
 <p class="trong" id="trong" hidden><img src="bip-boiroi.webp" width="70" height="75" alt=""><span id="trong-chu">Bíp tìm không ra công cụ nào khớp.</span></p>
 </section>
 
 <section id="ai-hien-nay">
-<div class="tieude co"><div><em>AI hiện nay</em><h2>Các AI lớn trên thị trường và điểm mạnh của từng loại</h2><p>Tóm tắt nhanh để bạn chọn đúng AI cho việc của mình. Cả 6 đều có bản miễn phí.</p></div><img src="bip-boiroi.webp" width="120" height="129" alt="Bíp đang suy nghĩ"></div>
-<div class="nhanh"><div><span>Viết code</span><b>Claude</b></div><div><span>Việc hằng ngày, làm ảnh</span><b>ChatGPT</b></div><div><span>Dùng Gmail, Drive, tài liệu dài</span><b>Gemini</b></div><div><span>Tin nóng trên mạng</span><b>Grok</b></div><div><span>API giá rẻ, tự động hóa</span><b>DeepSeek</b></div><div><span>Mô hình mở</span><b>Mistral, DeepSeek</b></div></div>
-<div class="ais"><article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:#10a37f">C</span><div><h3>ChatGPT</h3><small>OpenAI</small></div></div>
-<p class="ai-mh">Mô hình chính: GPT-6.2 Sol, GPT-6.2 Astra</p><ul><li>Làm được đủ thứ: chat, tạo ảnh, nói chuyện bằng giọng, nghiên cứu sâu</li><li>Bản 6.3 Astra đang ra mắt, phân tích được cả video và âm thanh</li></ul>
-<p class="ai-hop"><b>Hợp với:</b> Việc hằng ngày, viết lách, làm ảnh, phân tích video</p><p class="ai-gia">Miễn phí · Go $8 · Plus $20/tháng</p><a class="ai-lk" href="https://chatgpt.com" rel="noopener">Dùng thử ↗</a></article><article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:#d97757">C</span><div><h3>Claude</h3><small>Anthropic</small></div></div>
-<p class="ai-mh">Mô hình chính: Claude Fable 5.2, Opus 5.5, Sonnet 5.5</p><ul><li>Viết code trong dự án thật rất mạnh, có sẵn Claude Code</li><li>Văn viết tự nhiên, giữ mạch tốt cho dự án dài</li></ul>
-<p class="ai-hop"><b>Hợp với:</b> Lập trình, viết bài, dự án dài nhiều bước</p><p class="ai-gia">Miễn phí · Pro $20 · Max từ $100/tháng</p><a class="ai-lk" href="https://claude.ai" rel="noopener">Dùng thử ↗</a></article><article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:#4285f4">G</span><div><h3>Gemini</h3><small>Google</small></div></div>
-<p class="ai-mh">Mô hình chính: Gemini 4 Neon, Gemini 4 Carbon</p><ul><li>Đọc tài liệu rất dài (tới 1 triệu token), trả lời nhanh</li><li>Gắn sẵn với Gmail, Drive, Docs và các app Google</li></ul>
-<p class="ai-hop"><b>Hợp với:</b> Người dùng Google, nghiên cứu, việc nhiều bước</p><p class="ai-gia">Miễn phí · AI Plus $4.99 · Pro $19.99/tháng</p><a class="ai-lk" href="https://gemini.google.com" rel="noopener">Dùng thử ↗</a></article><article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:#111111">G</span><div><h3>Grok</h3><small>xAI</small></div></div>
-<p class="ai-mh">Mô hình chính: Grok 4.7</p><ul><li>Đọc được tin đang nóng trên X theo thời gian thực</li><li>Có giọng nói, tạo ảnh và video, kết nối app</li></ul>
-<p class="ai-hop"><b>Hợp với:</b> Người dùng X, theo dõi tin nóng</p><p class="ai-gia">Miễn phí · gói X Plus từ $8/tháng</p><a class="ai-lk" href="https://grok.com" rel="noopener">Dùng thử ↗</a></article><article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:#4d6bfe">D</span><div><h3>DeepSeek</h3><small>DeepSeek</small></div></div>
-<p class="ai-mh">Mô hình chính: DeepSeek V4.1 Flash (mã nguồn mở)</p><ul><li>API rẻ nhất trong nhóm, tải mô hình về chạy riêng được</li><li>Hợp với các vòng lặp agent và tự động hóa</li></ul>
-<p class="ai-hop"><b>Hợp với:</b> Lập trình viên cần tiết kiệm, tự động hóa</p><p class="ai-gia">Web và app miễn phí · API từ $0.30/1 triệu token</p><a class="ai-lk" href="https://chat.deepseek.com" rel="noopener">Dùng thử ↗</a></article><article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:#fa520f">M</span><div><h3>Mistral</h3><small>Mistral AI (Pháp)</small></div></div>
-<p class="ai-mh">Mô hình chính: Mistral Medium 3.5 (mô hình mở), app Mistral Vibe</p><ul><li>Công ty châu Âu, mô hình mở, có tạo ảnh, giọng nói, nghiên cứu sâu</li><li>Giá mềm hơn các hãng lớn</li></ul>
-<p class="ai-hop"><b>Hợp với:</b> Ai cần mô hình mở hoặc dữ liệu ở châu Âu</p><p class="ai-gia">Miễn phí · Pro $14.99/tháng</p><a class="ai-lk" href="https://mistral.ai" rel="noopener">Dùng thử ↗</a></article></div>
-<p class="nguon">Cập nhật 13/12/2026. Tên mô hình và giá theo <a href="https://www.techverdict.io/articles/compare-ai-2026" rel="noopener">TechVerdict</a> (giá kiểm tra 21/11/2026) và <a href="https://www.solidaitech.com/2026/11/best-ai-models-chatgpt-claude-gemini-grok.html" rel="noopener">SolidAITech</a>. Giá bằng USD, có thể đổi theo thời điểm và khu vực.</p>
+<div class="tieude co"><div><em>AI hiện nay</em><h2>Các AI nổi bật trên thị trường, chia theo công dụng</h2><p>Chọn công dụng bạn cần để xem AI hợp nhất và điểm mạnh của từng cái.</p></div><img src="bip-boiroi.webp" width="120" height="129" alt="Bíp đang suy nghĩ"></div>
+<div class="nhanh"><div><span>Trò chuyện, viết lách</span><b>ChatGPT, Claude</b></div><div><span>Viết code</span><b>Claude, Cursor</b></div><div><span>Giọng đọc, lồng tiếng</span><b>ElevenLabs</b></div><div><span>Tạo nhạc</span><b>Suno, Udio</b></div><div><span>Tạo ảnh</span><b>Midjourney, Ideogram</b></div><div><span>Tạo video</span><b>Kling, Runway</b></div></div>
+<div class="loc" role="group" aria-label="Lọc AI theo công dụng" id="loc-ai"></div>
+<div class="dk"><span>Vuốt ngang để xem thêm</span><button type="button" data-t="ais" data-d="-1" aria-label="Xem trước">‹</button><button type="button" data-t="ais" data-d="1" aria-label="Xem tiếp">›</button></div>
+<div class="ais" id="ais"></div>
+<p class="nguon">Cập nhật 13/12/2026. Tên mô hình và giá theo <a href="https://www.techverdict.io/articles/compare-ai-2026" rel="noopener">TechVerdict</a> (giá kiểm tra 21/11/2026) và <a href="https://www.solidaitech.com/2026/11/best-ai-models-chatgpt-claude-gemini-grok.html" rel="noopener">SolidAITech</a>. Giá bằng USD, có thể đổi theo thời điểm và khu vực. Nút có nhãn <b>Link tiếp thị</b> là link giới thiệu: nếu bạn đăng ký gói trả phí qua link này, Tool Xịn nhận một phần hoa hồng, bạn không phải trả thêm.</p>
 </section>
 
 <section id="gioi-thieu">
@@ -397,9 +406,17 @@ const r=ds.filter(x=>(chon==='tat'||x.nhom===chon)&&(!q||(x.ten+' '+x.mota+' '+(
 cc.innerHTML=r.map(x=>`<article><span class="tag">${e(NHOM[x.nhom]||x.nhom)}</span><h3>${e(x.ten)}</h3><p>${e(x.mota)}</p><div class="hd">${x.github?`<a href="${e(x.github)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.7 4 18.7 4.3 18.7 4.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>`:''}${x.tt?`<a class="tt" href="${e(x.tt)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25F4EE" d="M9.4 9.6v-.9A6.7 6.7 0 0 0 2.7 15.3a6.7 6.7 0 0 0 10.4 5.6A6.7 6.7 0 0 1 9.4 9.6z"/><path fill="#FE2C55" d="M20.2 7.2v-.8a4.9 4.9 0 0 1-2.7-.8 5 5 0 0 0 2.7 1.6z"/><path fill="#fff" d="M17.5 5.6a4.9 4.9 0 0 1-1.2-3.2h-3.6v14.3a3 3 0 1 1-2.1-2.9V9.6a6.7 6.7 0 1 0 5.7 6.6V8.9a8.5 8.5 0 0 0 5 1.6V7.2a4.9 4.9 0 0 1-3.8-1.6z"/></svg>TikTok</a>`:''}${x.yt?`<a class="yt" href="${e(x.yt)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.5 7.5v9l7.5-4.5z"/></svg>YouTube</a>`:''}</div></article>`).join('');
 trong.hidden=r.length>0;};
 const nut=()=>{loc.innerHTML=[['tat','Tất cả'],...Object.entries(NHOM)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===chon}">${v} <small>${k==='tat'?ds.length:ds.filter(x=>x.nhom===k).length}</small></button>`).join('');};
-loc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;chon=b.dataset.k;nut();ve();});
-tim.addEventListener('input',ve);
-fetch('cong-cu.json').then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
+loc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;chon=b.dataset.k;nut();ve();cc.scrollLeft=0;});
+tim.addEventListener('input',()=>{ve();cc.scrollLeft=0;});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.dk button');if(!b)return;const el=document.getElementById(b.dataset.t);el.scrollBy({left:+b.dataset.d*el.clientWidth*0.85,behavior:'smooth'});});
+for(const id of ['ais','cc']){const el=document.getElementById(id);el.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();el.scrollBy({left:(ev.key==='ArrowRight'?1:-1)*el.clientWidth*0.85,behavior:'smooth'});}});el.tabIndex=0;}
+const NHOM_AI={chat:'Trợ lý chat',giong:'Giọng nói',nhac:'Tạo nhạc',anh:'Hình ảnh',video:'Video',slide:'Slide & nghiên cứu',code:'Viết code'};
+const lai=document.getElementById('loc-ai'),ais=document.getElementById('ais');let dsa=[],ca='tat';
+const veA=()=>{const r=dsa.filter(x=>ca==='tat'||x.nhom===ca);ais.innerHTML=r.map(x=>`<article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:${e(x.mau)}">${x.logo?`<img src="logo/${e(x.logo)}.svg" alt="" width="34" height="34" loading="lazy" onerror="this.remove()">`:''}<b>${e(x.ten[0])}</b></span><div><h3>${e(x.ten)}</h3><small>${e(x.hang)} · ${e(NHOM_AI[x.nhom]||'')}</small></div></div>${x.aff?'<span class="aff">Link tiếp thị</span>':''}${x.mh?`<p class="ai-mh">Mô hình chính: ${e(x.mh)}</p>`:''}<ul>${x.diem.map(d=>`<li>${e(d)}</li>`).join('')}</ul><p class="ai-hop"><b>Hợp với:</b> ${e(x.hop)}</p><p class="ai-gia">${e(x.gia)}</p><a class="ai-lk${x.aff?' mua':''}" href="${e(x.link)}" rel="${x.aff?'sponsored noopener':'noopener'}">${x.aff?'Dùng thử qua link Tool Xịn ↗':'Dùng thử ↗'}</a></article>`).join('');};
+const nutA=()=>{lai.innerHTML=[['tat','Tất cả'],...Object.entries(NHOM_AI)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===ca}">${v} <small>${k==='tat'?dsa.length:dsa.filter(x=>x.nhom===k).length}</small></button>`).join('');};
+lai.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;ca=b.dataset.k;nutA();veA();ais.scrollLeft=0;});
+fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{dsa=d;nutA();veA();}).catch(()=>{ais.textContent='Không tải được danh sách AI, bạn thử tải lại trang.';});
+fetch('cong-cu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
 }
 </script>
 </body>
