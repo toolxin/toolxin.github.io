@@ -31,6 +31,9 @@
     ".tl-khung[hidden]{display:none}",
     ".tl-dau{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#0a6cff,#7b5cff);color:#fff}",
     ".tl-dau b{display:block;font-size:15px}.tl-dau small{font-size:12px;opacity:.9}",
+    ".tl-to{margin-left:auto;background:rgba(255,255,255,.2);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:17px;cursor:pointer}.tl-to+.tl-dong{margin-left:6px}",
+    ".tl-khung.tl-lon{width:min(760px,calc(100vw - 24px));height:calc(100vh - 40px);bottom:20px}.tl-khung.tl-lon .tl-tn{max-width:75%}",
+    "@media(max-width:640px){.tl-khung.tl-lon{right:0;bottom:0;width:100vw;height:100vh;height:100dvh;border-radius:0}}",
     ".tl-dong{margin-left:auto;background:rgba(255,255,255,.2);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}",
     ".tl-ds{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f3f7ff}",
     ".tl-tn{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-line}",
@@ -100,34 +103,32 @@
       t: "Tool Xịn hiện có:\n• Bộ Skill Video Tiếng Việt: đang bán\n• Bộ Skill Làm Web Bán Hàng: sắp mở\n• Bộ Skill Ảnh Sản Phẩm: sắp mở\n• Bộ Skill Video cho Codex: sắp mở\n• Bộ Skill Video cho Antigravity: sắp mở\n• Combo Tool Xịn: sắp mở\nBộ sắp mở chưa nhận đơn. Bạn theo dõi kênh Tool Xịn để biết ngày mở nhé.",
       l: [["Xem các bộ", "#san-pham"]], goi: ["Bộ skill có gì?", "Giá bao nhiêu?"] },
     { id: "coGi", k: ["skill", "gom gi", "co gi", "tinh nang", "san pham", "lam duoc gi", "chuc nang", "lam gi", "dung de lam gi", "chi tiet"],
-      t: "Bộ Skill Video Tiếng Việt có 5 skill cho Claude Code:\n• Video bán hàng affiliate từ ảnh sản phẩm thật\n• Video review công cụ AI có ảnh chụp màn hình thật\n• 25 giọng đọc tiếng Việt chạy offline\n• 40 phong cách video\n• Tự kiểm tra máy và cài phần còn thiếu",
-      l: [["Xem chi tiết", "#san-pham"]], dat: true, goi: ["Giá bao nhiêu?", "Không biết code dùng được không?", "Có video mẫu không?"] },
+      t: "Bộ Skill Video Tiếng Việt có 5 skill cho Claude Code: video bán hàng affiliate, video review AI, 25 giọng đọc tiếng Việt, 40 phong cách video và tự cài đặt. Chi tiết từng phần nằm trong mô tả sản phẩm.",
+      l: [["Xem mô tả sản phẩm", "#mo-ta-video"]],
+      dat: true, goi: ["Giá bao nhiêu?", "Không biết code dùng được không?", "Có video mẫu không?"] },
     { id: "giao", k: ["nhan hang", "giao hang", "cai dat", "cai the nao", "cach cai", "de cai", "cai sao", "huong dan cai", "huong dan", "tai ve", "download", "github", "nhan duoc gi", "bao lau", "khi nao nhan", "zip"],
       t: "Sau khi tiền về, Tool Xịn mời bạn vào repo riêng trên GitHub (hoặc gửi file zip nếu bạn không dùng GitHub), chậm nhất trong 24 giờ. Bạn cài bằng 2 lệnh /plugin trong Claude Code, rồi nói \"bắt đầu bộ skill video\", Claude tự lo phần còn lại.",
       goi: ["Không có GitHub thì sao?", "Cần máy gì?", "Mua ngay"] },
     { id: "kogh", k: ["khong co github", "khong dung github", "chua co github", "github la gi", "tao github"],
       t: "Không sao. Bạn chọn \"Mình không dùng GitHub\" lúc đặt, Tool Xịn gửi file zip kèm hướng dẫn. Có GitHub thì tiện hơn vì nhận cập nhật tự động; tạo tài khoản ở github.com miễn phí, mất 2 phút.",
       dat: true },
-    { id: "may", k: ["claude", "can may", "can gi", "yeu cau", "windows", "mac", "macos", "linux", "cau hinh", "may tinh", "laptop", "ram", "dien thoai", "iphone", "android", "may yeu", "card", "gpu"],
-      t: "Bạn cần Claude Code (gói Claude Pro trở lên) trên máy Windows, macOS hoặc Linux, nên có RAM 8 GB và trống khoảng 3 GB. Không cần card đồ họa. Điện thoại thì không chạy được.",
-      goi: ["Claude Pro giá bao nhiêu?", "Không biết code dùng được không?", "Giá bao nhiêu?"] },
-    { id: "pro", k: ["claude pro", "goi pro", "tai khoan claude", "dang ky claude"],
-      t: "Claude Pro là gói trả phí của Anthropic, đăng ký ở claude.ai. Giá và cách thanh toán bạn xem trực tiếp trên trang của Claude vì có thể thay đổi. Có Pro là dùng được Claude Code.",
-      goi: ["Cần máy gì?", "Giá bao nhiêu?"] },
+    { id: "may", k: ["claude", "can may", "can gi", "yeu cau", "windows", "mac", "macos", "linux", "cau hinh", "may tinh", "laptop", "ram", "dien thoai", "iphone", "android", "may yeu", "card", "gpu", "claude pro", "goi pro"],
+      t: "Cần Claude Code (gói Claude Pro) trên Windows, macOS hoặc Linux. Cấu hình máy chi tiết có trong mô tả sản phẩm.",
+      l: [["Xem mô tả sản phẩm", "#mo-ta-video"]],
+      dat: true, goi: ["Không biết code dùng được không?", "Giá bao nhiêu?", "Thanh toán thế nào?"] },
     { id: "code", k: ["khong biet code", "biet code", "lap trinh", "kho khong", "de dung", "nguoi moi", "moi bat dau", "khong ranh may tinh"],
-      t: "Không cần biết code. Bạn nói chuyện với Claude bằng tiếng Việt như nhắn tin, ví dụ \"làm video bán tai nghe này\". Skill bắt đầu trong bộ tự kiểm tra máy và hướng dẫn từng bước khi cài.",
+      t: "Không cần biết code, bạn nói với Claude bằng tiếng Việt. Cách dùng có trong mô tả sản phẩm.",
+      l: [["Xem mô tả sản phẩm", "#mo-ta-video"]],
       dat: true, goi: ["Cần máy gì?", "Có video mẫu không?"] },
     { id: "mau", k: ["video mau", "demo", "xem thu", "dung thu", "vi du", "mau video", "trial", "free"],
-      t: "Video trên các kênh Tool Xịn đều làm bằng chính bộ skill này. Bạn xem YouTube @toolxinvn hoặc TikTok để thấy chất lượng thật trước khi mua. Bộ skill không có bản dùng thử miễn phí.",
-      l: [["Xem các kênh", "#kenh"]], dat: true },
+      t: "Các video trên kênh Tool Xịn đều làm bằng chính bộ skill này. Bộ không có bản dùng thử miễn phí. Xem mô tả sản phẩm để biết bộ làm được gì.",
+      l: [["Xem mô tả sản phẩm", "#mo-ta-video"]],
+      dat: true },
     { id: "tt", k: ["thanh toan", "chuyen khoan", "momo", "the ngan hang", "quet the", "ngan hang", "qr", "vi dien tu", "zalopay", "visa", "tra gop"],
       t: "Bạn chuyển khoản bằng mã QR ngân hàng (VietQR), Bíp tạo mã có sẵn số tiền và mã đơn. App ngân hàng nào cũng quét được. Tool Xịn kiểm tra và gửi hàng trong vòng 24 giờ.",
       dat: true },
     { id: "dachuyen", k: ["da chuyen", "chuyen roi", "da thanh toan", "thanh toan roi", "chua nhan", "chua thay", "kiem tra don"],
       t: "Cảm ơn bạn! Tool Xịn đối chiếu theo mã đơn TX… trong nội dung chuyển khoản và gửi hàng trong vòng 24 giờ. Nếu quá 24 giờ chưa nhận, bạn để lại email kèm mã đơn, Tool Xịn kiểm tra ngay.",
-      hoiLai: true },
-    { id: "hotro", k: ["ho tro", "loi", "khong chay", "bi loi", "sua loi", "cap nhat", "update", "bao hanh"],
-      t: "Người mua được hỗ trợ 6 tháng và nhận bản cập nhật. Skill bắt đầu trong bộ tự kiểm tra máy và chỉ cách sửa lỗi thường gặp. Lỗi khác thì bạn để lại liên hệ, Tool Xịn hỗ trợ trực tiếp.",
       hoiLai: true },
     { id: "hoantien", k: ["hoan tien", "tra lai", "doi tra", "refund", "khong hai long"],
       t: "Bộ skill là sản phẩm số nên khó trả lại sau khi đã gửi. Nếu cài trên máy đáp ứng yêu cầu mà không chạy, Tool Xịn hỗ trợ tới khi chạy được. Trường hợp riêng, bạn để lại liên hệ để Tool Xịn trao đổi.",
@@ -135,29 +136,20 @@
     { id: "hoadon", k: ["hoa don", "vat", "xuat hoa don", "cong ty", "mua nhieu", "mua cho team", "nhieu may", "ban quyen", "bao nhieu may"],
       t: "Mỗi bộ dùng cho một người. Mua cho nhóm, cần hóa đơn hoặc giá riêng, bạn để lại email, Tool Xịn báo lại.",
       hoiLai: true },
-    { id: "kenh", k: ["kenh", "youtube", "tiktok", "facebook", "fb", "theo doi", "fanpage", "page"],
-      t: "Tool Xịn có YouTube @toolxinvn (video hướng dẫn dài), TikTok, Facebook và Tool Xịn News. Tất cả nằm ở mục Kênh.",
-      l: [["Xem các kênh", "#kenh"]] },
     { id: "lienhe", k: ["lien he", "zalo", "email", "mail", "gmail", "sdt", "so dien thoai", "nhan tin", "inbox", "gap nguoi", "admin", "nguoi that", "tu van"],
       t: "Bạn để lại email ngay ở đây, Tool Xịn sẽ trả lời bạn qua email.",
       hoiLai: true },
-    { id: "congcu", k: ["cong cu", "tool", "thu vien", "review"],
-      t: "Các công cụ Tool Xịn đã dùng thử nằm ở mục Thư viện, lọc được theo nhóm, có link GitHub và video.",
-      l: [["Mở Thư viện", "#thu-vien"]] },
-    { id: "ai", k: ["ai nao", "chatgpt", "gemini", "grok", "deepseek", "chon ai", "ai tot", "ai nao tot", "so sanh ai"],
-      t: "Mục AI hiện nay tóm tắt các AI lớn, mỗi AI mạnh ở việc gì và giá bao nhiêu, để bạn chọn đúng.",
-      l: [["Xem AI hiện nay", "#ai-hien-nay"]] },
     { id: "bip", k: ["ban la ai", "bip la ai", "may la ai", "robot", "nguoi hay may", "ai tra loi"],
-      t: "Mình là Bíp, trợ lý tự động của Tool Xịn. Mình trả lời sẵn các câu hay gặp ngay trên trang này. Câu nào khó, bạn để lại liên hệ để người thật của Tool Xịn trả lời.",
+      t: "Mình là Bíp, trợ lý bán hàng tự động của cửa hàng Tool Xịn. Mình tư vấn các bộ skill, giá và giúp bạn đặt mua ngay trên trang này.",
       goi: ["Có những bộ nào?", "Giá bao nhiêu?"] },
     { id: "camon", k: ["cam on", "thanks", "thank", "ok", "tot qua", "hay qua", "tuyet"],
       t: "Bíp cảm ơn bạn! Cần gì cứ hỏi Bíp nhé." },
     { id: "tambiet", k: ["tam biet", "bye", "hen gap lai"],
       t: "Tạm biệt bạn, hẹn gặp lại ở video sau của Tool Xịn!" },
     { id: "chao", k: ["chao", "hello", "hi", "alo", "xin chao", "hey", "shop oi", "ad oi", "admin oi"],
-      t: "Chào bạn! Bạn muốn hỏi gì? Chọn một nút bên dưới hoặc gõ câu hỏi nhé." }
+      t: "Chào bạn! Bạn đang tìm bộ skill nào? Chọn một nút bên dưới hoặc gõ câu hỏi về sản phẩm, giá, cách mua nhé." }
   ];
-  var GOI = ["Có những bộ nào?", "Giá bao nhiêu?", "Mua ngay", "Bộ skill có gì?", "Cần máy gì?", "Mua xong nhận hàng thế nào?"];
+  var GOI = ["Có những bộ nào?", "Giá bao nhiêu?", "Mua ngay", "Bộ skill có gì?", "Cần máy gì?", "Thanh toán thế nào?"];
 
   // Chấm điểm: mỗi từ khóa khớp nguyên từ cộng điểm theo độ dài, mục điểm cao nhất thắng.
   function traLoi(cau) {
@@ -173,7 +165,7 @@
       if (d > diem) { diem = d; tot = Y[i]; }
     }
     if (tot) return tot;
-    return { t: "Câu này Bíp chưa trả lời được. Bạn thử chọn một nút bên dưới, hoặc để lại email để Tool Xịn trả lời bạn.", hoiLai: true, khongBiet: true,
+    return { t: "Bíp chỉ tư vấn sản phẩm, giá và mua hàng của Tool Xịn nên câu này Bíp chưa trả lời được. Bạn chọn một nút bên dưới, hoặc để lại email để Tool Xịn trả lời bạn.", hoiLai: true, khongBiet: true,
       goi: ["Có những bộ nào?", "Giá bao nhiêu?", "Cần máy gì?"] };
   }
 
@@ -209,7 +201,7 @@
       window.BipSong.ve({ ctx: ctx }, x, y + nhun, tile, { bieuCam: BC.mat, tuThe: BC.tuThe, tl: t - BC.den, t: tinh ? 0 : t });
       ctx.restore();
     }
-    if (!tinh) requestAnimationFrame(veHet);
+    if (!tinh) requestAnimationFrame(veHet); else setTimeout(function () { veHet(performance.now()); }, 800);
   }
   (function napBip() {
     var me = document.currentScript || document.querySelector('script[src*="tro-ly.js"]');
@@ -223,7 +215,7 @@
   nut.type = "button";
   nut.className = "tl-nut";
   nut.setAttribute("aria-label", "Mở trợ lý Bíp");
-  nut.innerHTML = '<span class="tl-nhan">Hỏi Bíp</span><span class="tl-tron">' + bipSVG() + '</span>';
+  nut.innerHTML = '<span class="tl-nhan">Mua hàng · Hỏi giá</span><span class="tl-tron">' + bipSVG() + '</span>';
 
   var khung = document.createElement("div");
   khung.className = "tl-khung";
@@ -231,8 +223,8 @@
   khung.setAttribute("role", "dialog");
   khung.setAttribute("aria-label", "Trợ lý Bíp");
   khung.innerHTML =
-    '<div class="tl-dau"><span class="tl-tron">' + bipSVG() + '</span><div><b>Trợ lý Bíp</b><small>Trả lời nhanh về Tool Xịn</small></div>' +
-    '<button type="button" class="tl-dong" aria-label="Đóng">×</button></div>' +
+    '<div class="tl-dau"><span class="tl-tron">' + bipSVG() + '</span><div><b>Trợ lý Bíp</b><small>Cửa hàng Tool Xịn · sản phẩm, giá, mua hàng</small></div>' +
+    '<button type="button" class="tl-to" aria-label="Phóng to khung chat" title="Phóng to">⤢</button><button type="button" class="tl-dong" aria-label="Đóng">×</button></div>' +
     '<div class="tl-ds" aria-live="polite"></div><div class="tl-goi"></div>' +
     '<form class="tl-nhap"><input type="text" maxlength="200" placeholder="Gõ câu hỏi…" aria-label="Câu hỏi"><button type="submit">Gửi</button></form>';
 
@@ -279,11 +271,14 @@
   function batDauDat(cauHoi) {
     don = { hoi: cauHoi || "" };
     buoc = "lh";
+    datGoi(["Hủy đặt hàng"]);
     them(cauHoi
       ? "Bạn để lại email, Tool Xịn sẽ trả lời bạn qua email."
       : "Bíp tạo đơn cho bạn nhé. Đầu tiên, bạn cho Bíp địa chỉ email để nhận hàng.", "bip");
     if (window.innerWidth >= 640) o.focus();
   }
+  var tamDung = false;
+  function hopLeGh(g) { return /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i.test(g); }
   function hopLe(lh) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lh.trim());
   }
@@ -323,6 +318,7 @@
   function xongGithub(gh) {
     don.gh = gh;
     buoc = null;
+    datGoi(["Mua xong nhận hàng thế nào?", "Đã chuyển khoản rồi", "Có những bộ nào?"]);
     if (MAY) { datTuDong(); return; }
     don.ma = maDon();
     luuDon("ĐƠN " + don.ma + " | " + SP + " | " + GIA + "đ").catch(function () {});
@@ -379,13 +375,36 @@
       }).catch(function () { theoDoi(orderCode, lan + 1); });
     }, 5000);
   }
+  function hoiGithub() {
+    buoc = "gh";
+    datGoi(["Mình không dùng GitHub", "Hủy đặt hàng"]);
+    setTimeout(function () {
+      them("Tên tài khoản GitHub của bạn là gì? Tool Xịn mời tài khoản này vào repo để bạn cài và nhận cập nhật.", "bip",
+        [["Mình không dùng GitHub", function () { if (buoc === "gh") { them("Mình không dùng GitHub", "ban"); xongGithub("không dùng GitHub (gửi zip)"); } }]]);
+    }, 300);
+  }
   function hoi(cau) {
     cau = cau.trim();
     if (!cau) return;
+    if (cau === "@@gh") { hoiGithub(); return; }
     them(cau, "ban");
+    var cc = chuan(cau).replace(/^huy dat hang$/, "huy");
+    if (buoc && /^(huy|huy dat hang|thoi|khong mua|dung lai|cancel)$/.test(cc)) {
+      buoc = null; datGoi(GOI);
+      setTimeout(function () { them("Bíp đã hủy đơn đang tạo. Bạn cần gì cứ hỏi tiếp nhé.", "bip"); }, 300);
+      return;
+    }
+    // Đang tạo đơn mà khách hỏi chuyện khác: dừng tạo đơn và trả lời câu hỏi.
+    if (buoc === "lh" && !hopLe(cau) && (cau.indexOf("@") === -1)) {
+      var rr = traLoi(cau);
+      if (!rr.khongBiet || cau.indexOf(" ") !== -1) { buoc = null; tamDung = true; }
+    }
+    if (buoc === "gh" && !hopLeGh(cau.replace(/^@/, "")) && !/khong (dung|co) github/.test(cc)) {
+      buoc = null; tamDung = true;
+    }
     if (buoc === "lh") {
       if (!hopLe(cau)) {
-        setTimeout(function () { them("Bíp chưa nhận ra địa chỉ email. Bạn gõ lại giúp Bíp nhé (ví dụ ten@gmail.com).", "bip"); }, 300);
+        setTimeout(function () { them("Bíp chưa nhận ra địa chỉ email. Bạn gõ lại giúp Bíp nhé (ví dụ ten@gmail.com).", "bip", [["Hủy đặt hàng", function () { hoi("Hủy"); }]]); }, 300);
         return;
       }
       don.lh = cau.slice(0, 120);
@@ -397,26 +416,43 @@
         return;
       }
       buoc = "gh";
+      datGoi(["Mình không dùng GitHub", "Hủy đặt hàng"]);
       setTimeout(function () {
         them("Tên tài khoản GitHub của bạn là gì? Tool Xịn mời tài khoản này vào repo để bạn cài và nhận cập nhật.", "bip",
           [["Mình không dùng GitHub", function () { if (buoc === "gh") { them("Mình không dùng GitHub", "ban"); xongGithub("không dùng GitHub (gửi zip)"); } }]]);
       }, 300);
       return;
     }
-    if (buoc === "gh") { xongGithub(cau.replace(/^@/, "").slice(0, 60)); return; }
+    if (buoc === "gh") {
+      if (/khong (dung|co) github/.test(cc)) { xongGithub("không dùng GitHub (gửi zip)"); return; }
+      xongGithub(cau.replace(/^@/, "").slice(0, 39)); return;
+    }
     var c = chuan(cau);
     var boHoi = timBo(c);
     var boSap = boHoi && boHoi.tt === "sap";
     if (!boSap && (c === "mua ngay" || c.indexOf("mua ngay") === 0 || c === "dat mua")) { setTimeout(function () { batDauDat(); }, 300); return; }
+    // Khách gõ email khi không ở bước nào: hỏi muốn đặt mua hay chỉ để lại liên hệ.
+    if (hopLe(cau)) {
+      var em = cau.trim().slice(0, 120);
+      setTimeout(function () {
+        them("Bíp nhận được email " + em + ". Bạn muốn làm gì với email này?", "bip", [
+          ["Đặt mua với email này", function () { don = { hoi: "", lh: em }; buoc = "gh"; hoi("@@gh"); }],
+          ["Chỉ để lại liên hệ", function () { bao("lienhe", "Khách để lại email trong khung chat", em); them("Xong! Tool Xịn sẽ trả lời bạn qua " + em + " sớm nhất.", "bip"); }]
+        ]);
+      }, 300);
+      return;
+    }
     var r = traLoi(cau);
+    var dung = tamDung; tamDung = false;
     var go = dangGo();
     setTimeout(function () {
       go.remove();
       var l = (r.l || []).slice();
-      if (r.dat) l.push(["Mua ngay", function () { batDauDat(); }]);
-      if (r.hoiLai) l.push([r.hoiLaiChu || "Để lại liên hệ", function () { batDauDat(cau.slice(0, 200)); }]);
+      if (dung) l.push(["Tiếp tục đặt hàng", function () { batDauDat(); }]);
+      else if (r.dat) l.push(["Mua ngay", function () { batDauDat(); }]);
+      if (r.hoiLai) l.push([r.hoiLaiChu || "Để lại email", function () { batDauDat(cau.slice(0, 200)); }]);
       them(r.t, "bip", l);
-      if (r.goi) datGoi(r.goi);
+      if (r.goi) datGoi(r.goi); else datGoi(GOI);
       if (r.khongBiet) bao("hoi", cau);
     }, Math.min(1400, 450 + r.t.length * 4));
   }
@@ -449,7 +485,7 @@
     nut.setAttribute("aria-expanded", "true");
     if (!daMo) {
       daMo = true;
-      them("Chào bạn, mình là Bíp của Tool Xịn! Mình trả lời nhanh về bộ skill, giá, cách mua và các kênh của Tool Xịn. Bạn muốn hỏi gì?\n(Câu Bíp chưa trả lời được sẽ được chuyển tới Tool Xịn.)", "bip");
+      them("Chào bạn, mình là Bíp, trợ lý cửa hàng Tool Xịn! Mình tư vấn các bộ skill, báo giá và tạo đơn cho bạn ngay tại đây. Bạn muốn xem bộ nào?\n(Câu Bíp chưa trả lời được sẽ được chuyển tới Tool Xịn.)", "bip");
     }
     if (window.innerWidth >= 640) o.focus();
   }
@@ -459,6 +495,14 @@
   }
   nut.addEventListener("click", function () { khung.hidden ? mo() : dong(); });
   khung.querySelector(".tl-dong").addEventListener("click", dong);
+  var nutTo = khung.querySelector(".tl-to");
+  nutTo.addEventListener("click", function () {
+    var lon = khung.classList.toggle("tl-lon");
+    nutTo.textContent = lon ? "⤡" : "⤢";
+    nutTo.setAttribute("aria-label", lon ? "Thu nhỏ khung chat" : "Phóng to khung chat");
+    nutTo.title = lon ? "Thu nhỏ" : "Phóng to";
+    ds.scrollTop = ds.scrollHeight;
+  });
   window.ToolXinBip = { mo: mo, dat: function () { mo(); batDauDat(); } };
   var nutMua = document.getElementById("mua");
   if (nutMua) nutMua.addEventListener("click", function (e) { e.preventDefault(); mo(); hoi("Giá bao nhiêu?"); });

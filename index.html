@@ -268,6 +268,10 @@ html.toi .cong{background:rgba(10,20,70,.8);border-color:rgba(160,240,255,.45)}
 .sp-cho{font-size:13.5px;opacity:.8}
 .sp>ul:not(.ds){display:grid;gap:8px;padding-left:18px;font-size:14px;flex:1}
 .sp .luu{font-size:13px;opacity:.75}
+.tt-mua{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:4px 0}
+.tt-mua div{padding:12px 14px;border-radius:14px;border:1px dashed rgba(10,108,255,.35)}
+.tt-mua dt{font-weight:800;font-size:14px;margin-bottom:4px}
+.tt-mua dd{font-size:13.5px;opacity:.85}
 .sp .nuts{margin-top:4px}
 .tt-sp{align-self:flex-start;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
 .tt-sp.ban{background:rgba(215,255,58,.18);color:#3f7d00;border:1px solid rgba(110,190,0,.55)}
@@ -356,15 +360,21 @@ html:not(.toi) .pro .hop{background:#fff;box-shadow:0 0 0 1px rgba(10,108,255,.2
 <span class="tt-sp ban">Đang bán</span>
 <h3>Bộ Skill Video Tiếng Việt</h3>
 <p class="sp-cho">Cho Claude Code · người làm video ngắn, affiliate, review AI</p>
-<ul class="ds">
+<ul class="ds" id="mo-ta-video">
 <li><span><b>Video bán hàng affiliate</b>Từ ảnh, clip thật của sản phẩm ra video cho Shorts, Reels, TikTok, kèm ảnh bìa và chữ đăng bài.</span></li>
 <li><span><b>Video review công cụ AI</b>Ảnh chụp màn hình thật, phụ đề chạy theo giọng, linh vật riêng cho kênh của bạn.</span></li>
 <li><span><b>25 giọng đọc tiếng Việt</b>Bắc, Trung, Nam, chạy offline trên máy, được dùng cho video kiếm tiền.</span></li>
 <li><span><b>40 phong cách video</b>Màu, phông chữ có dấu, chuyển cảnh, kiểu phụ đề. Nói "đổi phong cách" là xong.</span></li>
 <li><span><b>Tự kiểm tra và cài đặt</b>Claude kiểm tra máy, cài phần còn thiếu. Có cập nhật và hỗ trợ 6 tháng.</span></li>
 </ul>
+<dl class="tt-mua">
+<div><dt>Cần có</dt><dd>Claude Code (gói Claude Pro trở lên), máy Windows, macOS hoặc Linux, RAM 8 GB, trống 3 GB. Không cần card đồ họa, không chạy trên điện thoại.</dd></div>
+<div><dt>Không biết code?</dt><dd>Vẫn dùng được. Bạn nói với Claude bằng tiếng Việt, skill bắt đầu tự kiểm tra máy và hướng dẫn từng bước.</dd></div>
+<div><dt>Nhận hàng</dt><dd>Tiền về là Tool Xịn mời GitHub của bạn vào repo riêng (hoặc gửi file zip qua email), chậm nhất 24 giờ. Cài bằng 2 lệnh /plugin.</dd></div>
+<div><dt>Cập nhật, hỗ trợ</dt><dd>6 tháng cập nhật và hỗ trợ cài đặt. Video mẫu: các video trên kênh Tool Xịn đều làm bằng bộ này.</dd></div>
+</dl>
 <div class="nuts"><a class="btn a" id="mua" href="#san-pham">Mua ngay</a></div>
-<p class="luu">Cần Claude Code (gói Claude Pro trở lên) và máy Windows, macOS hoặc Linux. Video có giọng đọc do AI tạo.</p>
+<p class="luu">Video có giọng đọc do AI tạo. Mỗi bộ dùng cho một người.</p>
 </article>
 <article class="sp">
 <span class="tt-sp sap">Sắp mở</span>
@@ -466,6 +476,6 @@ fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{dsa=d;nutA();veA(
 fetch('cong-cu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
 }
 </script>
-<script src="tro-ly.js?v=6" defer></script>
+<script src="tro-ly.js?v=8" defer></script>
 </body>
 </html>
