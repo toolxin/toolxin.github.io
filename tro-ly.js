@@ -29,6 +29,8 @@
     ".tl-ban{align-self:flex-end;background:#0a6cff;color:#fff;border-bottom-right-radius:4px}",
     ".tl-qr img{display:block;width:100%;max-width:260px;height:auto;margin:8px 0;border-radius:10px;background:#fff}",
     ".tl-tn a.tl-lk{display:inline-block;margin-top:8px;margin-right:6px;padding:7px 12px;border-radius:10px;background:#0a6cff;color:#fff;font-weight:600;font-size:13px;text-decoration:none}",
+    ".tl-go{display:flex;gap:4px;padding:12px 14px}.tl-go i{width:7px;height:7px;border-radius:50%;background:#7b8fd6;animation:tlgo 1s infinite}.tl-go i:nth-child(2){animation-delay:.15s}.tl-go i:nth-child(3){animation-delay:.3s}",
+    "@keyframes tlgo{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}",
     ".tl-goi{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#f3f7ff;border-top:1px solid #e3ebff}",
     ".tl-goi button{border:1px solid #b9cdfb;background:#fff;color:#0a4fd1;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}",
     ".tl-nhap{display:flex;gap:8px;padding:10px;border-top:1px solid #e3ebff;background:#fff}",
@@ -52,45 +54,118 @@
     return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
   }
 
-  // Mỗi mục: từ khóa (không dấu), câu trả lời, các nút link.
+  // Viết tắt hay gặp khi chat → chữ đầy đủ (đều không dấu).
+  var TAT = { bn: "bao nhieu", bnhieu: "bao nhieu", k: "khong", ko: "khong", kh: "khong", hok: "khong", hong: "khong", dc: "duoc", đc: "duoc",
+    sp: "san pham", mk: "minh", ad: "admin", r: "roi", ns: "noi", vs: "voi", j: "gi", z: "vay", ntn: "nhu the nao", lm: "lam", mt: "may tinh",
+    pc: "may tinh", ck: "chuyen khoan", stk: "so tai khoan", tk: "tai khoan", gh: "github", cc: "claude code", tl: "tra loi", hdan: "huong dan", hd: "huong dan", oke: "ok", okela: "ok" };
+  function chuan(s) {
+    return khongDau(s).replace(/[^a-z0-9@.\s]/g, " ").split(/\s+/).map(function (w) { return TAT[w] || w; }).join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  // Các bộ sản phẩm. Chỉ bộ "ban" mới nhận đơn; bộ "sap" là Sắp mở, chưa có giá.
+  var BO = [
+    { id: "video", ten: "Bộ Skill Video Tiếng Việt", tt: "ban", k: ["skill video", "bo video", "video tieng viet", "bo skill video"] },
+    { id: "web", ten: "Bộ Skill Làm Web Bán Hàng", tt: "sap", k: ["lam web", "web ban hang", "bo web", "landing", "trang ban hang", "chatbot ban hang", "tro ly ban hang"],
+      mo: "Bộ này giúp bạn làm trang giới thiệu, link bio và một trợ lý chat bán hàng như Bíp, đơn tự ghi vào Google Form." },
+    { id: "anh", ten: "Bộ Skill Ảnh Sản Phẩm", tt: "sap", k: ["anh san pham", "bo anh", "thumbnail", "anh bia", "lam anh"],
+      mo: "Bộ này làm ảnh bìa, thumbnail, ảnh so sánh có chữ tiếng Việt chuẩn cho Shopee, TikTok Shop." },
+    { id: "codex", ten: "Bộ Skill Video cho Codex", tt: "sap", k: ["codex", "ban codex", "cho chatgpt", "ban gpt", "skill gpt", "ban chatgpt"],
+      mo: "Bộ này đưa các skill video của Tool Xịn sang Codex cho người dùng ChatGPT." },
+    { id: "antigravity", ten: "Bộ Skill Video cho Antigravity", tt: "sap", k: ["antigravity", "anti gravity"],
+      mo: "Bộ này đưa các skill video của Tool Xịn sang Google Antigravity." },
+    { id: "combo", ten: "Combo Tool Xịn", tt: "sap", k: ["combo", "tron bo", "mua het", "tat ca cac bo"],
+      mo: "Combo gồm bộ Video, bộ Làm Web và bộ Ảnh trong một lần mua, cập nhật miễn phí." }
+  ];
+  function timBo(c) {
+    for (var i = BO.length - 1; i >= 0; i--) for (var j = 0; j < BO[i].k.length; j++) if (coTu(c, BO[i].k[j])) return BO[i];
+    return null;
+  }
+  function coTu(c, tu) { return (" " + c + " ").indexOf(" " + tu + " ") !== -1; }
+
+  // Mỗi mục: từ khóa (không dấu, so theo nguyên từ), câu trả lời, nút link, nút gợi ý tiếp theo.
   var Y = [
-    { k: ["mua", "gia", "bao nhieu", "tien", "phi", "dat hang", "order", "dat truoc"],
-      t: "Bộ Skill Video Tiếng Việt cho Claude Code:\n• Giá mở bán: 249.000đ (giá gốc 399.000đ)\n• Mua một lần, dùng lâu dài, cập nhật và hỗ trợ 6 tháng\nBấm Mua ngay, Bíp tạo mã QR chuyển khoản cho bạn ngay ở đây.",
-      dat: true },
-    { k: ["skill", "gom gi", "co gi", "tinh nang", "san pham", "lam duoc gi"],
+    { id: "gia", k: ["gia", "bao nhieu", "bao nhieu tien", "tien", "phi", "chi phi", "dat hang", "order", "dat truoc", "mua", "giam gia", "khuyen mai", "sale", "ma giam"],
+      t: "Bộ Skill Video Tiếng Việt cho Claude Code:\n• Giá mở bán: 249.000đ cho 30 người mua đầu (giá gốc 399.000đ)\n• Mua một lần, dùng lâu dài, cập nhật và hỗ trợ 6 tháng\nBấm Mua ngay, Bíp tạo mã QR chuyển khoản cho bạn ngay ở đây.",
+      dat: true, goi: ["Bộ skill có gì?", "Cần máy gì?", "Mua xong nhận hàng thế nào?"] },
+    { id: "cacbo", k: ["co nhung bo nao", "nhung bo nao", "cac bo", "bo nao", "san pham nao", "co gi ban", "ban gi", "danh sach", "sap mo", "sap ra", "bo khac", "bo moi"],
+      t: "Tool Xịn hiện có:\n• Bộ Skill Video Tiếng Việt: đang bán\n• Bộ Skill Làm Web Bán Hàng: sắp mở\n• Bộ Skill Ảnh Sản Phẩm: sắp mở\n• Bộ Skill Video cho Codex: sắp mở\n• Bộ Skill Video cho Antigravity: sắp mở\n• Combo Tool Xịn: sắp mở\nBộ sắp mở chưa nhận đơn. Bạn theo dõi kênh Tool Xịn để biết ngày mở nhé.",
+      l: [["Xem các bộ", "#san-pham"]], goi: ["Bộ skill có gì?", "Giá bao nhiêu?"] },
+    { id: "coGi", k: ["skill", "gom gi", "co gi", "tinh nang", "san pham", "lam duoc gi", "chuc nang", "lam gi", "dung de lam gi", "chi tiet"],
       t: "Bộ Skill Video Tiếng Việt có 5 skill cho Claude Code:\n• Video bán hàng affiliate từ ảnh sản phẩm thật\n• Video review công cụ AI có ảnh chụp màn hình thật\n• 25 giọng đọc tiếng Việt chạy offline\n• 40 phong cách video\n• Tự kiểm tra máy và cài phần còn thiếu",
-      l: [["Xem chi tiết", "#san-pham"]], dat: true },
-    { k: ["nhan hang", "giao hang", "cai dat", "cai the nao", "tai ve", "github"],
-      t: "Sau khi tiền về, Tool Xịn mời bạn vào repo riêng trên GitHub (hoặc gửi file zip nếu bạn không dùng GitHub). Bạn cài bằng 2 lệnh /plugin trong Claude Code, rồi nói \"bắt đầu bộ skill video\", Claude tự lo phần còn lại." },
-    { k: ["claude", "can may", "can gi", "yeu cau", "windows", "mac", "cau hinh", "may tinh", "laptop", "ram", "dien thoai"],
-      t: "Bạn cần Claude Code (gói Claude Pro trở lên) trên máy Windows, macOS hoặc Linux, nên có RAM 8 GB và trống khoảng 3 GB. Điện thoại thì không chạy được." },
-    { k: ["thanh toan", "chuyen khoan", "momo", "the", "ngan hang", "qr"],
-      t: "Bạn chuyển khoản bằng mã QR ngân hàng (VietQR), Bíp tạo mã có sẵn số tiền và mã đơn. Tool Xịn kiểm tra và gửi hàng trong vòng 24 giờ.",
+      l: [["Xem chi tiết", "#san-pham"]], dat: true, goi: ["Giá bao nhiêu?", "Không biết code dùng được không?", "Có video mẫu không?"] },
+    { id: "giao", k: ["nhan hang", "giao hang", "cai dat", "cai the nao", "cach cai", "de cai", "cai sao", "huong dan cai", "huong dan", "tai ve", "download", "github", "nhan duoc gi", "bao lau", "khi nao nhan", "zip"],
+      t: "Sau khi tiền về, Tool Xịn mời bạn vào repo riêng trên GitHub (hoặc gửi file zip nếu bạn không dùng GitHub), chậm nhất trong 24 giờ. Bạn cài bằng 2 lệnh /plugin trong Claude Code, rồi nói \"bắt đầu bộ skill video\", Claude tự lo phần còn lại.",
+      goi: ["Không có GitHub thì sao?", "Cần máy gì?", "Mua ngay"] },
+    { id: "kogh", k: ["khong co github", "khong dung github", "chua co github", "github la gi", "tao github"],
+      t: "Không sao. Bạn chọn \"Mình không dùng GitHub\" lúc đặt, Tool Xịn gửi file zip kèm hướng dẫn. Có GitHub thì tiện hơn vì nhận cập nhật tự động; tạo tài khoản ở github.com miễn phí, mất 2 phút.",
       dat: true },
-    { k: ["ho tro", "loi", "khong chay"],
-      t: "Người mua được hỗ trợ 6 tháng và nhận bản cập nhật. Skill bat-dau trong bộ tự kiểm tra máy và chỉ cách sửa lỗi thường gặp." },
-    { k: ["cong cu", "tool", "thu vien", "review"],
-      t: "Các công cụ Tool Xịn đã dùng thử nằm ở mục Thư viện, lọc được theo nhóm, có link GitHub và video.",
-      l: [["Mở Thư viện", "#thu-vien"]] },
-    { k: ["ai nao", "chatgpt", "gemini", "grok", "deepseek", "chon ai", "ai tot"],
-      t: "Mục AI hiện nay tóm tắt các AI lớn, mỗi AI mạnh ở việc gì và giá bao nhiêu, để bạn chọn đúng.",
-      l: [["Xem AI hiện nay", "#ai-hien-nay"]] },
-    { k: ["kenh", "youtube", "tiktok", "facebook", "theo doi", "video"],
+    { id: "may", k: ["claude", "can may", "can gi", "yeu cau", "windows", "mac", "macos", "linux", "cau hinh", "may tinh", "laptop", "ram", "dien thoai", "iphone", "android", "may yeu", "card", "gpu"],
+      t: "Bạn cần Claude Code (gói Claude Pro trở lên) trên máy Windows, macOS hoặc Linux, nên có RAM 8 GB và trống khoảng 3 GB. Không cần card đồ họa. Điện thoại thì không chạy được.",
+      goi: ["Claude Pro giá bao nhiêu?", "Không biết code dùng được không?", "Giá bao nhiêu?"] },
+    { id: "pro", k: ["claude pro", "goi pro", "tai khoan claude", "dang ky claude"],
+      t: "Claude Pro là gói trả phí của Anthropic, đăng ký ở claude.ai. Giá và cách thanh toán bạn xem trực tiếp trên trang của Claude vì có thể thay đổi. Có Pro là dùng được Claude Code.",
+      goi: ["Cần máy gì?", "Giá bao nhiêu?"] },
+    { id: "code", k: ["khong biet code", "biet code", "lap trinh", "kho khong", "de dung", "nguoi moi", "moi bat dau", "khong ranh may tinh"],
+      t: "Không cần biết code. Bạn nói chuyện với Claude bằng tiếng Việt như nhắn tin, ví dụ \"làm video bán tai nghe này\". Skill bắt đầu trong bộ tự kiểm tra máy và hướng dẫn từng bước khi cài.",
+      dat: true, goi: ["Cần máy gì?", "Có video mẫu không?"] },
+    { id: "mau", k: ["video mau", "demo", "xem thu", "dung thu", "vi du", "mau video", "trial", "free"],
+      t: "Video trên các kênh Tool Xịn đều làm bằng chính bộ skill này. Bạn xem YouTube @toolxinvn hoặc TikTok để thấy chất lượng thật trước khi mua. Bộ skill không có bản dùng thử miễn phí.",
+      l: [["Xem các kênh", "#kenh"]], dat: true },
+    { id: "tt", k: ["thanh toan", "chuyen khoan", "momo", "the ngan hang", "quet the", "ngan hang", "qr", "vi dien tu", "zalopay", "visa", "tra gop"],
+      t: "Bạn chuyển khoản bằng mã QR ngân hàng (VietQR), Bíp tạo mã có sẵn số tiền và mã đơn. App ngân hàng nào cũng quét được. Tool Xịn kiểm tra và gửi hàng trong vòng 24 giờ.",
+      dat: true },
+    { id: "dachuyen", k: ["da chuyen", "chuyen roi", "da thanh toan", "thanh toan roi", "chua nhan", "chua thay", "kiem tra don"],
+      t: "Cảm ơn bạn! Tool Xịn đối chiếu theo mã đơn TX… trong nội dung chuyển khoản và gửi hàng trong vòng 24 giờ. Nếu quá 24 giờ chưa nhận, bạn để lại Zalo hoặc email kèm mã đơn, Tool Xịn kiểm tra ngay.",
+      hoiLai: true },
+    { id: "hotro", k: ["ho tro", "loi", "khong chay", "bi loi", "sua loi", "cap nhat", "update", "bao hanh"],
+      t: "Người mua được hỗ trợ 6 tháng và nhận bản cập nhật. Skill bắt đầu trong bộ tự kiểm tra máy và chỉ cách sửa lỗi thường gặp. Lỗi khác thì bạn để lại liên hệ, Tool Xịn hỗ trợ trực tiếp.",
+      hoiLai: true },
+    { id: "hoantien", k: ["hoan tien", "tra lai", "doi tra", "refund", "khong hai long"],
+      t: "Bộ skill là sản phẩm số nên khó trả lại sau khi đã gửi. Nếu cài trên máy đáp ứng yêu cầu mà không chạy, Tool Xịn hỗ trợ tới khi chạy được. Trường hợp riêng, bạn để lại liên hệ để Tool Xịn trao đổi.",
+      hoiLai: true },
+    { id: "hoadon", k: ["hoa don", "vat", "xuat hoa don", "cong ty", "mua nhieu", "mua cho team", "nhieu may", "ban quyen", "bao nhieu may"],
+      t: "Mỗi bộ dùng cho một người. Mua cho nhóm, cần hóa đơn hoặc giá riêng, bạn để lại Zalo hoặc email, Tool Xịn báo lại.",
+      hoiLai: true },
+    { id: "kenh", k: ["kenh", "youtube", "tiktok", "facebook", "fb", "theo doi", "fanpage", "page"],
       t: "Tool Xịn có YouTube @toolxinvn (video hướng dẫn dài), TikTok, Facebook và Tool Xịn News. Tất cả nằm ở mục Kênh.",
       l: [["Xem các kênh", "#kenh"]] },
-    { k: ["chao", "hello", "hi", "alo", "xin chao"],
+    { id: "lienhe", k: ["lien he", "zalo", "email", "sdt", "so dien thoai", "nhan tin", "inbox", "gap nguoi", "admin", "nguoi that", "tu van"],
+      t: "Bạn để lại Zalo hoặc email ngay ở đây, Tool Xịn sẽ nhắn lại cho bạn.",
+      hoiLai: true },
+    { id: "congcu", k: ["cong cu", "tool", "thu vien", "review"],
+      t: "Các công cụ Tool Xịn đã dùng thử nằm ở mục Thư viện, lọc được theo nhóm, có link GitHub và video.",
+      l: [["Mở Thư viện", "#thu-vien"]] },
+    { id: "ai", k: ["ai nao", "chatgpt", "gemini", "grok", "deepseek", "chon ai", "ai tot", "ai nao tot", "so sanh ai"],
+      t: "Mục AI hiện nay tóm tắt các AI lớn, mỗi AI mạnh ở việc gì và giá bao nhiêu, để bạn chọn đúng.",
+      l: [["Xem AI hiện nay", "#ai-hien-nay"]] },
+    { id: "bip", k: ["ban la ai", "bip la ai", "may la ai", "robot", "nguoi hay may", "ai tra loi"],
+      t: "Mình là Bíp, trợ lý tự động của Tool Xịn. Mình trả lời sẵn các câu hay gặp ngay trên trang này. Câu nào khó, bạn để lại liên hệ để người thật của Tool Xịn trả lời.",
+      goi: ["Có những bộ nào?", "Giá bao nhiêu?"] },
+    { id: "camon", k: ["cam on", "thanks", "thank", "ok", "tot qua", "hay qua", "tuyet"],
+      t: "Bíp cảm ơn bạn! Cần gì cứ hỏi Bíp nhé." },
+    { id: "tambiet", k: ["tam biet", "bye", "hen gap lai"],
+      t: "Tạm biệt bạn, hẹn gặp lại ở video sau của Tool Xịn!" },
+    { id: "chao", k: ["chao", "hello", "hi", "alo", "xin chao", "hey", "shop oi", "ad oi", "admin oi"],
       t: "Chào bạn! Bạn muốn hỏi gì? Chọn một nút bên dưới hoặc gõ câu hỏi nhé." }
   ];
-  var GOI = ["Giá bao nhiêu?", "Mua ngay", "Bộ skill có gì?", "Cần máy gì?", "Mua xong nhận hàng thế nào?"];
+  var GOI = ["Có những bộ nào?", "Giá bao nhiêu?", "Mua ngay", "Bộ skill có gì?", "Cần máy gì?", "Mua xong nhận hàng thế nào?"];
 
+  // Chấm điểm: mỗi từ khóa khớp nguyên từ cộng điểm theo độ dài, mục điểm cao nhất thắng.
   function traLoi(cau) {
-    var c = khongDau(cau);
-    for (var i = 0; i < Y.length; i++) {
-      for (var j = 0; j < Y[i].k.length; j++) {
-        if (c.indexOf(Y[i].k[j]) !== -1) return Y[i];
-      }
+    var c = chuan(cau), tot = null, diem = 0;
+    var bo = timBo(c);
+    if (bo && bo.tt === "sap") {
+      return { t: bo.ten + " đang ở trạng thái Sắp mở, chưa nhận đơn và chưa có giá. " + bo.mo + "\nHiện Tool Xịn đang bán Bộ Skill Video Tiếng Việt.",
+        l: [["Xem các bộ", "#san-pham"]], goi: ["Có những bộ nào?", "Bộ skill có gì?"] };
     }
-    return { t: "Câu này Bíp chưa trả lời được. Bạn để lại Zalo hoặc email, Tool Xịn sẽ trả lời bạn.", hoiLai: true };
+    for (var i = 0; i < Y.length; i++) {
+      var d = 0;
+      for (var j = 0; j < Y[i].k.length; j++) if (coTu(c, Y[i].k[j])) d += Y[i].k[j].split(" ").length * 2 + 1;
+      if (d > diem) { diem = d; tot = Y[i]; }
+    }
+    if (tot) return tot;
+    return { t: "Câu này Bíp chưa trả lời được. Bạn thử chọn một nút bên dưới, hoặc để lại Zalo hay email để Tool Xịn trả lời bạn.", hoiLai: true,
+      goi: ["Có những bộ nào?", "Giá bao nhiêu?", "Cần máy gì?"] };
   }
 
   // Bíp sống: vẽ bằng canvas với đúng bộ vẽ Bíp của xưởng video (bip-song.js).
@@ -318,24 +393,43 @@
       return;
     }
     if (buoc === "gh") { xongGithub(cau.replace(/^@/, "").slice(0, 60)); return; }
-    var c = khongDau(cau);
-    if (c === "mua ngay" || c.indexOf("mua ngay") === 0 || c === "dat mua") { setTimeout(function () { batDauDat(); }, 300); return; }
+    var c = chuan(cau);
+    var boHoi = timBo(c);
+    var boSap = boHoi && boHoi.tt === "sap";
+    if (!boSap && (c === "mua ngay" || c.indexOf("mua ngay") === 0 || c === "dat mua")) { setTimeout(function () { batDauDat(); }, 300); return; }
     var r = traLoi(cau);
+    var go = dangGo();
     setTimeout(function () {
+      go.remove();
       var l = (r.l || []).slice();
       if (r.dat) l.push(["Mua ngay", function () { batDauDat(); }]);
-      if (r.hoiLai) l.push(["Để lại liên hệ", function () { batDauDat(cau.slice(0, 200)); }]);
+      if (r.hoiLai) l.push([r.hoiLaiChu || "Để lại liên hệ", function () { batDauDat(cau.slice(0, 200)); }]);
       them(r.t, "bip", l);
-    }, 350);
+      if (r.goi) datGoi(r.goi);
+    }, Math.min(1400, 450 + r.t.length * 4));
   }
 
-  GOI.forEach(function (g) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.textContent = g;
-    b.addEventListener("click", function () { hoi(g); });
-    goi.appendChild(b);
-  });
+  // Nút gợi ý đổi theo câu vừa trả lời.
+  function datGoi(dsGoi) {
+    goi.innerHTML = "";
+    dsGoi.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = g;
+      b.addEventListener("click", function () { hoi(g); });
+      goi.appendChild(b);
+    });
+  }
+  datGoi(GOI);
+  function dangGo() {
+    var d = document.createElement("div");
+    d.className = "tl-tn tl-bip tl-go";
+    d.setAttribute("aria-label", "Bíp đang trả lời");
+    d.innerHTML = "<i></i><i></i><i></i>";
+    ds.appendChild(d);
+    ds.scrollTop = ds.scrollHeight;
+    return d;
+  }
 
   var daMo = false;
   function mo() {
