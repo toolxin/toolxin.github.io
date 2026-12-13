@@ -370,7 +370,7 @@ html:not(.toi) .pro .hop{background:#fff;box-shadow:0 0 0 1px rgba(10,108,255,.2
 <dl class="tt-mua">
 <div><dt>Cần có</dt><dd>Claude Code (gói Claude Pro trở lên), máy Windows, macOS hoặc Linux, RAM 8 GB, trống 3 GB. Không cần card đồ họa, không chạy trên điện thoại.</dd></div>
 <div><dt>Không biết code?</dt><dd>Vẫn dùng được. Bạn nói với Claude bằng tiếng Việt, skill bắt đầu tự kiểm tra máy và hướng dẫn từng bước.</dd></div>
-<div><dt>Nhận hàng</dt><dd>Tiền về là Tool Xịn mời GitHub của bạn vào repo riêng (hoặc gửi file zip qua email), chậm nhất 24 giờ. Cài bằng 2 lệnh /plugin.</dd></div>
+<div><dt>Nhận hàng</dt><dd>Cần có tài khoản GitHub (tạo miễn phí). Tiền về là Tool Xịn mời GitHub của bạn vào repo riêng, chậm nhất 24 giờ. Cài bằng 2 lệnh /plugin.</dd></div>
 <div><dt>Cập nhật, hỗ trợ</dt><dd>6 tháng cập nhật và hỗ trợ cài đặt. Video mẫu: các video trên kênh Tool Xịn đều làm bằng bộ này.</dd></div>
 </dl>
 <div class="nuts"><a class="btn a" id="mua" href="#san-pham">Mua ngay</a></div>
@@ -476,6 +476,6 @@ fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{dsa=d;nutA();veA(
 fetch('cong-cu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
 }
 </script>
-<script src="tro-ly.js?v=8" defer></script>
+<script src="tro-ly.js?v=9" defer></script>
 </body>
 </html>

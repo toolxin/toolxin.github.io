@@ -107,11 +107,11 @@
       l: [["Xem mô tả sản phẩm", "#mo-ta-video"]],
       dat: true, goi: ["Giá bao nhiêu?", "Không biết code dùng được không?", "Có video mẫu không?"] },
     { id: "giao", k: ["nhan hang", "giao hang", "cai dat", "cai the nao", "cach cai", "de cai", "cai sao", "huong dan cai", "huong dan", "tai ve", "download", "github", "nhan duoc gi", "bao lau", "khi nao nhan", "zip"],
-      t: "Sau khi tiền về, Tool Xịn mời bạn vào repo riêng trên GitHub (hoặc gửi file zip nếu bạn không dùng GitHub), chậm nhất trong 24 giờ. Bạn cài bằng 2 lệnh /plugin trong Claude Code, rồi nói \"bắt đầu bộ skill video\", Claude tự lo phần còn lại.",
+      t: "Sau khi tiền về, Tool Xịn mời bạn vào repo riêng trên GitHub chậm nhất trong 24 giờ. Khi đặt hàng bạn cần có tài khoản GitHub. Bạn cài bằng 2 lệnh /plugin trong Claude Code, rồi nói \"bắt đầu bộ skill video\", Claude tự lo phần còn lại.",
       goi: ["Không có GitHub thì sao?", "Cần máy gì?", "Mua ngay"] },
     { id: "kogh", k: ["khong co github", "khong dung github", "chua co github", "github la gi", "tao github"],
-      t: "Không sao. Bạn chọn \"Mình không dùng GitHub\" lúc đặt, Tool Xịn gửi file zip kèm hướng dẫn. Có GitHub thì tiện hơn vì nhận cập nhật tự động; tạo tài khoản ở github.com miễn phí, mất 2 phút.",
-      dat: true },
+      t: "Tài khoản GitHub là bắt buộc khi đặt hàng, vì Tool Xịn giao bộ skill qua repo riêng trên GitHub và bạn nhận cập nhật tự động ở đó. Tạo tài khoản ở github.com miễn phí, mất khoảng 2 phút.",
+      l: [["Tạo tài khoản GitHub", "https://github.com/signup"]], dat: true },
     { id: "may", k: ["claude", "can may", "can gi", "yeu cau", "windows", "mac", "macos", "linux", "cau hinh", "may tinh", "laptop", "ram", "dien thoai", "iphone", "android", "may yeu", "card", "gpu", "claude pro", "goi pro"],
       t: "Cần Claude Code (gói Claude Pro) trên Windows, macOS hoặc Linux. Cấu hình máy chi tiết có trong mô tả sản phẩm.",
       l: [["Xem mô tả sản phẩm", "#mo-ta-video"]],
@@ -312,7 +312,7 @@
     img.addEventListener("load", function () { ds.scrollTop = ds.scrollHeight; });
     ds.scrollTop = ds.scrollHeight;
     setTimeout(function () {
-      them("Nhớ ghi đúng nội dung " + ma + " nhé. Tool Xịn kiểm tra tiền về rồi gửi lời mời GitHub (hoặc file zip) qua " + don.lh + " trong vòng 24 giờ. Cần gì cứ hỏi Bíp ở đây.", "bip");
+      them("Nhớ ghi đúng nội dung " + ma + " nhé. Tool Xịn kiểm tra tiền về rồi gửi lời mời vào repo cho GitHub " + don.gh + " trong vòng 24 giờ, kèm hướng dẫn qua " + don.lh + ". Cần gì cứ hỏi Bíp ở đây.", "bip");
     }, 600);
   }
   function xongGithub(gh) {
@@ -377,10 +377,10 @@
   }
   function hoiGithub() {
     buoc = "gh";
-    datGoi(["Mình không dùng GitHub", "Hủy đặt hàng"]);
+    datGoi(["Hủy đặt hàng"]);
     setTimeout(function () {
-      them("Tên tài khoản GitHub của bạn là gì? Tool Xịn mời tài khoản này vào repo để bạn cài và nhận cập nhật.", "bip",
-        [["Mình không dùng GitHub", function () { if (buoc === "gh") { them("Mình không dùng GitHub", "ban"); xongGithub("không dùng GitHub (gửi zip)"); } }]]);
+      them("Bạn cho Bíp tên tài khoản GitHub nhé (bắt buộc). Tool Xịn mời tài khoản này vào repo riêng để bạn cài và nhận cập nhật. Chưa có thì tạo miễn phí ở github.com, mất 2 phút.", "bip",
+        [["Tạo tài khoản GitHub", "https://github.com/signup"], ["Hủy đặt hàng", function () { hoi("Hủy"); }]]);
     }, 300);
   }
   function hoi(cau) {
@@ -399,7 +399,7 @@
       var rr = traLoi(cau);
       if (!rr.khongBiet || cau.indexOf(" ") !== -1) { buoc = null; tamDung = true; }
     }
-    if (buoc === "gh" && !hopLeGh(cau.replace(/^@/, "")) && !/khong (dung|co) github/.test(cc)) {
+    if (buoc === "gh" && cau.indexOf(" ") !== -1 && !/github/.test(cc) && !traLoi(cau).khongBiet) {
       buoc = null; tamDung = true;
     }
     if (buoc === "lh") {
@@ -415,17 +415,28 @@
           .catch(function () { them("Mạng đang lỗi, bạn thử gửi lại giúp Bíp nhé.", "bip"); });
         return;
       }
-      buoc = "gh";
-      datGoi(["Mình không dùng GitHub", "Hủy đặt hàng"]);
-      setTimeout(function () {
-        them("Tên tài khoản GitHub của bạn là gì? Tool Xịn mời tài khoản này vào repo để bạn cài và nhận cập nhật.", "bip",
-          [["Mình không dùng GitHub", function () { if (buoc === "gh") { them("Mình không dùng GitHub", "ban"); xongGithub("không dùng GitHub (gửi zip)"); } }]]);
-      }, 300);
+      hoiGithub();
       return;
     }
     if (buoc === "gh") {
-      if (/khong (dung|co) github/.test(cc)) { xongGithub("không dùng GitHub (gửi zip)"); return; }
-      xongGithub(cau.replace(/^@/, "").slice(0, 39)); return;
+      var ten = cau.replace(/^@/, "").replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\/.*$/, "").trim();
+      if (!hopLeGh(ten)) {
+        setTimeout(function () { them("Tên GitHub chỉ gồm chữ, số và dấu gạch ngang, không dấu cách (ví dụ: nguyenvana). Chưa có tên GitHub thì Bíp chưa tạo đơn được, bạn gõ lại giúp Bíp nhé.", "bip",
+          [["Tạo tài khoản GitHub", "https://github.com/signup"], ["Hủy đặt hàng", function () { hoi("Hủy"); }]]); }, 300);
+        return;
+      }
+      // Kiểm tra tên có thật trên GitHub. Mạng lỗi hoặc GitHub giới hạn lượt thì vẫn cho qua.
+      var go2 = dangGo();
+      fetch("https://api.github.com/users/" + encodeURIComponent(ten)).then(function (r) {
+        go2.remove();
+        if (r.status === 404) {
+          them("Bíp không tìm thấy tài khoản GitHub \"" + ten + "\". Bạn kiểm tra lại tên (xem ở góc phải trên github.com) rồi gõ lại nhé.", "bip",
+            [["Tạo tài khoản GitHub", "https://github.com/signup"], ["Hủy đặt hàng", function () { hoi("Hủy"); }]]);
+          return;
+        }
+        if (buoc === "gh") xongGithub(ten);
+      }).catch(function () { go2.remove(); if (buoc === "gh") xongGithub(ten); });
+      return;
     }
     var c = chuan(cau);
     var boHoi = timBo(c);
