@@ -1,15 +1,198 @@
 [
-{"ten":"ChatGPT","hang":"OpenAI","mau":"#10a37f","nhom":"chat","mh":"GPT-6.2 Sol, GPT-6.2 Astra","diem":["Làm được đủ thứ: chat, tạo ảnh, nói chuyện bằng giọng, nghiên cứu sâu","Bản 6.3 Astra đang ra mắt, phân tích được cả video và âm thanh"],"hop":"Việc hằng ngày, viết lách, làm ảnh","gia":"Miễn phí · Go $8 · Plus $20/tháng","link":"https://chatgpt.com"},
-{"ten":"Claude","hang":"Anthropic","mau":"#d97757","nhom":"chat","mh":"Claude Fable 5.2, Opus 5.5, Sonnet 5.5","diem":["Viết code trong dự án thật rất mạnh, có sẵn Claude Code","Văn viết tự nhiên, giữ mạch tốt cho dự án dài"],"hop":"Lập trình, viết bài, dự án dài nhiều bước","gia":"Miễn phí · Pro $20 · Max từ $100/tháng","link":"https://claude.ai"},
-{"ten":"Gemini","hang":"Google","mau":"#4285f4","nhom":"chat","mh":"Gemini 4 Neon, Gemini 4 Carbon","diem":["Đọc tài liệu rất dài (tới 1 triệu token), trả lời nhanh","Gắn sẵn với Gmail, Drive, Docs và các app Google"],"hop":"Người dùng Google, nghiên cứu","gia":"Miễn phí · AI Plus $4.99 · Pro $19.99/tháng","link":"https://gemini.google.com"},
-{"ten":"Grok","hang":"xAI","mau":"#111111","nhom":"chat","mh":"Grok 4.7","diem":["Đọc được tin đang nóng trên X theo thời gian thực","Có giọng nói, tạo ảnh và video"],"hop":"Người dùng X, theo dõi tin nóng","gia":"Miễn phí · gói X Plus từ $8/tháng","link":"https://grok.com"},
-{"ten":"DeepSeek","hang":"DeepSeek","mau":"#4d6bfe","nhom":"chat","mh":"DeepSeek V4.1 Flash (mã nguồn mở)","diem":["API rẻ nhất trong nhóm, tải mô hình về chạy riêng được","Hợp với agent và tự động hóa"],"hop":"Lập trình viên cần tiết kiệm","gia":"Web và app miễn phí · API từ $0.30/1 triệu token","link":"https://chat.deepseek.com"},
-{"ten":"Mistral","hang":"Mistral AI (Pháp)","mau":"#fa520f","nhom":"chat","mh":"Mistral Medium 3.5 (mô hình mở)","diem":["Công ty châu Âu, mô hình mở","Có tạo ảnh, giọng nói, nghiên cứu sâu"],"hop":"Ai cần mô hình mở","gia":"Miễn phí · Pro $14.99/tháng","link":"https://mistral.ai"},
-{"ten":"ElevenLabs","hang":"ElevenLabs","mau":"#000000","nhom":"giong","mh":"","diem":["Đọc văn bản thành giọng rất tự nhiên, có tiếng Việt","Nhân bản giọng, lồng tiếng video sang ngôn ngữ khác, tạo hiệu ứng âm thanh"],"hop":"Làm video, podcast, sách nói, lồng tiếng","gia":"Có gói miễn phí để thử","link":"https://try.elevenlabs.io/802ubxvjlld0","aff":true},
-{"ten":"Suno","hang":"Suno","mau":"#f5a623","nhom":"giong","mh":"","diem":["Viết lời hoặc mô tả, AI làm cả bài hát có giọng hát","Làm được nhạc nền không lời cho video"],"hop":"Làm nhạc cho video, nhạc vui","gia":"Có gói miễn phí để thử","link":"https://suno.com"},
-{"ten":"Runway","hang":"Runway","mau":"#6b46ff","nhom":"video","mh":"","diem":["Tạo video từ chữ hoặc từ ảnh","Bộ công cụ chỉnh video bằng AI"],"hop":"Làm cảnh quay, video sáng tạo","gia":"Có tín dụng miễn phí để thử","link":"https://runwayml.com"},
-{"ten":"HeyGen","hang":"HeyGen","mau":"#7559ff","nhom":"video","mh":"","diem":["Avatar AI đứng nói theo kịch bản","Dịch video và lồng tiếng sang ngôn ngữ khác, khớp khẩu hình"],"hop":"Video giới thiệu, đào tạo, bán hàng","gia":"Có gói miễn phí để thử","link":"https://www.heygen.com"},
-{"ten":"Midjourney","hang":"Midjourney","mau":"#1b1b1f","nhom":"anh","mh":"","diem":["Ảnh nghệ thuật đẹp, giàu chi tiết từ một câu mô tả","Nhiều phong cách, chỉnh sửa và mở rộng ảnh"],"hop":"Ảnh bìa, minh họa, ý tưởng thiết kế","gia":"Trả phí theo tháng","link":"https://www.midjourney.com"},
-{"ten":"Gamma","hang":"Gamma","mau":"#7b5cff","nhom":"slide","mh":"","diem":["Gõ một câu, ra bộ slide hoặc trang web có bố cục sẵn","Sửa nội dung bằng cách nói với AI"],"hop":"Thuyết trình, báo cáo, trang giới thiệu nhanh","gia":"Có gói miễn phí để thử","link":"https://gamma.app"},
-{"ten":"Cursor","hang":"Anysphere","mau":"#000000","nhom":"code","mh":"","diem":["Trình soạn code có AI viết, sửa, giải thích code ngay trong dự án","Chọn được nhiều mô hình AI khác nhau"],"hop":"Lập trình viên muốn AI ngay trong trình soạn code","gia":"Có gói miễn phí để thử","link":"https://cursor.com"}
+{
+"ten": "ChatGPT",
+"hang": "OpenAI",
+"mau": "#10a37f",
+"nhom": "chat",
+"mh": "GPT-6.2 Sol, GPT-6.2 Astra",
+"diem": [
+"Làm được đủ thứ: chat, tạo ảnh, nói chuyện bằng giọng, nghiên cứu sâu",
+"Bản 6.3 Astra đang ra mắt, phân tích được cả video và âm thanh"
+],
+"hop": "Việc hằng ngày, viết lách, làm ảnh",
+"gia": "Miễn phí · Go $8 · Plus $20/tháng",
+"link": "https://chatgpt.com",
+"dom": "chatgpt.com"
+},
+{
+"ten": "Claude",
+"hang": "Anthropic",
+"mau": "#d97757",
+"nhom": "chat",
+"mh": "Claude Fable 5.2, Opus 5.5, Sonnet 5.5",
+"diem": [
+"Viết code trong dự án thật rất mạnh, có sẵn Claude Code",
+"Văn viết tự nhiên, giữ mạch tốt cho dự án dài"
+],
+"hop": "Lập trình, viết bài, dự án dài nhiều bước",
+"gia": "Miễn phí · Pro $20 · Max từ $100/tháng",
+"link": "https://claude.ai",
+"dom": "claude.ai"
+},
+{
+"ten": "Gemini",
+"hang": "Google",
+"mau": "#4285f4",
+"nhom": "chat",
+"mh": "Gemini 4 Neon, Gemini 4 Carbon",
+"diem": [
+"Đọc tài liệu rất dài (tới 1 triệu token), trả lời nhanh",
+"Gắn sẵn với Gmail, Drive, Docs và các app Google"
+],
+"hop": "Người dùng Google, nghiên cứu",
+"gia": "Miễn phí · AI Plus $4.99 · Pro $19.99/tháng",
+"link": "https://gemini.google.com",
+"dom": "gemini.google.com"
+},
+{
+"ten": "Grok",
+"hang": "xAI",
+"mau": "#111111",
+"nhom": "chat",
+"mh": "Grok 4.7",
+"diem": [
+"Đọc được tin đang nóng trên X theo thời gian thực",
+"Có giọng nói, tạo ảnh và video"
+],
+"hop": "Người dùng X, theo dõi tin nóng",
+"gia": "Miễn phí · gói X Plus từ $8/tháng",
+"link": "https://grok.com",
+"dom": "grok.com"
+},
+{
+"ten": "DeepSeek",
+"hang": "DeepSeek",
+"mau": "#4d6bfe",
+"nhom": "chat",
+"mh": "DeepSeek V4.1 Flash (mã nguồn mở)",
+"diem": [
+"API rẻ nhất trong nhóm, tải mô hình về chạy riêng được",
+"Hợp với agent và tự động hóa"
+],
+"hop": "Lập trình viên cần tiết kiệm",
+"gia": "Web và app miễn phí · API từ $0.30/1 triệu token",
+"link": "https://chat.deepseek.com",
+"dom": "deepseek.com"
+},
+{
+"ten": "Mistral",
+"hang": "Mistral AI (Pháp)",
+"mau": "#fa520f",
+"nhom": "chat",
+"mh": "Mistral Medium 3.5 (mô hình mở)",
+"diem": [
+"Công ty châu Âu, mô hình mở",
+"Có tạo ảnh, giọng nói, nghiên cứu sâu"
+],
+"hop": "Ai cần mô hình mở",
+"gia": "Miễn phí · Pro $14.99/tháng",
+"link": "https://mistral.ai",
+"dom": "mistral.ai"
+},
+{
+"ten": "ElevenLabs",
+"hang": "ElevenLabs",
+"mau": "#000000",
+"nhom": "giong",
+"mh": "",
+"diem": [
+"Đọc văn bản thành giọng rất tự nhiên, có tiếng Việt",
+"Nhân bản giọng, lồng tiếng video sang ngôn ngữ khác, tạo hiệu ứng âm thanh"
+],
+"hop": "Làm video, podcast, sách nói, lồng tiếng",
+"gia": "Có gói miễn phí để thử",
+"link": "https://try.elevenlabs.io/802ubxvjlld0",
+"aff": true,
+"dom": "elevenlabs.io"
+},
+{
+"ten": "Suno",
+"hang": "Suno",
+"mau": "#f5a623",
+"nhom": "giong",
+"mh": "",
+"diem": [
+"Viết lời hoặc mô tả, AI làm cả bài hát có giọng hát",
+"Làm được nhạc nền không lời cho video"
+],
+"hop": "Làm nhạc cho video, nhạc vui",
+"gia": "Có gói miễn phí để thử",
+"link": "https://suno.com",
+"dom": "suno.com"
+},
+{
+"ten": "Runway",
+"hang": "Runway",
+"mau": "#6b46ff",
+"nhom": "video",
+"mh": "",
+"diem": [
+"Tạo video từ chữ hoặc từ ảnh",
+"Bộ công cụ chỉnh video bằng AI"
+],
+"hop": "Làm cảnh quay, video sáng tạo",
+"gia": "Có tín dụng miễn phí để thử",
+"link": "https://runwayml.com",
+"dom": "runwayml.com"
+},
+{
+"ten": "HeyGen",
+"hang": "HeyGen",
+"mau": "#7559ff",
+"nhom": "video",
+"mh": "",
+"diem": [
+"Avatar AI đứng nói theo kịch bản",
+"Dịch video và lồng tiếng sang ngôn ngữ khác, khớp khẩu hình"
+],
+"hop": "Video giới thiệu, đào tạo, bán hàng",
+"gia": "Có gói miễn phí để thử",
+"link": "https://www.heygen.com",
+"dom": "heygen.com"
+},
+{
+"ten": "Midjourney",
+"hang": "Midjourney",
+"mau": "#1b1b1f",
+"nhom": "anh",
+"mh": "",
+"diem": [
+"Ảnh nghệ thuật đẹp, giàu chi tiết từ một câu mô tả",
+"Nhiều phong cách, chỉnh sửa và mở rộng ảnh"
+],
+"hop": "Ảnh bìa, minh họa, ý tưởng thiết kế",
+"gia": "Trả phí theo tháng",
+"link": "https://www.midjourney.com",
+"dom": "midjourney.com"
+},
+{
+"ten": "Gamma",
+"hang": "Gamma",
+"mau": "#7b5cff",
+"nhom": "slide",
+"mh": "",
+"diem": [
+"Gõ một câu, ra bộ slide hoặc trang web có bố cục sẵn",
+"Sửa nội dung bằng cách nói với AI"
+],
+"hop": "Thuyết trình, báo cáo, trang giới thiệu nhanh",
+"gia": "Có gói miễn phí để thử",
+"link": "https://gamma.app",
+"dom": "gamma.app"
+},
+{
+"ten": "Cursor",
+"hang": "Anysphere",
+"mau": "#000000",
+"nhom": "code",
+"mh": "",
+"diem": [
+"Trình soạn code có AI viết, sửa, giải thích code ngay trong dự án",
+"Chọn được nhiều mô hình AI khác nhau"
+],
+"hop": "Lập trình viên muốn AI ngay trong trình soạn code",
+"gia": "Có gói miễn phí để thử",
+"link": "https://cursor.com",
+"dom": "cursor.com"
+}
 ]
