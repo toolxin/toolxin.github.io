@@ -419,5 +419,6 @@ fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{dsa=d;nutA();veA(
 fetch('cong-cu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
 }
 </script>
+<script src="tro-ly.js" defer></script>
 </body>
 </html>
