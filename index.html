@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tool Xịn · Link</title>
-<meta name="claude:search" content="Trang giới thiệu chính thức của kênh Tool Xịn và Tool Xịn News, nền xanh nhạt sáng với viền neon xanh dương với robot Bíp đi qua đi lại. Có lưới nút sang YouTube, TikTok, Facebook, Shorts, thư viện công cụ AI đã review chia theo nhóm có tìm kiếm, và các phần giới thiệu kênh, cam kết nội dung, bản tin công nghệ. Giống Linktree kết hợp trang giới thiệu thương hiệu.">
+<meta name="claude:search" content="Trang giới thiệu chính thức của kênh Tool Xịn và Tool Xịn News, nền xanh nhạt sáng với viền neon xanh dương, có công tắc chuyển sang nền tối với robot Bíp đi qua đi lại. Có lưới nút sang YouTube, TikTok, Facebook, Shorts, thư viện công cụ AI đã review chia theo nhóm có tìm kiếm, và các phần giới thiệu kênh, cam kết nội dung, bản tin công nghệ. Giống Linktree kết hợp trang giới thiệu thương hiệu.">
 <meta name="description" content="Tool Xịn: thử thật các công cụ AI, nói thật, có link. Tool Xịn News: bản tin AI, công nghệ, khoa học bằng ảnh, có nguồn.">
-<meta name="theme-color" content="#e9f6ff">
+<meta name="theme-color" content="#e9f6ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#050a24" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Tool Xịn · Thử thật · Nói thật · Có link">
 <meta property="og:description" content="Kênh thử công cụ AI bằng tiếng Việt và bản tin công nghệ có nguồn.">
 <meta property="og:image" content="https://toolxin.github.io/thumb.webp">
+<script>try{if(localStorage.getItem("toolxin-giao-dien")==="toi")document.documentElement.classList.add("toi")}catch(e){}</script>
 <link rel="icon" href="bip.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -161,47 +162,64 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justif
 footer .lk{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--suong)}
 @media(max-width:640px){.san{height:230px}.btn{padding:11px 14px}}
 /* giao dien sang: xanh nhat + neon */
-:root{--suong:#0b1b4d;--mo:#3d4f86;--vien:rgba(10,108,255,.22);--neon:#0a6cff;--cyan:#00c8ff}
-html{background:#e9f6ff}
-body{color:var(--suong);background:radial-gradient(60vw 45vw at 90% -5%,#fff,transparent 60%),radial-gradient(50vw 50vw at -5% 40%,rgba(0,200,255,.25),transparent 60%),radial-gradient(60vw 50vw at 95% 80%,rgba(10,108,255,.18),transparent 60%),linear-gradient(180deg,#f3faff 0%,#dff1ff 50%,#cfe8ff 100%)}
-body:before{opacity:.7}
-nav{background:rgba(255,255,255,.78)!important;border-bottom:1px solid rgba(10,108,255,.25)}
-.logo span{color:var(--neon)}
-nav .menu{color:var(--mo)}nav .menu a:hover{color:var(--neon)}
-.nho,.btn.a{background:var(--neon)!important;color:#fff!important;box-shadow:0 0 16px rgba(0,200,255,.7),0 6px 20px rgba(10,108,255,.35)!important}
-.btn.b{background:#fff;color:var(--suong);border-color:rgba(10,108,255,.35)}
-.nhan{color:var(--neon);background:rgba(10,108,255,.08);border-color:rgba(10,108,255,.35)}
-.nhan:before{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-h1{text-shadow:0 0 22px rgba(0,200,255,.35)!important}
-h1 .gr{background:linear-gradient(90deg,var(--neon),var(--cyan))!important;-webkit-background-clip:text!important;background-clip:text!important}
-h2{text-shadow:none!important}
-.tieude em{color:var(--neon)!important;text-shadow:0 0 10px rgba(0,200,255,.45)!important}
-.k,.cc article,.tinh div,.ds li,.gap,.news{background:rgba(255,255,255,.9)!important;border:1px solid rgba(10,108,255,.35)!important;box-shadow:0 0 16px rgba(0,200,255,.3),0 8px 24px rgba(10,108,255,.12)!important}
-.k:hover{border-color:var(--cyan)!important;box-shadow:0 0 26px rgba(0,200,255,.6)!important}
-.k i{color:var(--neon)}
-.k.lon{background:linear-gradient(135deg,#ff2e63,#ff5c8a)!important;color:#fff;border-color:#ff5c8a!important}
-.k.lon em,.k.lon small,.k.lon i{color:#fff}
-.cc .tag{background:var(--neon);color:#fff}
-.cc .hd a{color:#fff;background:#24292f;border-color:#24292f}
-.cc .hd a.tt{background:#111;border-color:#111}.cc .hd a.yt{background:#ff0033;border-color:#ff0033}
-.loc button{background:#fff;color:var(--mo);border-color:rgba(10,108,255,.3)}
-.loc button[aria-pressed=true]{background:var(--neon)!important;color:#fff!important;border-color:var(--neon)!important;box-shadow:0 0 14px rgba(0,200,255,.6)!important}
-.tim{background:#fff;color:var(--suong);border-color:rgba(10,108,255,.35)}
-.ds li:before{background:rgba(10,108,255,.12);color:var(--neon)}
-.san{background:radial-gradient(circle at 50% 38%,#fff,transparent 55%),linear-gradient(180deg,#c9ecff,#7cc4ff)!important;border:1px solid rgba(10,108,255,.35)!important;box-shadow:0 0 30px rgba(0,200,255,.45)!important}
-.san .vong{border-color:rgba(10,108,255,.35)}
-.news h3 span{color:var(--neon)}
-.khung{box-shadow:0 0 24px rgba(0,200,255,.35),0 16px 40px rgba(10,108,255,.2)}
-footer{background:rgba(255,255,255,.75)!important;border-top:1px solid rgba(10,108,255,.3)!important;color:var(--mo)}
-footer .lk{color:var(--neon)}
-.xuong{color:var(--neon)}
+html:not(.toi){--suong:#0b1b4d;--mo:#3d4f86;--vien:rgba(10,108,255,.22);--neon:#0a6cff;--cyan:#00c8ff}
+html:not(.toi){background:#e9f6ff}
+html:not(.toi) body{color:var(--suong);background:radial-gradient(60vw 45vw at 90% -5%,#fff,transparent 60%),radial-gradient(50vw 50vw at -5% 40%,rgba(0,200,255,.25),transparent 60%),radial-gradient(60vw 50vw at 95% 80%,rgba(10,108,255,.18),transparent 60%),linear-gradient(180deg,#f3faff 0%,#dff1ff 50%,#cfe8ff 100%)}
+html:not(.toi) body:before{opacity:.7}
+html:not(.toi) nav{background:rgba(255,255,255,.78)!important;border-bottom:1px solid rgba(10,108,255,.25)}
+html:not(.toi) .logo span{color:var(--neon)}
+html:not(.toi) nav .menu{color:var(--mo)}html:not(.toi) nav .menu a:hover{color:var(--neon)}
+html:not(.toi) .nho,html:not(.toi) .btn.a{background:var(--neon)!important;color:#fff!important;box-shadow:0 0 16px rgba(0,200,255,.7),0 6px 20px rgba(10,108,255,.35)!important}
+html:not(.toi) .btn.b{background:#fff;color:var(--suong);border-color:rgba(10,108,255,.35)}
+html:not(.toi) .nhan{color:var(--neon);background:rgba(10,108,255,.08);border-color:rgba(10,108,255,.35)}
+html:not(.toi) .nhan:before{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+html:not(.toi) h1{text-shadow:0 0 22px rgba(0,200,255,.35)!important}
+html:not(.toi) h1 .gr{background:linear-gradient(90deg,var(--neon),var(--cyan))!important;-webkit-background-clip:text!important;background-clip:text!important}
+html:not(.toi) h2{text-shadow:none!important}
+html:not(.toi) .tieude em{color:var(--neon)!important;text-shadow:0 0 10px rgba(0,200,255,.45)!important}
+html:not(.toi) .k,html:not(.toi) .cc article,html:not(.toi) .tinh div,html:not(.toi) .ds li,html:not(.toi) .gap,html:not(.toi) .news{background:rgba(255,255,255,.9)!important;border:1px solid rgba(10,108,255,.35)!important;box-shadow:0 0 16px rgba(0,200,255,.3),0 8px 24px rgba(10,108,255,.12)!important}
+html:not(.toi) .k:hover{border-color:var(--cyan)!important;box-shadow:0 0 26px rgba(0,200,255,.6)!important}
+html:not(.toi) .k i{color:var(--neon)}
+html:not(.toi) .k.lon{background:linear-gradient(135deg,#ff2e63,#ff5c8a)!important;color:#fff;border-color:#ff5c8a!important}
+html:not(.toi) .k.lon em,html:not(.toi) .k.lon small,html:not(.toi) .k.lon i{color:#fff}
+html:not(.toi) .cc .tag{background:var(--neon);color:#fff}
+html:not(.toi) .cc .hd a{color:#fff;background:#24292f;border-color:#24292f}
+html:not(.toi) .cc .hd a.tt{background:#111;border-color:#111}html:not(.toi) .cc .hd a.yt{background:#ff0033;border-color:#ff0033}
+html:not(.toi) .loc button{background:#fff;color:var(--mo);border-color:rgba(10,108,255,.3)}
+html:not(.toi) .loc button[aria-pressed=true]{background:var(--neon)!important;color:#fff!important;border-color:var(--neon)!important;box-shadow:0 0 14px rgba(0,200,255,.6)!important}
+html:not(.toi) .tim{background:#fff;color:var(--suong);border-color:rgba(10,108,255,.35)}
+html:not(.toi) .ds li:before{background:rgba(10,108,255,.12);color:var(--neon)}
+html:not(.toi) .san{background:radial-gradient(circle at 50% 38%,#fff,transparent 55%),linear-gradient(180deg,#c9ecff,#7cc4ff)!important;border:1px solid rgba(10,108,255,.35)!important;box-shadow:0 0 30px rgba(0,200,255,.45)!important}
+html:not(.toi) .san .vong{border-color:rgba(10,108,255,.35)}
+html:not(.toi) .news h3 span{color:var(--neon)}
+html:not(.toi) .khung{box-shadow:0 0 24px rgba(0,200,255,.35),0 16px 40px rgba(10,108,255,.2)}
+html:not(.toi) footer{background:rgba(255,255,255,.75)!important;border-top:1px solid rgba(10,108,255,.3)!important;color:var(--mo)}
+html:not(.toi) footer .lk{color:var(--neon)}
+html:not(.toi) .xuong{color:var(--neon)}
+
+/* giao dien toi */
+html.toi{background:#050a24}
+html.toi body{background:radial-gradient(55vw 40vw at 85% -5%,rgba(10,108,255,.45),transparent 60%),radial-gradient(50vw 50vw at -5% 40%,rgba(0,200,255,.22),transparent 60%),radial-gradient(60vw 50vw at 95% 85%,rgba(123,92,255,.25),transparent 60%),linear-gradient(180deg,#060b2a,#0a1240 60%,#07103a)}
+html.toi nav{background:rgba(6,11,42,.75)}
+html.toi .san{background:radial-gradient(circle at 50% 38%,rgba(0,200,255,.45),transparent 55%),linear-gradient(180deg,#123a9e,#081a5c);box-shadow:0 0 30px rgba(0,200,255,.4)}
+html.toi .nho,html.toi .btn.a{background:#0a6cff;color:#fff;box-shadow:0 0 18px rgba(0,200,255,.7)}
+html.toi h1 .gr{background:linear-gradient(90deg,#4da3ff,#00e5ff);-webkit-background-clip:text;background-clip:text}
+html.toi .loc button[aria-pressed=true]{background:#0a6cff;color:#fff;border-color:#0a6cff}
+html.toi .k.lon{background:linear-gradient(135deg,#ff2e63,#ff5c8a)}
+html.toi footer{background:rgba(6,11,42,.6)}
+.cong{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(10,108,255,.35);background:rgba(255,255,255,.9);cursor:pointer;margin-left:4px;flex:none;box-shadow:0 0 12px rgba(0,200,255,.35)}
+.cong svg{width:20px;height:20px}
+.cong .trang{display:none}html.toi .cong .trang{display:block}html.toi .cong .dem{display:none}
+html.toi .cong{background:rgba(10,20,70,.8);border-color:rgba(160,240,255,.45)}
+.cong:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}
+@media(max-width:640px){.nho{margin-left:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#"><img src="bip.webp" width="30" height="44" alt="">Tool <span>Xịn</span></a>
 <div class="menu"><a href="#kenh">Kênh</a><a href="#thu-vien">Thư viện</a><a href="#cam-ket">Cam kết</a><a href="#news">Tool Xịn News</a></div>
-<a class="nho" href="https://www.youtube.com/@toolxinvn?sub_confirmation=1" rel="noopener">Đăng ký</a>
+<a class="nho" href="https://www.youtube.com/@toolxinvn?sub_confirmation=1" rel="noopener">Đăng ký</a><button class="cong" id="cong" type="button" aria-label="Đổi chế độ sáng tối" title="Đổi chế độ sáng tối"><svg class="dem" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a6cff" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg><svg class="trang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffd84d"/><g stroke="#ffd84d" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button>
 </div></nav>
 
 <main class="wrap">
@@ -293,6 +311,7 @@ footer .lk{color:var(--neon)}
 </div></footer>
 <script>
 {
+const cong=document.getElementById('cong');cong.addEventListener('click',()=>{const t=document.documentElement.classList.toggle('toi');try{localStorage.setItem('toolxin-giao-dien',t?'toi':'sang')}catch(e){}});
 const NHOM={skill:'Skill & Claude Code',video:'Video & giọng nói',anh:'Hình ảnh & 3D',tienich:'Tiện ích & chạy AI'};
 const e=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const loc=document.getElementById('loc'),cc=document.getElementById('cc'),tim=document.getElementById('tim'),trong=document.getElementById('trong');
