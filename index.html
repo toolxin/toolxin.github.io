@@ -4,25 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tool Xịn · Link</title>
-<meta name="claude:search" content="Trang giới thiệu kênh Tool Xịn và Tool Xịn News, nền xanh đêm với robot Bíp đi qua đi lại. Có nút link sang YouTube, Shorts, Facebook, TikTok, rồi các phần giới thiệu kênh, cách làm video và bản tin công nghệ. Giống Linktree kèm trang giới thiệu.">
+<meta name="claude:search" content="Trang giới thiệu chính thức của kênh Tool Xịn và Tool Xịn News, nền xanh đêm hiện đại với robot Bíp đi qua đi lại. Có lưới nút sang YouTube, TikTok, Facebook, Shorts, và các phần giới thiệu kênh, cam kết nội dung, bản tin công nghệ. Giống Linktree kết hợp trang giới thiệu thương hiệu.">
 <meta name="description" content="Tool Xịn: thử thật các công cụ AI, nói thật, có link. Tool Xịn News: bản tin AI, công nghệ, khoa học bằng ảnh, có nguồn.">
 <meta name="theme-color" content="#0F1233">
 <meta property="og:title" content="Tool Xịn · Thử thật · Nói thật · Có link">
-<meta property="og:description" content="Video hướng dẫn công cụ AI và bản tin công nghệ có nguồn.">
-<meta property="og:image" content="thumb.webp">
+<meta property="og:description" content="Kênh thử công cụ AI bằng tiếng Việt và bản tin công nghệ có nguồn.">
+<meta property="og:image" content="https://xryj-kg.github.io/toolxin/thumb.webp">
 <link rel="icon" href="bip.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--muc:#0F1233;--tim:#7B5CFF;--ngoc:#2EE6D6;--chanh:#D7FF3A;--suong:#F4F6FF}
+:root{--muc:#0B0E2A;--muc2:#141845;--tim:#7B5CFF;--ngoc:#2EE6D6;--chanh:#D7FF3A;--suong:#F4F6FF;--mo:#A9ADD8;--vien:rgba(255,255,255,.09)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{background:var(--muc);scroll-behavior:smooth}
-body{min-height:100vh;color:var(--suong);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;
-background:radial-gradient(120% 40% at 50% 0%,#2a2470 0%,rgba(15,18,51,0) 60%),var(--muc)}
-main{max-width:520px;margin:0 auto;padding:22px 18px 40px}
-.dau{text-align:center}
-.san{position:relative;height:150px;overflow:hidden;margin:0 -18px}
-.san:after{content:"";position:absolute;left:10%;right:10%;bottom:4px;height:2px;background:linear-gradient(90deg,transparent,rgba(46,230,214,.5),transparent)}
-.bip{position:absolute;bottom:6px;left:50%;width:100px;height:auto;margin-left:-50px;filter:drop-shadow(0 8px 18px rgba(123,92,255,.5));animation:dilai 9s linear infinite}
-.bip{transform-origin:50% 100%}
+html{background:var(--muc);scroll-behavior:smooth;scroll-padding-top:70px}
+body{color:var(--suong);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+background:radial-gradient(900px 520px at 85% -10%,rgba(123,92,255,.35),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(46,230,214,.14),transparent 60%),var(--muc)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--vien) 1px,transparent 1px),linear-gradient(90deg,var(--vien) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);opacity:.45}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px;position:relative}
+/* nav */
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,14,42,.72);border-bottom:1px solid var(--vien)}
+nav .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}
+.logo img{width:30px;height:auto}
+.logo span{color:var(--chanh)}
+nav .menu{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--mo)}
+nav .menu a:hover{color:var(--suong)}
+.nho{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--chanh);color:var(--muc)}
+@media(max-width:640px){nav .menu{display:none}.nho{margin-left:auto}}
+/* hero */
+.hero{display:grid;gap:26px;padding:34px 0 10px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding:70px 0 30px}}
+.nhan{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ngoc);border:1px solid rgba(46,230,214,.35);background:rgba(46,230,214,.08);padding:5px 12px;border-radius:99px}
+.nhan:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ngoc);box-shadow:0 0 10px var(--ngoc)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.5px;margin-top:14px}
+h1 .gr{background:linear-gradient(90deg,var(--chanh),var(--ngoc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:14px;font-size:17px;color:var(--mo);max-width:34em}
+.nuts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:12px 18px;border-radius:14px;min-height:46px}
+.btn.a{background:linear-gradient(135deg,var(--tim),#5b3ef5);box-shadow:0 10px 30px rgba(123,92,255,.45)}
+.btn.b{border:1px solid var(--vien);background:rgba(255,255,255,.04)}
+.btn svg{width:20px;height:20px}
+.san{position:relative;height:300px;border-radius:28px;overflow:hidden;border:1px solid var(--vien);
+background:radial-gradient(circle at 50% 38%,rgba(123,92,255,.55),transparent 55%),linear-gradient(180deg,#1a1f5c,#0f1338)}
+.san:before{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(46,230,214,.12),rgba(46,230,214,0));border-top:1px solid rgba(46,230,214,.35)}
+.san .vong{position:absolute;left:50%;top:44%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;border:1px dashed rgba(215,255,58,.28);animation:xoay 30s linear infinite}
+@keyframes xoay{to{transform:rotate(360deg)}}
+.san .the{position:absolute;font-size:12px;font-weight:700;padding:5px 10px;border-radius:10px;background:rgba(11,14,42,.8);border:1px solid var(--vien)}
+.san .t1{left:14px;top:16px;color:var(--chanh)}.san .t2{right:14px;top:56px;color:var(--ngoc)}.san .t3{left:22px;top:110px;color:#c8b8ff}
+.bip{position:absolute;bottom:34px;left:50%;width:118px;height:auto;margin-left:-59px;transform-origin:50% 100%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:dilai 9s linear infinite}
 @keyframes dilai{
 0%{transform:translateX(-90px) scaleX(1) translateY(0) rotate(-4deg)}
 5%{transform:translateX(-72px) scaleX(1) translateY(-6px) rotate(4deg)}
@@ -49,115 +79,151 @@ main{max-width:520px;margin:0 auto;padding:22px 18px 40px}
 98%{transform:translateX(-90px) scaleX(-1) translateY(0) rotate(0)}
 99%{transform:translateX(-90px) scaleX(1) translateY(-10px) rotate(0)}
 100%{transform:translateX(-90px) scaleX(1) translateY(0) rotate(-4deg)}}
-@media(prefers-reduced-motion:reduce){.bip{animation:none}}
-h1{font-size:32px;font-weight:800;line-height:1.1;margin-top:4px}
-h1 span,.vang{color:var(--chanh)}
-.khau{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--muc);background:var(--ngoc);padding:4px 12px;border-radius:99px}
-.mota{margin-top:10px;font-size:15px;color:#c9ccf0}
-.ds{margin-top:20px;display:grid;gap:12px}
-a{color:inherit;text-decoration:none}
-.nut{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1.5px solid rgba(123,92,255,.45);transition:transform .12s,background .12s}
-.nut:active{transform:scale(.98)}
-@media(hover:hover){.nut:hover{background:rgba(123,92,255,.18)}}
-.nut svg{flex:none;width:34px;height:34px}
-.nut b{display:block;font-size:16.5px}
-.nut small{display:block;font-size:13px;color:#b9bce6}
-.nut i{margin-left:auto;font-style:normal;font-size:20px;color:var(--chanh)}
-.xuong{display:block;text-align:center;margin-top:22px;font-size:14px;color:var(--ngoc)}
-section{margin-top:44px}
-h2{font-size:24px;line-height:1.2;font-weight:800}
-h2 small{display:block;font-size:13px;font-weight:700;color:var(--ngoc);margin-bottom:4px}
-section>p{margin-top:10px;color:#d6d8f5}
-.anh{margin-top:16px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(46,230,214,.45)}
-.anh img{display:block;width:100%;height:auto}
-.the{margin-top:16px;display:grid;gap:10px}
-.the div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border-left:4px solid var(--tim)}
-.the b{display:block;font-size:16px}
-.the p{font-size:14.5px;color:#c4c7ec;margin-top:2px}
-.buoc{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
-.buoc div{padding:14px 8px;border-radius:16px;background:linear-gradient(160deg,rgba(123,92,255,.35),rgba(123,92,255,.08))}
-.buoc b{display:block;font-size:16px;color:var(--chanh)}
-.buoc p{font-size:13px;color:#d6d8f5;margin-top:4px;line-height:1.4}
-.tin{margin-top:16px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:14px;align-items:center}
-.tin img{width:100%;height:auto;border-radius:14px;border:1.5px solid rgba(46,230,214,.45);display:block}
-.tin ul{list-style:none;display:grid;gap:10px;font-size:14.5px;color:#d6d8f5}
-.tin li:before{content:"✓ ";color:var(--chanh);font-weight:800}
-.cta{margin-top:16px}
-footer{margin-top:44px;text-align:center;font-size:12.5px;color:#8f93c7}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:10px;font-size:14px;color:var(--ngoc)}
+@media(prefers-reduced-motion:reduce){.bip,.san .vong{animation:none}}
+/* sections */
+section{padding:44px 0 6px}
+.tieude{max-width:640px}
+.tieude em{font-style:normal;font-size:13px;font-weight:700;color:var(--ngoc)}
+h2{font-size:clamp(26px,4.4vw,38px);line-height:1.12;font-weight:800;letter-spacing:-.3px;margin-top:6px}
+.tieude p{margin-top:10px;color:var(--mo)}
+/* channels */
+.luoi{margin-top:20px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:860px){.luoi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.k{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--vien);transition:transform .15s,border-color .15s}
+.k:active{transform:scale(.98)}
+@media(hover:hover){.k:hover{transform:translateY(-3px);border-color:rgba(123,92,255,.7)}}
+.k svg{width:38px;height:38px}
+.k em{display:block;font-style:normal;font-size:12px;color:var(--mo)}
+.k b{display:block;font-size:16.5px;line-height:1.25}
+.k small{display:block;font-size:13px;color:var(--mo);margin-top:2px}
+.k i{position:absolute;right:14px;top:12px;font-style:normal;color:var(--chanh);font-size:17px}
+.k.lon{grid-column:1/-1;flex-direction:row;align-items:center;background:linear-gradient(135deg,rgba(123,92,255,.55),rgba(91,62,245,.25));border-color:rgba(215,255,58,.5)}
+.k.lon svg{width:48px;height:48px}
+.k.lon b{font-size:19px}
+@media(min-width:860px){.k.lon{grid-column:span 1;grid-row:span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end}.k.lon svg{width:64px;height:64px;margin-bottom:auto}}
+/* features */
+.tinh{margin-top:20px;display:grid;gap:12px}
+@media(min-width:760px){.tinh{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tinh div{padding:20px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--vien)}
+.tinh svg{width:42px;height:42px;padding:9px;border-radius:12px;fill:var(--muc);background:var(--chanh)}
+.tinh div:nth-child(2) svg{background:var(--ngoc)}.tinh div:nth-child(3) svg{background:#B9A6FF}
+.tinh b{display:block;font-size:18px;margin-top:12px}
+.tinh p{font-size:14.5px;color:var(--mo);margin-top:4px}
+/* split */
+.chia{margin-top:20px;display:grid;gap:18px;align-items:center}
+@media(min-width:860px){.chia{grid-template-columns:1fr 1fr;gap:34px}}
+.khung{border-radius:20px;overflow:hidden;border:1px solid var(--vien);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.khung img{display:block;width:100%;height:auto}
+.ds{list-style:none;display:grid;gap:12px}
+.ds li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--vien)}
+.ds li:before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(215,255,58,.15);color:var(--chanh);font-weight:800;font-size:14px}
+.ds b{display:block}
+.ds span{font-size:14px;color:var(--mo)}
+/* news */
+.news{margin-top:20px;display:grid;gap:18px;padding:20px;border-radius:26px;border:1px solid rgba(46,230,214,.3);background:linear-gradient(160deg,rgba(46,230,214,.12),rgba(123,92,255,.08))}
+@media(min-width:760px){.news{grid-template-columns:260px 1fr;align-items:center;padding:28px}}
+.news .dt{width:min(240px,70%);margin:0 auto;border-radius:22px;overflow:hidden;border:6px solid #05071a;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.news .dt img{display:block;width:100%;height:auto}
+.news h3{font-size:24px;line-height:1.15}
+.news h3 span{color:var(--ngoc)}
+.news p{color:var(--mo);margin-top:8px}
+.news .ds{margin-top:14px}
+.news .btn{margin-top:16px}
+/* bip */
+.gap{margin-top:20px;display:flex;gap:18px;align-items:center;padding:20px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--vien)}
+.gap img{width:84px;height:auto;flex:none}
+.gap p{color:var(--mo);font-size:15px}
+.gap b{color:var(--suong)}
+footer{margin-top:50px;border-top:1px solid var(--vien);padding:26px 0 36px;font-size:13px;color:var(--mo)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+footer .lk{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--suong)}
+@media(max-width:640px){.san{height:230px}.btn{padding:11px 14px}}
 </style>
 </head>
 <body>
-<main>
-<header class="dau">
-<div class="san"><img class="bip" src="bip.webp" width="100" height="145" alt="Bíp, linh vật của Tool Xịn"></div>
-<h1>Tool <span>Xịn</span></h1>
-<div class="khau">Thử thật · Nói thật · Có link</div>
-<p class="mota">Kênh thử công cụ AI bằng tiếng Việt. Mỗi video một công cụ, làm từ đầu đến cuối.</p>
+<nav><div class="wrap">
+<a class="logo" href="#"><img src="bip.webp" width="30" height="44" alt="">Tool <span>Xịn</span></a>
+<div class="menu"><a href="#kenh">Kênh</a><a href="#cam-ket">Cam kết</a><a href="#news">Tool Xịn News</a></div>
+<a class="nho" href="https://www.youtube.com/@toolxinvn?sub_confirmation=1" rel="noopener">Đăng ký</a>
+</div></nav>
+
+<main class="wrap">
+<header class="hero">
+<div>
+<span class="nhan">Kênh công cụ AI tiếng Việt</span>
+<h1>Thử thật. Nói thật.<br><span class="gr">Có link.</span></h1>
+<p>Tool Xịn cài và dùng thử từng công cụ AI trên máy thật, rồi chỉ bạn cách dùng từng bước. Mỗi video một công cụ, link gốc luôn đi kèm.</p>
+<div class="nuts">
+<a class="btn a" href="https://www.youtube.com/@toolxinvn?sub_confirmation=1" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="6" width="32" height="22" rx="7" fill="#FF0033"/><path d="M14 12v10l9-5z" fill="#fff"/></svg> Xem trên YouTube</a>
+<a class="btn b" href="#kenh">Tất cả kênh</a>
+</div>
+</div>
+<div class="san" aria-hidden="true">
+<span class="vong"></span>
+<span class="the t1">Claude Code</span><span class="the t2">Skill AI</span><span class="the t3">GitHub</span>
+<img class="bip" src="bip.webp" width="118" height="171" alt="">
+</div>
 </header>
 
-<div class="ds">
-<a class="nut" href="https://www.youtube.com/@toolxinvn?sub_confirmation=1" rel="noopener">
-<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="6" width="32" height="22" rx="7" fill="#FF0033"/><path d="M14 12v10l9-5z" fill="#fff"/></svg>
-<span><b>YouTube Tool Xịn</b><small>Video hướng dẫn dài, từng bước</small></span><i>›</i></a>
-<a class="nut" href="https://www.youtube.com/@toolxinvn/shorts" rel="noopener">
-<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="2" width="20" height="30" rx="6" fill="#FF0033"/><path d="M14 12v10l8-5z" fill="#fff"/></svg>
-<span><b>YouTube Shorts</b><small>Bản ngắn dưới 1 phút</small></span><i>›</i></a>
-<a class="nut" href="https://www.facebook.com/profile.php?id=61597143993713" rel="noopener">
-<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1877F2"/><path d="M19 28V18.5h3.2l.5-3.7H19v-2.3c0-1.1.3-1.8 1.8-1.8h2V7.4c-.4 0-1.5-.2-2.9-.2-2.9 0-4.8 1.7-4.8 5v2.6H12v3.7h3.1V28z" fill="#fff"/></svg>
-<span><b>Facebook Tool Xịn</b><small>Reels và video dài</small></span><i>›</i></a>
-<a class="nut" href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener">
-<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#111"/><path d="M19.5 7h3.3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.6c0 3.7-2.8 6.1-6 6.1-3.3 0-5.9-2.5-5.9-5.8 0-3.6 3.1-6.2 6.8-5.6v3.4c-1.8-.5-3.5.6-3.5 2.3 0 1.4 1.1 2.4 2.6 2.4 1.6 0 2.7-1 2.7-3z" fill="#fff"/><path d="M19.5 7h3.3" stroke="#2EE6D6" stroke-width="1.2"/></svg>
-<span><b>Tool Xịn News</b><small>Tin AI &amp; công nghệ trên TikTok</small></span><i>›</i></a>
-</div>
-<a class="xuong" href="#gioi-thieu">Tìm hiểu thêm về Tool Xịn ↓</a>
-
-<section id="gioi-thieu">
-<h2><small>Tool Xịn là gì</small>Công cụ AI, dùng thử thật rồi mới kể</h2>
-<p>Có rất nhiều công cụ AI mới mỗi tuần. Tool Xịn chọn từng cái, cài và dùng thử trên máy thật, rồi kể lại xem nó làm được gì, ai nên dùng và dùng thế nào. Nhiều nhất là Claude Code, Codex, skill cho AI và các công cụ mã nguồn mở trên GitHub.</p>
-<div class="anh"><img src="thumb.webp" width="640" height="360" loading="lazy" alt="Ảnh bìa một video dài của Tool Xịn"></div>
-<div class="the">
-<div><b>Video dài trên YouTube</b><p>Hướng dẫn 8–10 phút, đi từng bước, có màn hình thật để bạn làm theo.</p></div>
-<div><b>Shorts, Reels, TikTok</b><p>Dưới 1 phút, mỗi video một công cụ: nó là gì, làm được gì, link ở đâu.</p></div>
-<div><b>Facebook Tool Xịn</b><p>Đăng lại video ngắn và video dài cho ai quen xem trên Facebook.</p></div>
+<section id="kenh">
+<div class="tieude"><em>Kênh chính thức</em><h2>Theo dõi Tool Xịn ở đâu cũng được</h2></div>
+<div class="luoi">
+<a class="k lon" href="https://www.youtube.com/@toolxinvn?sub_confirmation=1" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="6" width="32" height="22" rx="7" fill="#FF0033"/><path d="M14 12v10l9-5z" fill="#fff"/></svg><span><em>YouTube</em><b>@toolxinvn</b><small>Video hướng dẫn 8–10 phút</small></span><i aria-hidden="true">↗</i></a>
+<a class="k " href="https://www.tiktok.com/@nhaminhreviewvn" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#111"/><path d="M19.5 7h3.3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.6c0 3.7-2.8 6.1-6 6.1-3.3 0-5.9-2.5-5.9-5.8 0-3.6 3.1-6.2 6.8-5.6v3.4c-1.8-.5-3.5.6-3.5 2.3 0 1.4 1.1 2.4 2.6 2.4 1.6 0 2.7-1 2.7-3z" fill="#fff"/><path d="M19.5 7h3.3" stroke="#2EE6D6" stroke-width="1.2"/></svg><span><em>TikTok</em><b>Tool Xịn</b><small>Mỗi ngày một công cụ AI</small></span><i aria-hidden="true">↗</i></a>
+<a class="k " href="https://www.facebook.com/profile.php?id=61597143993713" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1877F2"/><path d="M19 28V18.5h3.2l.5-3.7H19v-2.3c0-1.1.3-1.8 1.8-1.8h2V7.4c-.4 0-1.5-.2-2.9-.2-2.9 0-4.8 1.7-4.8 5v2.6H12v3.7h3.1V28z" fill="#fff"/></svg><span><em>Facebook</em><b>Tool Xịn</b><small>Reels và video dài</small></span><i aria-hidden="true">↗</i></a>
+<a class="k " href="https://www.youtube.com/@toolxinvn/shorts" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="2" width="20" height="30" rx="6" fill="#FF0033"/><path d="M14 12v10l8-5z" fill="#fff"/></svg><span><em>YouTube Shorts</em><b>@toolxinvn</b><small>Bản ngắn dưới 1 phút</small></span><i aria-hidden="true">↗</i></a>
+<a class="k " href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#111"/><path d="M19.5 7h3.3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.6c0 3.7-2.8 6.1-6 6.1-3.3 0-5.9-2.5-5.9-5.8 0-3.6 3.1-6.2 6.8-5.6v3.4c-1.8-.5-3.5.6-3.5 2.3 0 1.4 1.1 2.4 2.6 2.4 1.6 0 2.7-1 2.7-3z" fill="#fff"/><path d="M19.5 7h3.3" stroke="#2EE6D6" stroke-width="1.2"/></svg><span><em>TikTok</em><b>Tool Xịn News</b><small>Bản tin AI có nguồn</small></span><i aria-hidden="true">↗</i></a>
 </div>
 </section>
 
-<section>
-<h2><small>Cách làm</small>Ba điều Tool Xịn giữ trong mọi video</h2>
-<div class="buoc">
-<div><b>Thử thật</b><p>Tự cài, tự chạy trước khi nói</p></div>
-<div><b>Nói thật</b><p>Chỗ hay và chỗ dở đều kể</p></div>
-<div><b>Có link</b><p>Link và ảnh chụp thật ngay trong video</p></div>
+<section id="gioi-thieu">
+<div class="tieude"><em>Tool Xịn là gì</em><h2>Công cụ AI, dùng thử thật rồi mới kể</h2>
+<p>Mỗi tuần có rất nhiều công cụ AI mới. Tool Xịn chọn từng cái, cài thử, chạy thử, rồi kể lại nó làm được gì, ai nên dùng và dùng thế nào. Nhiều nhất là Claude Code, Codex, skill cho AI và các dự án mã nguồn mở trên GitHub.</p></div>
+<div class="chia">
+<div class="khung"><img src="thumb.webp" width="640" height="360" loading="lazy" alt="Ảnh bìa một video hướng dẫn của Tool Xịn"></div>
+<ul class="ds">
+<li><span><b>Video dài trên YouTube</b>Hướng dẫn 8–10 phút, đi từng bước, có màn hình thật để làm theo.</span></li>
+<li><span><b>Video ngắn mỗi ngày</b>TikTok, Shorts, Reels dưới 1 phút: công cụ là gì, làm được gì, link ở đâu.</span></li>
+<li><span><b>Tiếng Việt, dễ hiểu</b>Không cần biết lập trình vẫn theo kịp.</span></li>
+</ul>
+</div>
+</section>
+
+<section id="cam-ket">
+<div class="tieude"><em>Cam kết nội dung</em><h2>Ba điều có trong mọi video</h2></div>
+<div class="tinh">
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v2h-1v4.5l5.2 8.7A2 2 0 0 1 17.5 21h-11a2 2 0 0 1-1.7-2.8L10 9.5V5H9zM8.3 15h7.4l-2.4-4h-2.6z"/></svg><b>Thử thật</b><p>Tự cài, tự chạy trên máy thật trước khi nói về công cụ.</p></div>
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H8l-4 4zm4 4v2h8V8zm0 3v2h5v-2z"/></svg><b>Nói thật</b><p>Chỗ hay và chỗ còn dở đều kể, để bạn tự quyết có nên dùng.</p></div>
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 0 1.4 1.4l4.6-4.6a3 3 0 0 0-4.2-4.2l-2 2 1.4 1.4 2-2a1 1 0 0 1 1.4 1.4zM13.4 10.6a1 1 0 0 0-1.4-1.4l-4.6 4.6a3 3 0 0 0 4.2 4.2l2-2-1.4-1.4-2 2a1 1 0 0 1-1.4-1.4z"/></svg><b>Có link</b><p>Link trang gốc và ảnh chụp màn hình thật hiện ngay trong video.</p></div>
 </div>
 </section>
 
 <section id="news">
-<h2><small>Kênh anh em</small>Tool Xịn <span class="vang">News</span></h2>
-<p>Bản tin bằng ảnh trên TikTok về AI, công nghệ và khoa học. Mỗi bản tin khoảng 5 tin, lướt vài giây là nắm được chuyện chính.</p>
-<div class="tin">
-<img src="news.webp" width="360" height="640" loading="lazy" alt="Một trang bản tin Tool Xịn News">
-<ul>
-<li>Tin mới trong vài ngày gần nhất</li>
-<li>Con số được kiểm lại ở nguồn gốc hoặc báo lớn</li>
-<li>Nguồn và ngày ghi ngay trên từng ảnh</li>
-<li>Không đưa tin đồn</li>
+<div class="tieude"><em>Kênh anh em</em><h2>Tool Xịn News</h2></div>
+<div class="news">
+<div class="dt"><img src="news.webp" width="360" height="640" loading="lazy" alt="Một trang bản tin Tool Xịn News"></div>
+<div>
+<h3>Bản tin AI, công nghệ và khoa học <span>bằng ảnh</span></h3>
+<p>Mỗi bản tin khoảng 5 tin trên TikTok. Lướt vài giây là nắm được chuyện chính, có số liệu và lý do đáng chú ý.</p>
+<ul class="ds">
+<li><span><b>Tin mới</b>Chỉ lấy chuyện trong vài ngày gần nhất.</span></li>
+<li><span><b>Kiểm lại số liệu</b>Đối chiếu với nguồn gốc hoặc báo lớn, không đưa tin đồn.</span></li>
+<li><span><b>Ghi nguồn trên ảnh</b>Tên nguồn và ngày đăng ở từng trang tin.</span></li>
 </ul>
+<a class="btn a" href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#111"/><path d="M19.5 7h3.3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.6c0 3.7-2.8 6.1-6 6.1-3.3 0-5.9-2.5-5.9-5.8 0-3.6 3.1-6.2 6.8-5.6v3.4c-1.8-.5-3.5.6-3.5 2.3 0 1.4 1.1 2.4 2.6 2.4 1.6 0 2.7-1 2.7-3z" fill="#fff"/><path d="M19.5 7h3.3" stroke="#2EE6D6" stroke-width="1.2"/></svg> Theo dõi @toolxinnews.vn</a>
 </div>
-<div class="cta"><a class="nut" href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener">
-<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#111"/><path d="M19.5 7h3.3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.6c0 3.7-2.8 6.1-6 6.1-3.3 0-5.9-2.5-5.9-5.8 0-3.6 3.1-6.2 6.8-5.6v3.4c-1.8-.5-3.5.6-3.5 2.3 0 1.4 1.1 2.4 2.6 2.4 1.6 0 2.7-1 2.7-3z" fill="#fff"/><path d="M19.5 7h3.3" stroke="#2EE6D6" stroke-width="1.2"/></svg>
-<span><b>Theo dõi @toolxinnews.vn</b><small>Bản tin AI &amp; công nghệ trên TikTok</small></span><i>›</i></a></div>
+</div>
 </section>
 
 <section>
-<h2><small>Linh vật</small>Chào Bíp</h2>
-<p>Bíp là robot nhỏ mặt kính tròn, đi cùng bạn trong mọi video của Tool Xịn. Bíp hay tò mò, thích bấm thử mọi nút, và luôn nhắc bạn để ý link ở cuối video.</p>
+<div class="gap"><img src="bip.webp" width="84" height="122" alt="Robot Bíp">
+<p><b>Chào, mình là Bíp.</b> Robot nhỏ đi cùng bạn trong mọi video của Tool Xịn. Bíp tò mò, thích bấm thử mọi nút, và luôn nhắc bạn xem link ở cuối video.</p></div>
 </section>
-
-<footer>
-<nav><a href="https://www.youtube.com/@toolxinvn" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61597143993713" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener">TikTok News</a></nav>
-© Tool Xịn · Bíp chào bạn 👋
-</footer>
 </main>
+
+<footer><div class="wrap">
+<span>© 2026 Tool Xịn · Bíp chào bạn</span>
+<div class="lk"><a href="https://www.youtube.com/@toolxinvn" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nhaminhreviewvn" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61597143993713" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@toolxinnews.vn" rel="noopener">Tool Xịn News</a></div>
+</div></footer>
 </body>
 </html>
