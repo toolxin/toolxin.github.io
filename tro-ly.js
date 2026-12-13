@@ -15,13 +15,34 @@
   var css = [
     ".tl-nut{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:none;padding:0;font:inherit}",
     ".tl-nhan{background:#fff;color:#0b1b4d;font-size:14px;font-weight:600;padding:9px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(10,40,120,.18)}",
-    ".tl-tron{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#9d86ff,#5b3df0);box-shadow:0 0 0 3px #fff,0 8px 24px rgba(91,61,240,.45);animation:tl-nhun 3s ease-in-out infinite}",
-    ".tl-tron img{width:44px;height:auto}",
-    "@keyframes tl-nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}",
-    ".tl-khung{box-sizing:border-box;padding:0;position:fixed;right:18px;bottom:92px;z-index:61;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;color:#0b1b4d;border-radius:20px;overflow:hidden;box-shadow:0 18px 60px rgba(10,30,90,.35);border:1px solid rgba(10,108,255,.25)}",
+    ".tl-tron{display:block;width:74px;height:96px;filter:drop-shadow(0 8px 14px rgba(60,30,160,.35))}",
+    ".tl-bipsvg{display:block;width:100%;height:100%;overflow:visible}",
+    /* Bíp sống: lắc lư, nhún, vẫy tay, chớp mắt, đổi biểu cảm */
+    ".tl-bipsvg .b-toan{transform-origin:50px 128px;animation:b-lac 2.8s ease-in-out infinite}",
+    ".tl-bipsvg .b-dau{transform-box:fill-box;transform-origin:50% 90%;animation:b-gat 2.8s ease-in-out infinite}",
+    ".tl-bipsvg .b-mat{transform-box:fill-box;transform-origin:50% 50%;animation:b-chop 4.2s infinite}",
+    ".tl-bipsvg .b-nhin{transition:transform .5s ease}",
+    ".tl-bipsvg .b-tayt{transform-box:fill-box;transform-origin:80% 20%;animation:b-vay 2.8s ease-in-out infinite}",
+    ".tl-bipsvg .b-tayp{transform-box:fill-box;transform-origin:20% 20%;animation:b-vay2 1.4s ease-in-out infinite}",
+    ".tl-bipsvg .b-ang{transform-box:fill-box;transform-origin:50% 100%;animation:b-ang 1.4s ease-in-out infinite}",
+    ".tl-bipsvg .b-bi{animation:b-sang 1.6s ease-in-out infinite}",
+    ".tl-bipsvg .b-mieng>*{display:none}",
+    ".tl-bipsvg[data-mat=vui] .m-vui,.tl-bipsvg[data-mat=cuoi] .m-cuoi,.tl-bipsvg[data-mat=o] .m-o,.tl-bipsvg[data-mat=nhay] .m-vui,.tl-bipsvg[data-mat=nghe] .m-nghe{display:inline}",
+    ".tl-bipsvg .m-nhay{display:none}.tl-bipsvg[data-mat=nhay] .m-nhay{display:inline}.tl-bipsvg[data-mat=nhay] .mt-trai{display:none}",
+    ".tl-bipsvg[data-mat=o] .b-mat{animation:none;transform:scale(1.12)}",
+    ".tl-bipsvg[data-mat=nghe] .b-dau{animation:b-nghieng 1.2s ease-in-out infinite}",
+    "@keyframes b-lac{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}",
+    "@keyframes b-gat{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-2px) rotate(-3deg)}}",
+    "@keyframes b-nghieng{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-5deg)}}",
+    "@keyframes b-chop{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}97%{transform:scaleY(1)}}",
+    "@keyframes b-vay{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}",
+    "@keyframes b-vay2{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}",
+    "@keyframes b-ang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}",
+    "@keyframes b-sang{0%,100%{opacity:1}50%{opacity:.55}}",
+    ".tl-dau .tl-tron{width:40px;height:52px;filter:none}",
+    ".tl-khung{box-sizing:border-box;padding:0;position:fixed;right:18px;bottom:126px;z-index:61;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;color:#0b1b4d;border-radius:20px;overflow:hidden;box-shadow:0 18px 60px rgba(10,30,90,.35);border:1px solid rgba(10,108,255,.25)}",
     ".tl-khung[hidden]{display:none}",
     ".tl-dau{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#0a6cff,#7b5cff);color:#fff}",
-    ".tl-dau img{width:34px;height:auto}",
     ".tl-dau b{display:block;font-size:15px}.tl-dau small{font-size:12px;opacity:.9}",
     ".tl-dong{margin-left:auto;background:rgba(255,255,255,.2);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}",
     ".tl-ds{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f3f7ff}",
@@ -42,8 +63,8 @@
     "html.toi .tl-nhap{background:#0f1233;border-color:rgba(255,255,255,.08)}",
     "html.toi .tl-nhap input{background:#141845;color:#eef0ff;border-color:rgba(255,255,255,.15)}",
     "html.toi .tl-nhan{background:#1c2160;color:#eef0ff}",
-    "@media(max-width:640px){.tl-nhan{display:none}.tl-nut{right:12px;bottom:12px}.tl-khung{right:12px;bottom:84px}}",
-    "@media(prefers-reduced-motion:reduce){.tl-tron{animation:none}}"
+    "@media(max-width:640px){.tl-nhan{display:none}.tl-nut{right:12px;bottom:12px}.tl-khung{right:12px;bottom:116px;height:min(520px,calc(100vh - 140px))}}",
+    "@media(prefers-reduced-motion:reduce){.tl-bipsvg *{animation:none!important}}"
   ].join("\n");
   var st = document.createElement("style");
   st.textContent = css;
@@ -94,11 +115,61 @@
     return { t: "Câu này Bíp chưa trả lời được. Bạn để lại Zalo hoặc email, Tool Xịn sẽ trả lời bạn.", hoiLai: true };
   }
 
+  // Bíp vẽ bằng SVG để cử động được (mẫu "Bíp Tròn mặt trắng").
+  var soBip = 0;
+  function bipSVG() {
+    var g = "tlg" + (++soBip);
+    return '<svg class="tl-bipsvg" data-mat="vui" viewBox="0 0 100 130" aria-hidden="true">' +
+      '<defs><radialGradient id="' + g + 'a" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9a84ff"/><stop offset="1" stop-color="#5a3ae0"/></radialGradient>' +
+      '<radialGradient id="' + g + 'b" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e6ff"/></radialGradient></defs>' +
+      '<g class="b-toan">' +
+      '<ellipse cx="40" cy="122" rx="9" ry="5.5" fill="#4b2fc4"/><ellipse cx="60" cy="122" rx="9" ry="5.5" fill="#4b2fc4"/>' +
+      '<g class="b-tayt"><ellipse cx="25" cy="98" rx="6" ry="9" fill="#6c4ff0"/></g>' +
+      '<g class="b-tayp"><ellipse cx="75" cy="98" rx="6" ry="9" fill="#6c4ff0"/></g>' +
+      '<ellipse cx="50" cy="99" rx="22" ry="20" fill="url(#' + g + 'a)"/>' +
+      '<path d="M53 86 43 101h7l-3 11 11-16h-7l3-10z" fill="#c8f53a" stroke="#9cc81e" stroke-width=".8" stroke-linejoin="round"/>' +
+      '<ellipse cx="50" cy="80" rx="13" ry="8" fill="#4b2fc4"/>' +
+      '<g class="b-dau">' +
+      '<g class="b-ang"><line x1="50" y1="16" x2="50" y2="7" stroke="#4b2fc4" stroke-width="2.4" stroke-linecap="round"/><circle class="b-bi" cx="50" cy="6" r="4.2" fill="#c8f53a" stroke="#9cc81e" stroke-width="1"/></g>' +
+      '<ellipse cx="14" cy="47" rx="6" ry="9" fill="#c8f53a" stroke="#9cc81e" stroke-width="1"/><ellipse cx="86" cy="47" rx="6" ry="9" fill="#c8f53a" stroke="#9cc81e" stroke-width="1"/>' +
+      '<circle cx="50" cy="47" r="34" fill="url(#' + g + 'a)"/>' +
+      '<ellipse cx="50" cy="51" rx="25.5" ry="22.5" fill="url(#' + g + 'b)"/>' +
+      '<path d="M31 41c3-7 10-11 17-11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>' +
+      '<g class="b-nhin"><g class="b-mat">' +
+      '<g class="mt-trai"><ellipse cx="40.5" cy="51" rx="5.2" ry="6.6" fill="#1d1648"/><circle cx="42.2" cy="48.6" r="1.9" fill="#fff"/></g>' +
+      '<path class="m-nhay" d="M35.5 52q5-4.5 10 0" stroke="#1d1648" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="59.5" cy="51" rx="5.2" ry="6.6" fill="#1d1648"/><circle cx="61.2" cy="48.6" r="1.9" fill="#fff"/>' +
+      '</g></g>' +
+      '<ellipse cx="33" cy="60" rx="4.5" ry="2.8" fill="#ff8fb5" opacity=".75"/><ellipse cx="67" cy="60" rx="4.5" ry="2.8" fill="#ff8fb5" opacity=".75"/>' +
+      '<g class="b-mieng">' +
+      '<path class="m-vui" d="M45 62q5 4.5 10 0" stroke="#1d1648" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<path class="m-cuoi" d="M44 61h12q-1 7-6 7t-6-7z" fill="#1d1648"/>' +
+      '<ellipse class="m-o" cx="50" cy="64" rx="2.8" ry="3.4" fill="#1d1648"/>' +
+      '<path class="m-nghe" d="M46 63.5h8" stroke="#1d1648" stroke-width="2.2" stroke-linecap="round"/>' +
+      '</g></g></g></svg>';
+  }
+  // Đổi biểu cảm và hướng nhìn ngẫu nhiên cho tất cả Bíp trên trang.
+  var MAT = ["vui", "vui", "cuoi", "nhay", "o", "vui"];
+  var giuMat = null;
+  function datMat(m, ms) {
+    giuMat = m ? Date.now() + (ms || 2500) : null;
+    document.querySelectorAll(".tl-bipsvg").forEach(function (s) { s.setAttribute("data-mat", m || "vui"); });
+  }
+  if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () {
+      document.querySelectorAll(".tl-bipsvg").forEach(function (s) {
+        var x = (Math.random() * 4 - 2).toFixed(1), y = (Math.random() * 2 - 1).toFixed(1);
+        s.querySelector(".b-nhin").style.transform = "translate(" + x + "px," + y + "px)";
+        if (!giuMat || Date.now() > giuMat) s.setAttribute("data-mat", MAT[Math.floor(Math.random() * MAT.length)]);
+      });
+    }, 2600);
+  }
+
   var nut = document.createElement("button");
   nut.type = "button";
   nut.className = "tl-nut";
   nut.setAttribute("aria-label", "Mở trợ lý Bíp");
-  nut.innerHTML = '<span class="tl-nhan">Hỏi Bíp</span><span class="tl-tron"><img src="bip-vui.webp" alt=""></span>';
+  nut.innerHTML = '<span class="tl-nhan">Hỏi Bíp</span><span class="tl-tron">' + bipSVG() + '</span>';
 
   var khung = document.createElement("div");
   khung.className = "tl-khung";
@@ -106,7 +177,7 @@
   khung.setAttribute("role", "dialog");
   khung.setAttribute("aria-label", "Trợ lý Bíp");
   khung.innerHTML =
-    '<div class="tl-dau"><img src="bip-vui.webp" alt=""><div><b>Trợ lý Bíp</b><small>Trả lời nhanh về Tool Xịn</small></div>' +
+    '<div class="tl-dau"><span class="tl-tron">' + bipSVG() + '</span><div><b>Trợ lý Bíp</b><small>Trả lời nhanh về Tool Xịn</small></div>' +
     '<button type="button" class="tl-dong" aria-label="Đóng">×</button></div>' +
     '<div class="tl-ds" aria-live="polite"></div><div class="tl-goi"></div>' +
     '<form class="tl-nhap"><input type="text" maxlength="200" placeholder="Gõ câu hỏi…" aria-label="Câu hỏi"><button type="submit">Gửi</button></form>';
@@ -122,6 +193,7 @@
   function them(chu, ai, links) {
     var d = document.createElement("div");
     d.className = "tl-tn " + (ai === "ban" ? "tl-ban" : "tl-bip");
+    datMat(ai === "ban" ? "nghe" : "cuoi", ai === "ban" ? 1500 : 2200);
     d.textContent = chu;
     (links || []).forEach(function (l) {
       var a = document.createElement("a");
