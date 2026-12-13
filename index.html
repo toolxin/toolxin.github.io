@@ -184,6 +184,21 @@ footer .lk{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--suong)}
 .nguon{margin-top:12px;font-size:13px;color:var(--mo)}.nguon a{text-decoration:underline}
 html:not(.toi) .ai{background:rgba(255,255,255,.92);border-color:rgba(10,108,255,.35);box-shadow:0 0 16px rgba(0,200,255,.3),0 8px 24px rgba(10,108,255,.12)}
 html.toi .ai-gia{color:#7fc4ff}html.toi .ai li:before{color:#4da3ff}
+/* truot ngang */
+.truot{position:relative}
+.ais,.cc{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(270px,78%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 4px;padding:4px 4px 14px;gap:12px;scrollbar-width:thin}
+.ais>*,.cc>*{scroll-snap-align:start;min-width:0}
+.ai{padding:14px!important;gap:6px!important}
+.ai h3{font-size:17px}.ai-logo{width:40px!important;height:40px!important}
+.ai-mh{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ai ul{font-size:13.5px;gap:4px}.ai li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai-hop,.ai-gia{font-size:13px}
+.cc article{padding:14px!important}.cc h3{font-size:16.5px}.cc p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.dk{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.dk button{width:44px;height:44px;border-radius:50%;font-size:20px;font-weight:800;cursor:pointer;border:1px solid rgba(10,108,255,.4);background:#fff;color:#0a6cff;box-shadow:0 0 12px rgba(0,200,255,.35)}
+html.toi .dk button{background:rgba(10,20,70,.8);color:#7fc4ff}
+.dk button:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}
+.dk span{margin-right:auto;align-self:center;font-size:13px;color:var(--mo)}
 /* giao dien sang: xanh nhat + neon */
 html:not(.toi){--suong:#0b1b4d;--mo:#3d4f86;--vien:rgba(10,108,255,.22);--neon:#0a6cff;--cyan:#00c8ff}
 html:not(.toi){background:#e9f6ff}
@@ -278,6 +293,7 @@ html.toi .cong{background:rgba(10,20,70,.8);border-color:rgba(160,240,255,.45)}
 <div class="tieude co"><div><em>Thư viện công cụ</em><h2>Các công cụ đã review, chia theo nhóm</h2><p>Bấm GitHub để tới trang gốc, bấm TikTok hoặc YouTube để xem Tool Xịn dùng thử.</p></div><img src="bip-nghe.webp" width="120" height="122" alt="Bíp đang nghe"></div>
 <div class="loc" role="group" aria-label="Lọc theo nhóm" id="loc"></div>
 <input class="tim" id="tim" type="search" placeholder="Tìm công cụ, ví dụ: video, Claude, giọng" aria-label="Tìm công cụ">
+<div class="dk"><span>Vuốt ngang để xem thêm</span><button type="button" data-t="cc" data-d="-1" aria-label="Xem trước">‹</button><button type="button" data-t="cc" data-d="1" aria-label="Xem tiếp">›</button></div>
 <div class="cc" id="cc"></div>
 <p class="trong" id="trong" hidden><img src="bip-boiroi.webp" width="70" height="75" alt=""><span id="trong-chu">Bíp tìm không ra công cụ nào khớp.</span></p>
 </section>
@@ -286,6 +302,7 @@ html.toi .cong{background:rgba(10,20,70,.8);border-color:rgba(160,240,255,.45)}
 <div class="tieude co"><div><em>AI hiện nay</em><h2>Các AI nổi bật trên thị trường, chia theo công dụng</h2><p>Chọn công dụng bạn cần để xem AI hợp nhất và điểm mạnh của từng cái.</p></div><img src="bip-boiroi.webp" width="120" height="129" alt="Bíp đang suy nghĩ"></div>
 <div class="nhanh"><div><span>Trò chuyện, viết lách</span><b>ChatGPT, Claude</b></div><div><span>Viết code</span><b>Claude, Cursor</b></div><div><span>Giọng đọc, lồng tiếng</span><b>ElevenLabs</b></div><div><span>Tạo nhạc</span><b>Suno, Udio</b></div><div><span>Tạo ảnh</span><b>Midjourney, Ideogram</b></div><div><span>Tạo video</span><b>Kling, Runway</b></div></div>
 <div class="loc" role="group" aria-label="Lọc AI theo công dụng" id="loc-ai"></div>
+<div class="dk"><span>Vuốt ngang để xem thêm</span><button type="button" data-t="ais" data-d="-1" aria-label="Xem trước">‹</button><button type="button" data-t="ais" data-d="1" aria-label="Xem tiếp">›</button></div>
 <div class="ais" id="ais"></div>
 <p class="nguon">Cập nhật 13/12/2026. Tên mô hình và giá theo <a href="https://www.techverdict.io/articles/compare-ai-2026" rel="noopener">TechVerdict</a> (giá kiểm tra 21/11/2026) và <a href="https://www.solidaitech.com/2026/11/best-ai-models-chatgpt-claude-gemini-grok.html" rel="noopener">SolidAITech</a>. Giá bằng USD, có thể đổi theo thời điểm và khu vực. Nút có nhãn <b>Link tiếp thị</b> là link giới thiệu: nếu bạn đăng ký gói trả phí qua link này, Tool Xịn nhận một phần hoa hồng, bạn không phải trả thêm.</p>
 </section>
@@ -352,13 +369,15 @@ const r=ds.filter(x=>(chon==='tat'||x.nhom===chon)&&(!q||(x.ten+' '+x.mota+' '+(
 cc.innerHTML=r.map(x=>`<article><span class="tag">${e(NHOM[x.nhom]||x.nhom)}</span><h3>${e(x.ten)}</h3><p>${e(x.mota)}</p><div class="hd">${x.github?`<a href="${e(x.github)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.7 4 18.7 4.3 18.7 4.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>`:''}${x.tt?`<a class="tt" href="${e(x.tt)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25F4EE" d="M9.4 9.6v-.9A6.7 6.7 0 0 0 2.7 15.3a6.7 6.7 0 0 0 10.4 5.6A6.7 6.7 0 0 1 9.4 9.6z"/><path fill="#FE2C55" d="M20.2 7.2v-.8a4.9 4.9 0 0 1-2.7-.8 5 5 0 0 0 2.7 1.6z"/><path fill="#fff" d="M17.5 5.6a4.9 4.9 0 0 1-1.2-3.2h-3.6v14.3a3 3 0 1 1-2.1-2.9V9.6a6.7 6.7 0 1 0 5.7 6.6V8.9a8.5 8.5 0 0 0 5 1.6V7.2a4.9 4.9 0 0 1-3.8-1.6z"/></svg>TikTok</a>`:''}${x.yt?`<a class="yt" href="${e(x.yt)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.5 7.5v9l7.5-4.5z"/></svg>YouTube</a>`:''}</div></article>`).join('');
 trong.hidden=r.length>0;};
 const nut=()=>{loc.innerHTML=[['tat','Tất cả'],...Object.entries(NHOM)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===chon}">${v} <small>${k==='tat'?ds.length:ds.filter(x=>x.nhom===k).length}</small></button>`).join('');};
-loc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;chon=b.dataset.k;nut();ve();});
-tim.addEventListener('input',ve);
+loc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;chon=b.dataset.k;nut();ve();cc.scrollLeft=0;});
+tim.addEventListener('input',()=>{ve();cc.scrollLeft=0;});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.dk button');if(!b)return;const el=document.getElementById(b.dataset.t);el.scrollBy({left:+b.dataset.d*el.clientWidth*0.85,behavior:'smooth'});});
+for(const id of ['ais','cc']){const el=document.getElementById(id);el.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();el.scrollBy({left:(ev.key==='ArrowRight'?1:-1)*el.clientWidth*0.85,behavior:'smooth'});}});el.tabIndex=0;}
 const NHOM_AI={chat:'Trợ lý chat',giong:'Giọng nói',nhac:'Tạo nhạc',anh:'Hình ảnh',video:'Video',slide:'Slide & nghiên cứu',code:'Viết code'};
 const lai=document.getElementById('loc-ai'),ais=document.getElementById('ais');let dsa=[],ca='tat';
 const veA=()=>{const r=dsa.filter(x=>ca==='tat'||x.nhom===ca);ais.innerHTML=r.map(x=>`<article class="ai"><div class="ai-dau"><span class="ai-logo" style="background:${e(x.mau)}">${x.logo?`<img src="logo/${e(x.logo)}.svg" alt="" width="34" height="34" loading="lazy" onerror="this.remove()">`:''}<b>${e(x.ten[0])}</b></span><div><h3>${e(x.ten)}</h3><small>${e(x.hang)} · ${e(NHOM_AI[x.nhom]||'')}</small></div></div>${x.aff?'<span class="aff">Link tiếp thị</span>':''}${x.mh?`<p class="ai-mh">Mô hình chính: ${e(x.mh)}</p>`:''}<ul>${x.diem.map(d=>`<li>${e(d)}</li>`).join('')}</ul><p class="ai-hop"><b>Hợp với:</b> ${e(x.hop)}</p><p class="ai-gia">${e(x.gia)}</p><a class="ai-lk${x.aff?' mua':''}" href="${e(x.link)}" rel="${x.aff?'sponsored noopener':'noopener'}">${x.aff?'Dùng thử qua link Tool Xịn ↗':'Dùng thử ↗'}</a></article>`).join('');};
 const nutA=()=>{lai.innerHTML=[['tat','Tất cả'],...Object.entries(NHOM_AI)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===ca}">${v} <small>${k==='tat'?dsa.length:dsa.filter(x=>x.nhom===k).length}</small></button>`).join('');};
-lai.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;ca=b.dataset.k;nutA();veA();});
+lai.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;ca=b.dataset.k;nutA();veA();ais.scrollLeft=0;});
 fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{dsa=d;nutA();veA();}).catch(()=>{ais.textContent='Không tải được danh sách AI, bạn thử tải lại trang.';});
 fetch('cong-cu.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ds=d.sort((a,b)=>b.ngay.localeCompare(a.ngay));nut();ve();}).catch(()=>{trong.hidden=false;document.getElementById('trong-chu').textContent='Không tải được danh sách, bạn thử tải lại trang.';});
 }
