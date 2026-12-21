@@ -1,389 +1,558 @@
 [
-{
-"ten": "ChatGPT",
-"hang": "OpenAI",
-"mau": "#10a37f",
-"nhom": "chat",
-"mh": "GPT-6.2 Sol, GPT-6.2 Astra",
-"diem": [
-"Làm được đủ thứ: chat, tạo ảnh, nói chuyện bằng giọng, nghiên cứu sâu",
-"Bản 6.3 Astra đang ra mắt, phân tích được cả video và âm thanh"
-],
-"hop": "Việc hằng ngày, viết lách, làm ảnh",
-"gia": "Miễn phí · Go $8 · Plus $20/tháng",
-"link": "https://chatgpt.com",
-"dom": "chatgpt.com",
-"logo": "openai"
-},
-{
-"ten": "Claude",
-"hang": "Anthropic",
-"mau": "#d97757",
-"nhom": "chat",
-"mh": "Claude Fable 5.2, Opus 5.5, Sonnet 5.5",
-"diem": [
-"Viết code trong dự án thật rất mạnh, có sẵn Claude Code",
-"Văn viết tự nhiên, giữ mạch tốt cho dự án dài"
-],
-"hop": "Lập trình, viết bài, dự án dài nhiều bước",
-"gia": "Miễn phí · Pro $20 · Max từ $100/tháng",
-"link": "https://claude.ai",
-"dom": "claude.ai",
-"logo": "claude"
-},
-{
-"ten": "Gemini",
-"hang": "Google",
-"mau": "#4285f4",
-"nhom": "chat",
-"mh": "Gemini 4 Neon, Gemini 4 Carbon",
-"diem": [
-"Đọc tài liệu rất dài (tới 1 triệu token), trả lời nhanh",
-"Gắn sẵn với Gmail, Drive, Docs và các app Google"
-],
-"hop": "Người dùng Google, nghiên cứu",
-"gia": "Miễn phí · AI Plus $4.99 · Pro $19.99/tháng",
-"link": "https://gemini.google.com",
-"dom": "gemini.google.com",
-"logo": "gemini"
-},
-{
-"ten": "Grok",
-"hang": "xAI",
-"mau": "#111111",
-"nhom": "chat",
-"mh": "Grok 4.7",
-"diem": [
-"Đọc được tin đang nóng trên X theo thời gian thực",
-"Có giọng nói, tạo ảnh và video"
-],
-"hop": "Người dùng X, theo dõi tin nóng",
-"gia": "Miễn phí · gói X Plus từ $8/tháng",
-"link": "https://grok.com",
-"dom": "grok.com",
-"logo": "grok"
-},
-{
-"ten": "DeepSeek",
-"hang": "DeepSeek",
-"mau": "#4d6bfe",
-"nhom": "chat",
-"mh": "DeepSeek V4.1 Flash (mã nguồn mở)",
-"diem": [
-"API rẻ nhất trong nhóm, tải mô hình về chạy riêng được",
-"Hợp với agent và tự động hóa"
-],
-"hop": "Lập trình viên cần tiết kiệm",
-"gia": "Web và app miễn phí · API từ $0.30/1 triệu token",
-"link": "https://chat.deepseek.com",
-"dom": "deepseek.com",
-"logo": "deepseek"
-},
-{
-"ten": "Mistral",
-"hang": "Mistral AI (Pháp)",
-"mau": "#fa520f",
-"nhom": "chat",
-"mh": "Mistral Medium 3.5 (mô hình mở)",
-"diem": [
-"Công ty châu Âu, mô hình mở",
-"Có tạo ảnh, giọng nói, nghiên cứu sâu"
-],
-"hop": "Ai cần mô hình mở",
-"gia": "Miễn phí · Pro $14.99/tháng",
-"link": "https://mistral.ai",
-"dom": "mistral.ai",
-"logo": "mistral"
-},
-{
-"ten": "ElevenLabs",
-"hang": "ElevenLabs",
-"mau": "#000000",
-"nhom": "giong",
-"mh": "",
-"diem": [
-"Đọc văn bản thành giọng rất tự nhiên, có tiếng Việt",
-"Nhân bản giọng, lồng tiếng video sang ngôn ngữ khác, tạo hiệu ứng âm thanh"
-],
-"hop": "Làm video, podcast, sách nói, lồng tiếng",
-"gia": "Có gói miễn phí để thử",
-"link": "https://try.elevenlabs.io/802ubxvjlld0",
-"aff": true,
-"dom": "elevenlabs.io",
-"logo": "elevenlabs"
-},
-{
-"ten": "Fish Audio",
-"hang": "Fish Audio",
-"mau": "#1f6feb",
-"nhom": "giong",
-"mh": "",
-"diem": [
-"Đọc văn bản thành giọng, nhân bản giọng từ vài giây mẫu",
-"Kho giọng có sẵn do cộng đồng chia sẻ"
-],
-"hop": "Lồng tiếng video ngắn, thử nhiều giọng",
-"gia": "Có gói miễn phí để thử",
-"link": "https://fish.audio",
-"logo": "fishaudio"
-},
-{
-"ten": "Suno",
-"hang": "Suno",
-"mau": "#f5a623",
-"nhom": "nhac",
-"mh": "",
-"diem": [
-"Viết lời hoặc mô tả, AI làm cả bài hát có giọng hát",
-"Làm được nhạc nền không lời cho video"
-],
-"hop": "Làm nhạc cho video, nhạc vui",
-"gia": "Có gói miễn phí để thử",
-"link": "https://suno.com",
-"dom": "suno.com",
-"logo": "suno"
-},
-{
-"ten": "Udio",
-"hang": "Udio",
-"mau": "#e2346b",
-"nhom": "nhac",
-"mh": "",
-"diem": [
-"Tạo bài hát từ mô tả, chất âm rõ",
-"Nối dài, chỉnh từng đoạn của bài"
-],
-"hop": "Làm nhạc thử ý tưởng, nhạc nền",
-"gia": "Có gói miễn phí để thử",
-"link": "https://www.udio.com",
-"logo": "udio"
-},
-{
-"ten": "Midjourney",
-"hang": "Midjourney",
-"mau": "#1b1b1f",
-"nhom": "anh",
-"mh": "",
-"diem": [
-"Ảnh nghệ thuật đẹp, giàu chi tiết từ một câu mô tả",
-"Nhiều phong cách, chỉnh sửa và mở rộng ảnh"
-],
-"hop": "Ảnh bìa, minh họa, ý tưởng thiết kế",
-"gia": "Trả phí theo tháng",
-"link": "https://www.midjourney.com",
-"dom": "midjourney.com",
-"logo": "midjourney"
-},
-{
-"ten": "Ideogram",
-"hang": "Ideogram",
-"mau": "#111111",
-"nhom": "anh",
-"mh": "",
-"diem": [
-"Viết chữ trong ảnh rất chuẩn, hợp làm poster, logo",
-"Có sẵn nhiều kiểu thiết kế"
-],
-"hop": "Ảnh có chữ, poster, ảnh bìa",
-"gia": "Có gói miễn phí để thử",
-"link": "https://ideogram.ai",
-"logo": "ideogram"
-},
-{
-"ten": "FLUX",
-"hang": "Black Forest Labs",
-"mau": "#111111",
-"nhom": "anh",
-"mh": "",
-"diem": [
-"Mô hình tạo ảnh chân thực, có bản mở tải về chạy được",
-"Nhiều app tạo ảnh khác dùng FLUX bên trong"
-],
-"hop": "Ảnh chân thực, người làm app ảnh",
-"gia": "Tùy nơi dùng, có bản mở miễn phí",
-"link": "https://bfl.ai",
-"logo": "flux"
-},
-{
-"ten": "Recraft",
-"hang": "Recraft",
-"mau": "#111111",
-"nhom": "anh",
-"mh": "",
-"diem": [
-"Tạo ảnh vector, icon, logo chỉnh sửa được",
-"Giữ đồng bộ phong cách cho cả bộ hình"
-],
-"hop": "Thiết kế thương hiệu, icon, minh họa",
-"gia": "Có gói miễn phí để thử",
-"link": "https://www.recraft.ai",
-"logo": "recraft"
-},
-{
-"ten": "Krea",
-"hang": "Krea",
-"mau": "#111111",
-"nhom": "anh",
-"mh": "",
-"diem": [
-"Vẽ phác thảo, AI vẽ lại thành ảnh ngay lập tức",
-"Làm nét, phóng to ảnh, tạo video ngắn"
-],
-"hop": "Lên ý tưởng nhanh, nâng chất ảnh",
-"gia": "Có gói miễn phí để thử",
-"link": "https://www.krea.ai",
-"logo": "krea"
-},
-{
-"ten": "Runway",
-"hang": "Runway",
-"mau": "#6b46ff",
-"nhom": "video",
-"mh": "",
-"diem": [
-"Tạo video từ chữ hoặc từ ảnh",
-"Bộ công cụ chỉnh video bằng AI"
-],
-"hop": "Làm cảnh quay, video sáng tạo",
-"gia": "Có tín dụng miễn phí để thử",
-"link": "https://runwayml.com",
-"dom": "runwayml.com",
-"logo": "runway"
-},
-{
-"ten": "HeyGen",
-"hang": "HeyGen",
-"mau": "#7559ff",
-"nhom": "video",
-"mh": "",
-"diem": [
-"Avatar AI đứng nói theo kịch bản",
-"Dịch video và lồng tiếng sang ngôn ngữ khác, khớp khẩu hình"
-],
-"hop": "Video giới thiệu, đào tạo, bán hàng",
-"gia": "Có gói miễn phí để thử",
-"link": "https://www.heygen.com",
-"dom": "heygen.com"
-},
-{
-"ten": "Kling",
-"hang": "Kuaishou",
-"mau": "#00c27a",
-"nhom": "video",
-"mh": "",
-"diem": [
-"Tạo video từ chữ hoặc ảnh, chuyển động khá thật",
-"Làm được cảnh người, động vật, sản phẩm"
-],
-"hop": "Video quảng cáo, cảnh quay ngắn",
-"gia": "Có tín dụng miễn phí hằng ngày",
-"link": "https://klingai.com",
-"logo": "kling"
-},
-{
-"ten": "Hailuo",
-"hang": "MiniMax",
-"mau": "#ff4f6e",
-"nhom": "video",
-"mh": "",
-"diem": [
-"Tạo video ngắn từ chữ hoặc ảnh",
-"Cảnh hành động, biểu cảm mượt"
-],
-"hop": "Clip ngắn mạng xã hội",
-"gia": "Có tín dụng miễn phí để thử",
-"link": "https://hailuoai.video",
-"logo": "hailuo"
-},
-{
-"ten": "Luma Dream Machine",
-"hang": "Luma AI",
-"mau": "#5b6cff",
-"nhom": "video",
-"mh": "",
-"diem": [
-"Tạo video từ chữ hoặc ảnh, có điều khiển góc máy",
-"Làm cảnh mở đầu, chuyển cảnh đẹp"
-],
-"hop": "Video sáng tạo, cảnh điện ảnh",
-"gia": "Có gói miễn phí để thử",
-"link": "https://lumalabs.ai",
-"logo": "luma"
-},
-{
-"ten": "CapCut",
-"hang": "ByteDance",
-"mau": "#111111",
-"nhom": "video",
-"mh": "",
-"diem": [
-"Chỉnh video trên điện thoại và máy tính, có phụ đề tự động",
-"Nhiều hiệu ứng AI: xóa nền, đọc chữ thành giọng"
-],
-"hop": "Dựng video TikTok, Reels nhanh",
-"gia": "Miễn phí, có gói Pro",
-"link": "https://www.capcut.com",
-"logo": "capcut"
-},
-{
-"ten": "Gamma",
-"hang": "Gamma",
-"mau": "#7b5cff",
-"nhom": "slide",
-"mh": "",
-"diem": [
-"Gõ một câu, ra bộ slide hoặc trang web có bố cục sẵn",
-"Sửa nội dung bằng cách nói với AI"
-],
-"hop": "Thuyết trình, báo cáo, trang giới thiệu nhanh",
-"gia": "Có gói miễn phí để thử",
-"link": "https://gamma.app",
-"dom": "gamma.app"
-},
-{
-"ten": "NotebookLM",
-"hang": "Google",
-"mau": "#111111",
-"nhom": "slide",
-"mh": "",
-"diem": [
-"Đưa tài liệu vào, AI tóm tắt và trả lời có trích nguồn",
-"Biến tài liệu thành podcast tóm tắt để nghe"
-],
-"hop": "Học, nghiên cứu, đọc tài liệu dài",
-"gia": "Miễn phí",
-"link": "https://notebooklm.google.com",
-"logo": "notebooklm"
-},
-{
-"ten": "Perplexity",
-"hang": "Perplexity",
-"mau": "#20808d",
-"nhom": "slide",
-"mh": "",
-"diem": [
-"Tìm kiếm bằng AI, câu trả lời kèm link nguồn",
-"Hợp để tra nhanh tin mới"
-],
-"hop": "Tra cứu, tìm thông tin có nguồn",
-"gia": "Miễn phí · có gói Pro",
-"link": "https://www.perplexity.ai",
-"logo": "perplexity"
-},
-{
-"ten": "Cursor",
-"hang": "Anysphere",
-"mau": "#000000",
-"nhom": "code",
-"mh": "",
-"diem": [
-"Trình soạn code có AI viết, sửa, giải thích code ngay trong dự án",
-"Chọn được nhiều mô hình AI khác nhau"
-],
-"hop": "Lập trình viên muốn AI ngay trong trình soạn code",
-"gia": "Có gói miễn phí để thử",
-"link": "https://cursor.com",
-"dom": "cursor.com",
-"logo": "cursor"
-}
+  {
+    "ten": "ChatGPT",
+    "hang": "OpenAI",
+    "mau": "#10a37f",
+    "nhom": "chat",
+    "mh": "",
+    "diem": [
+      "Viết, tóm tắt, hỏi đáp và xử lý tài liệu."
+    ],
+    "hop": "Công việc hằng ngày.",
+    "gia": "",
+    "link": "https://chatgpt.com",
+    "dom": "chatgpt.com",
+    "logo": "openai",
+    "nguon": "https://chatgpt.com/pricing"
+  },
+  {
+    "ten": "Claude",
+    "hang": "Anthropic",
+    "mau": "#d97757",
+    "nhom": "chat",
+    "mh": "",
+    "diem": [
+      "Đọc tài liệu dài và biên tập văn bản."
+    ],
+    "hop": "Báo cáo, bài viết.",
+    "gia": "",
+    "link": "https://claude.ai",
+    "dom": "claude.ai",
+    "logo": "claude",
+    "nguon": "https://claude.com/pricing"
+  },
+  {
+    "ten": "Gemini",
+    "hang": "Google",
+    "mau": "#4285f4",
+    "nhom": "chat",
+    "mh": "",
+    "diem": [
+      "Hỏi đáp và làm việc với văn bản hoặc hình ảnh."
+    ],
+    "hop": "Người dùng hệ sinh thái Google.",
+    "gia": "",
+    "link": "https://gemini.google.com",
+    "dom": "gemini.google.com",
+    "logo": "gemini",
+    "nguon": "https://one.google.com/intl/vi/about/google-ai-plans/"
+  },
+  {
+    "ten": "Grok",
+    "hang": "xAI",
+    "mau": "#111111",
+    "nhom": "chat",
+    "mh": "",
+    "diem": [
+      "Hỏi đáp, tra cứu web và chủ đề trên X."
+    ],
+    "hop": "Theo dõi chủ đề, tự đối chiếu nguồn.",
+    "gia": "",
+    "link": "https://grok.com",
+    "dom": "grok.com",
+    "logo": "grok",
+    "nguon": "https://grok.com/pricing"
+  },
+  {
+    "ten": "DeepSeek",
+    "hang": "DeepSeek",
+    "mau": "#4d6bfe",
+    "nhom": "chat",
+    "mh": "",
+    "diem": [
+      "Hỏi đáp, lập luận và viết code."
+    ],
+    "hop": "Dùng trợ lý hoặc tìm mô hình để tích hợp.",
+    "gia": "",
+    "link": "https://chat.deepseek.com",
+    "dom": "deepseek.com",
+    "logo": "deepseek",
+    "nguon": "https://api-docs.deepseek.com/"
+  },
+  {
+    "ten": "Mistral",
+    "hang": "Mistral AI (Pháp)",
+    "mau": "#fa520f",
+    "nhom": "chat",
+    "mh": "",
+    "diem": [
+      "Trao đổi, viết và tóm tắt trong Le Chat."
+    ],
+    "hop": "Người cần trợ lý hoặc mô hình cho dự án.",
+    "gia": "",
+    "link": "https://mistral.ai",
+    "dom": "mistral.ai",
+    "logo": "mistral",
+    "nguon": "https://mistral.ai"
+  },
+  {
+    "ten": "ElevenLabs",
+    "hang": "ElevenLabs",
+    "mau": "#000000",
+    "nhom": "giong",
+    "mh": "",
+    "diem": [
+      "Tạo lời dẫn AI và lồng tiếng qua web."
+    ],
+    "hop": "Video, podcast; kiểm tra quyền dùng giọng.",
+    "gia": "",
+    "link": "https://try.elevenlabs.io/802ubxvjlld0",
+    "aff": true,
+    "dom": "elevenlabs.io",
+    "logo": "elevenlabs",
+    "nguon": "https://elevenlabs.io/pricing"
+  },
+  {
+    "ten": "Fish Audio",
+    "hang": "Fish Audio",
+    "mau": "#1f6feb",
+    "nhom": "giong",
+    "mh": "",
+    "diem": [
+      "Tạo giọng đọc và chọn giọng trong thư viện."
+    ],
+    "hop": "Lồng tiếng; chỉ dùng mẫu giọng được phép.",
+    "gia": "",
+    "link": "https://fish.audio",
+    "logo": "fishaudio",
+    "nguon": "https://fish.audio"
+  },
+  {
+    "ten": "Suno",
+    "hang": "Suno",
+    "mau": "#f5a623",
+    "nhom": "nhac",
+    "mh": "",
+    "diem": [
+      "Tạo bài hát hoặc nhạc không lời từ mô tả."
+    ],
+    "hop": "Phác nhạc; kiểm tra quyền trước khi đăng.",
+    "gia": "",
+    "link": "https://suno.com",
+    "dom": "suno.com",
+    "logo": "suno",
+    "nguon": "https://suno.com"
+  },
+  {
+    "ten": "Udio",
+    "hang": "Udio",
+    "mau": "#e2346b",
+    "nhom": "nhac",
+    "mh": "",
+    "diem": [
+      "Tạo nhạc từ mô tả và thử biến thể."
+    ],
+    "hop": "Kiểm tra quyền sử dụng và tùy chọn tải xuống.",
+    "gia": "",
+    "link": "https://www.udio.com",
+    "logo": "udio",
+    "nguon": "https://www.udio.com"
+  },
+  {
+    "ten": "Midjourney",
+    "hang": "Midjourney",
+    "mau": "#1b1b1f",
+    "nhom": "anh",
+    "mh": "",
+    "diem": [
+      "Tạo ảnh ý tưởng và hình minh họa."
+    ],
+    "hop": "Concept, ảnh bìa và ảnh nghệ thuật.",
+    "gia": "",
+    "link": "https://www.midjourney.com",
+    "dom": "midjourney.com",
+    "logo": "midjourney",
+    "nguon": "https://www.midjourney.com"
+  },
+  {
+    "ten": "Ideogram",
+    "hang": "Ideogram",
+    "mau": "#111111",
+    "nhom": "anh",
+    "mh": "",
+    "diem": [
+      "Tạo ảnh có chữ cho poster và bố cục đơn giản."
+    ],
+    "hop": "Thumbnail; kiểm lại chữ tiếng Việt.",
+    "gia": "",
+    "link": "https://ideogram.ai",
+    "logo": "ideogram",
+    "nguon": "https://ideogram.ai"
+  },
+  {
+    "ten": "FLUX",
+    "hang": "Black Forest Labs",
+    "mau": "#111111",
+    "nhom": "anh",
+    "mh": "",
+    "diem": [
+      "Dòng mô hình tạo và chỉnh ảnh của Black Forest Labs."
+    ],
+    "hop": "Tạo ảnh hoặc tích hợp mô hình.",
+    "gia": "",
+    "link": "https://bfl.ai",
+    "logo": "flux",
+    "nguon": "https://bfl.ai"
+  },
+  {
+    "ten": "Recraft",
+    "hang": "Recraft",
+    "mau": "#111111",
+    "nhom": "anh",
+    "mh": "",
+    "diem": [
+      "Tạo đồ họa và bộ biểu tượng theo phong cách nhất quán."
+    ],
+    "hop": "Icon, minh họa và ảnh thương hiệu.",
+    "gia": "",
+    "link": "https://www.recraft.ai",
+    "logo": "recraft",
+    "nguon": "https://www.recraft.ai"
+  },
+  {
+    "ten": "Krea",
+    "hang": "Krea",
+    "mau": "#111111",
+    "nhom": "anh",
+    "mh": "",
+    "diem": [
+      "Phác ý tưởng hình ảnh, thử biến thể và làm nét."
+    ],
+    "hop": "Thử nhiều phương án hình ảnh.",
+    "gia": "",
+    "link": "https://www.krea.ai",
+    "logo": "krea",
+    "nguon": "https://www.krea.ai"
+  },
+  {
+    "ten": "Runway",
+    "hang": "Runway",
+    "mau": "#6b46ff",
+    "nhom": "video",
+    "mh": "",
+    "diem": [
+      "Tạo và chỉnh cảnh video từ mô tả hoặc ảnh."
+    ],
+    "hop": "Cảnh minh họa và quảng cáo ngắn.",
+    "gia": "",
+    "link": "https://runwayml.com",
+    "dom": "runwayml.com",
+    "logo": "runway",
+    "nguon": "https://runwayml.com"
+  },
+  {
+    "ten": "HeyGen",
+    "hang": "HeyGen",
+    "mau": "#7559ff",
+    "nhom": "video",
+    "mh": "",
+    "diem": [
+      "Làm video người dẫn ảo và lồng tiếng đa ngôn ngữ."
+    ],
+    "hop": "Video đào tạo và giới thiệu.",
+    "gia": "",
+    "link": "https://www.heygen.com",
+    "dom": "heygen.com",
+    "nguon": "https://www.heygen.com",
+    "logo": "heygen",
+    "ext": "png"
+  },
+  {
+    "ten": "Kling",
+    "hang": "Kuaishou",
+    "mau": "#00c27a",
+    "nhom": "video",
+    "mh": "",
+    "diem": [
+      "Tạo chuyển động từ văn bản hoặc ảnh."
+    ],
+    "hop": "Clip ngắn và thử cảnh quảng cáo.",
+    "gia": "",
+    "link": "https://klingai.com",
+    "logo": "kling",
+    "nguon": "https://klingai.com"
+  },
+  {
+    "ten": "Hailuo",
+    "hang": "MiniMax",
+    "mau": "#ff4f6e",
+    "nhom": "video",
+    "mh": "",
+    "diem": [
+      "Tạo clip ngắn từ lời nhắc hoặc ảnh."
+    ],
+    "hop": "Video mạng xã hội và đoạn minh họa.",
+    "gia": "",
+    "link": "https://hailuoai.video",
+    "logo": "hailuo",
+    "nguon": "https://hailuoai.video"
+  },
+  {
+    "ten": "Luma Dream Machine",
+    "hang": "Luma AI",
+    "mau": "#5b6cff",
+    "nhom": "video",
+    "mh": "",
+    "diem": [
+      "Tạo cảnh video từ mô tả hoặc ảnh tham chiếu."
+    ],
+    "hop": "Thử bối cảnh và chuyển động máy quay.",
+    "gia": "",
+    "link": "https://lumalabs.ai",
+    "logo": "luma",
+    "nguon": "https://lumalabs.ai"
+  },
+  {
+    "ten": "CapCut",
+    "hang": "ByteDance",
+    "mau": "#111111",
+    "nhom": "video",
+    "mh": "",
+    "diem": [
+      "Cắt ghép, thêm phụ đề và chỉnh âm thanh."
+    ],
+    "hop": "Hoàn thiện clip dọc.",
+    "gia": "",
+    "link": "https://www.capcut.com",
+    "logo": "capcut",
+    "nguon": "https://www.capcut.com"
+  },
+  {
+    "ten": "Gamma",
+    "hang": "Gamma",
+    "mau": "#7b5cff",
+    "nhom": "slide",
+    "mh": "",
+    "diem": [
+      "Biến dàn ý thành slide, tài liệu hoặc trang web."
+    ],
+    "hop": "Thuyết trình và giới thiệu.",
+    "gia": "",
+    "link": "https://gamma.app",
+    "dom": "gamma.app",
+    "nguon": "https://gamma.app/pricing",
+    "logo": "gamma",
+    "ext": "png"
+  },
+  {
+    "ten": "NotebookLM",
+    "hang": "Google",
+    "mau": "#111111",
+    "nhom": "slide",
+    "mh": "",
+    "diem": [
+      "Hỏi đáp trên bộ tài liệu đã đưa vào, có trích dẫn."
+    ],
+    "hop": "Đọc, học và tổng hợp nguồn.",
+    "gia": "",
+    "link": "https://notebooklm.google.com",
+    "logo": "notebooklm",
+    "nguon": "https://notebooklm.google.com"
+  },
+  {
+    "ten": "Perplexity",
+    "hang": "Perplexity",
+    "mau": "#20808d",
+    "nhom": "slide",
+    "mh": "",
+    "diem": [
+      "Tìm câu trả lời có đường dẫn tới các nguồn."
+    ],
+    "hop": "Tra cứu và kiểm tra thông tin chéo.",
+    "gia": "",
+    "link": "https://www.perplexity.ai",
+    "logo": "perplexity",
+    "nguon": "https://www.perplexity.ai"
+  },
+  {
+    "ten": "Grok Build (trước đây là Cursor)",
+    "hang": "Grok Build",
+    "mau": "#000000",
+    "nhom": "code",
+    "mh": "",
+    "diem": [
+      "Trình soạn code Cursor nay mang tên Grok Build."
+    ],
+    "hop": "Sửa code trong dự án bằng trợ lý.",
+    "gia": "",
+    "link": "https://grok.com/news/cursor-is-now-grok-build",
+    "dom": "cursor.com",
+    "logo": "grok",
+    "nguon": "https://grok.com/news/cursor-is-now-grok-build"
+  },
+  {
+    "ten": "Codex",
+    "hang": "OpenAI",
+    "nhom": "code",
+    "logo": "openai",
+    "link": "https://openai.com/codex/",
+    "nguon": "https://openai.com/codex/",
+    "diem": [
+      "Đọc dự án, chỉnh mã và chạy kiểm thử khi được cấp quyền."
+    ],
+    "hop": "Giao việc lập trình trọn vẹn.",
+    "vn": false,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": ""
+  },
+  {
+    "ten": "Claude Code",
+    "hang": "Anthropic",
+    "nhom": "code",
+    "logo": "claude",
+    "link": "https://code.claude.com/docs/en/overview",
+    "nguon": "https://code.claude.com/docs/en/overview",
+    "diem": [
+      "Đọc dự án, sửa tệp và chạy lệnh theo quyền được cấp."
+    ],
+    "hop": "Sửa dự án nhiều bước bằng terminal hoặc trình soạn thảo.",
+    "vn": false,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": ""
+  },
+  {
+    "ten": "Google Flow",
+    "hang": "Google Labs",
+    "nhom": "video",
+    "logo": "google-flow",
+    "link": "https://labs.google/fx/tools/flow",
+    "nguon": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+    "diem": [
+      "Tạo cảnh video; trợ lý nhiều cảnh đang xem trước cho tài khoản đủ điều kiện."
+    ],
+    "hop": "Phác cảnh, trước khi dựng và hoàn thiện.",
+    "vn": false,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": "",
+    "ext": "png"
+  },
+  {
+    "ten": "VieNeu-TTS",
+    "hang": "VieNeu",
+    "nhom": "giong",
+    "logo": "vieneu",
+    "link": "https://docs.vieneu.io/vi/docs",
+    "nguon": "https://github.com/pnnbao97/VieNeu-TTS",
+    "diem": [
+      "Tạo giọng đọc tiếng Việt trên máy, không cần API đám mây."
+    ],
+    "hop": "Lời bình tiếng Việt; kiểm tra quyền dùng giọng.",
+    "vn": true,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": ""
+  },
+  {
+    "ten": "Viettel AI · Giọng nói",
+    "hang": "Viettel AI",
+    "nhom": "giong",
+    "logo": "viettel",
+    "link": "https://viettelai.vn/chuyen-giong-noi",
+    "nguon": "https://viettelai.vn/chuyen-giong-noi",
+    "diem": [
+      "Chuyển văn bản tiếng Việt thành âm thanh."
+    ],
+    "hop": "Lời đọc và tích hợp giọng nói.",
+    "vn": true,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": "",
+    "ext": "png"
+  },
+  {
+    "ten": "FPT AI Voice Maker",
+    "hang": "FPT.AI",
+    "nhom": "giong",
+    "logo": "fpt",
+    "link": "https://voicemaker.fpt.ai/",
+    "nguon": "https://fpt.ai/vi/san-pham/fpt-voice-maker-vi/",
+    "diem": [
+      "Tạo giọng đọc nhiều vùng miền qua web."
+    ],
+    "hop": "Lời thuyết minh, sách nói và video.",
+    "vn": true,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": "",
+    "ext": "png"
+  },
+  {
+    "ten": "Vbee AIVoice",
+    "hang": "Vbee",
+    "nhom": "giong",
+    "logo": "vbee",
+    "link": "https://vbee.vn/",
+    "nguon": "https://help.vbee.vn/docs/gioi-thieu",
+    "diem": [
+      "Tạo lời đọc tiếng Việt qua web."
+    ],
+    "hop": "Video, podcast và sách nói.",
+    "vn": true,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": "",
+    "ext": "png"
+  },
+  {
+    "ten": "PhoGPT",
+    "hang": "VinAI Research",
+    "nhom": "chat",
+    "logo": "vinai",
+    "link": "https://github.com/VinAIResearch/PhoGPT",
+    "nguon": "https://github.com/VinAIResearch/PhoGPT",
+    "diem": [
+      "Mô hình tiếng Việt tự triển khai."
+    ],
+    "hop": "Nhà phát triển; không phải ứng dụng cài sẵn.",
+    "vn": true,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": ""
+  },
+  {
+    "ten": "FPT.AI Reader",
+    "hang": "FPT.AI",
+    "nhom": "slide",
+    "logo": "fpt",
+    "link": "https://docs.fpt.ai/docs/vi/vision/documentation/reader-guide/",
+    "nguon": "https://docs.fpt.ai/docs/vi/vision/documentation/reader-guide/",
+    "diem": [
+      "Nhận dạng chữ và trích trường dữ liệu từ ảnh tài liệu."
+    ],
+    "hop": "Số hóa tài liệu và biểu mẫu.",
+    "vn": true,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": "",
+    "ext": "png"
+  },
+  {
+    "ten": "Kiki Auto",
+    "hang": "Zalo AI",
+    "nhom": "tienich",
+    "logo": "kiki",
+    "link": "https://kiki.zalo.ai/articles/huong-dan-cai-dat-kiki-auto-trong-mot-not-nhac",
+    "nguon": "https://kiki.zalo.ai/articles/huong-dan-cai-dat-kiki-auto-trong-mot-not-nhac",
+    "diem": [
+      "Điều khiển tiện ích ô tô bằng tiếng Việt trên thiết bị hỗ trợ."
+    ],
+    "hop": "Trợ lý trong xe, không phải ứng dụng tạo lời đọc.",
+    "vn": true,
+    "mau": "#26476c",
+    "gia": "",
+    "mh": ""
+  }
 ]
