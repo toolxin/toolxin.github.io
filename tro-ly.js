@@ -212,7 +212,7 @@
   (function napBip() {
     var me = document.currentScript || document.querySelector('script[src*="tro-ly.js"]');
     var sc = document.createElement("script");
-    sc.src = (me && me.src ? me.src.replace(/tro-ly\.js.*$/, "") : "") + "bip-song.js?v=3";
+    sc.src = (me && me.src ? me.src.replace(/tro-ly\.js.*$/, "") : "") + "bip-song.js?v=4";
     sc.onload = function () { requestAnimationFrame(veHet); };
     document.head.appendChild(sc);
   })();
