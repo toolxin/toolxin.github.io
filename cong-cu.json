@@ -1,39 +1,156 @@
 [
 {
-"ten": "teardown",
-"nhom": "skill",
-"mota": "Hỏi Claude một cỗ máy chạy thế nào, skill dựng mô hình 3D tháo ra xem được, xuất một file HTML mở không cần mạng.",
-"github": "https://github.com/elvarofficial/teardown",
-"ngay": "2026-12-06",
-"yt": "https://youtube.com/shorts/s--i7B769HA",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715772362708290836"
+"ten": "Immich",
+"nhom": "tienich",
+"mota": "Kho ảnh riêng tại nhà: điện thoại tự sao lưu, tìm ảnh theo khuôn mặt hoặc bằng chữ.",
+"github": "https://github.com/immich-app/immich",
+"ngay": "2026-12-28",
+"yt": "https://youtube.com/shorts/XfP0dXD1Ue8",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7723638581301923073"
 },
 {
-"ten": "Last30Days",
-"nhom": "skill",
-"mota": "Skill tổng hợp xem dân mạng nói gì về một chủ đề trong 30 ngày qua.",
-"github": "https://github.com/mvanhorn/last30days-skill",
-"ngay": "2026-12-07",
-"yt": "https://youtube.com/shorts/HR1x8da2sUY",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7716077825207454982"
+"ten": "Cinetic",
+"nhom": "video",
+"mota": "Kỹ năng cho agent code: đưa đề bài, nó giúp viết kịch bản và làm chuyển động cho video.",
+"github": "https://github.com/Leonxlnx/cinetic",
+"ngay": "2026-12-27",
+"yt": "https://youtube.com/shorts/x91lHU9j7Jc",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7722872003627257140"
 },
 {
-"ten": "unslop",
-"nhom": "skill",
-"mota": "Skill giúp giao diện do AI làm bớt rập khuôn, nhìn có gu hơn.",
-"github": "https://github.com/heydamir/unslop",
-"ngay": "2026-12-04",
-"yt": "https://youtube.com/shorts/6ub0yK3gMv8",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715458023820676373"
+"ten": "anarlog",
+"nhom": "tienich",
+"mota": "Sổ ghi chú họp mã nguồn mở, nghe âm thanh ngay trên máy, không cần mời bot.",
+"github": "https://github.com/fastrepl/anarlog",
+"ngay": "2026-12-26",
+"yt": "https://youtube.com/shorts/ybUeC6rTjMw",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7722870848067079442"
 },
 {
-"ten": "diagram-design",
+"ten": "openai/plugins",
 "nhom": "skill",
-"mota": "Skill cho AI vẽ sơ đồ đẹp chỉ từ một câu mô tả.",
-"github": "https://github.com/cathrynlavery/diagram-design",
-"ngay": "2026-12-04",
-"yt": "",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715467153700359444"
+"mota": "Kho plugin mẫu cho Codex: cách nối agent với Figma, Notion và các công cụ khác.",
+"github": "https://github.com/openai/plugins",
+"ngay": "2026-12-25",
+"yt": "https://youtube.com/shorts/4k_WEiH-lFw",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7721439845251304756"
+},
+{
+"ten": "claude-code-best-practice",
+"nhom": "skill",
+"mota": "Gom cách dùng Claude Code hay vào một nơi: subagent, skill, hook, MCP, memory.",
+"github": "https://github.com/shanraisshan/claude-code-best-practice",
+"ngay": "2026-12-24",
+"yt": "https://youtube.com/shorts/ERUt5RhaeNI",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7721439640783162625"
+},
+{
+"ten": "Gemini API skills",
+"nhom": "skill",
+"mota": "Bộ skill của Google giúp AI viết code gọi Gemini API đúng cách mới nhất.",
+"github": "https://github.com/google-gemini/gemini-skills",
+"ngay": "2026-12-23",
+"yt": "https://youtube.com/shorts/LFOsFUgomD8",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7721439206597315841"
+},
+{
+"ten": "Hermes Agent",
+"nhom": "skill",
+"mota": "Trợ lý AI nhớ sở thích của bạn và biến việc phức tạp thành skill dùng lại được.",
+"github": "https://github.com/NousResearch/hermes-agent",
+"ngay": "2026-12-22",
+"yt": "https://youtube.com/shorts/Pwt_k51liXY",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7721438931337612596"
+},
+{
+"ten": "Skill của Matt Pocock",
+"nhom": "skill",
+"mota": "Có lệnh /grill-me để AI hỏi kỹ bạn muốn gì trước khi bắt tay làm.",
+"github": "https://github.com/mattpocock/skills",
+"ngay": "2026-12-21",
+"yt": "https://youtube.com/shorts/P3BBHjFRCuE",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7721438598494424372"
+},
+{
+"ten": "Orca",
+"nhom": "skill",
+"mota": "Chạy Claude Code, Codex và các AI viết code khác song song, mỗi con một nhánh riêng.",
+"github": "https://github.com/stablyai/orca",
+"ngay": "2026-12-20",
+"yt": "https://youtube.com/shorts/LGP28PyXwDg",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7721008998173953288"
+},
+{
+"ten": "Context Mode",
+"nhom": "skill",
+"mota": "Plugin cất kết quả lệnh ra ngoài, chỉ đưa AI đoạn cần đọc, đỡ tốn token.",
+"github": "https://github.com/mksglu/context-mode",
+"ngay": "2026-12-19",
+"yt": "https://youtube.com/shorts/HG22dzuKfJI",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7720655014808620340"
+},
+{
+"ten": "Magnitude",
+"nhom": "tienich",
+"mota": "Chạy mô hình AI trên máy thường bằng cách chia ra card đồ họa, RAM và ổ SSD.",
+"github": "https://github.com/magnitudedev/magnitude",
+"ngay": "2026-12-19",
+"yt": "https://youtube.com/shorts/5WGMBHUiCf0",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7720654579523652870"
+},
+{
+"ten": "OpenUI",
+"nhom": "tienich",
+"mota": "AI trả lời bằng giao diện thật như biểu đồ, bảng, biểu mẫu thay vì một bức tường chữ.",
+"github": "https://github.com/thesysdev/openui",
+"ngay": "2026-12-18",
+"yt": "https://youtube.com/shorts/AcJnqXt3rI4",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718625559986703623"
+},
+{
+"ten": "Awesome DESIGN.md",
+"nhom": "anh",
+"mota": "Tệp chữ ghi phong cách các trang web nổi tiếng để AI làm web đẹp hơn.",
+"github": "https://github.com/VoltAgent/awesome-design-md",
+"ngay": "2026-12-17",
+"yt": "https://youtube.com/shorts/GVbT89TVBOo",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718625277579971848"
+},
+{
+"ten": "LangBot",
+"nhom": "tienich",
+"mota": "Đưa trợ lý AI vào Telegram, Discord, Slack, WhatsApp để trả lời nhóm chat thay bạn.",
+"github": "https://github.com/langbot-app/LangBot",
+"ngay": "2026-12-16",
+"yt": "https://youtube.com/shorts/gF4E22cK70c",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718477248755600660"
+},
+{
+"ten": "World Monitor",
+"nhom": "tienich",
+"mota": "Tin tức, thị trường, thời tiết, thiên tai trên một tấm bản đồ cập nhật liên tục.",
+"github": "https://github.com/koala73/worldmonitor",
+"ngay": "2026-12-14",
+"yt": "https://youtube.com/shorts/-a_SesNVG-A",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718476693333232917"
+},
+{
+"ten": "papercraft",
+"nhom": "anh",
+"mota": "AI dựng cả thành phố theo phong cách giấy cắt.",
+"github": "https://github.com/xikhar/papercraft",
+"ngay": "2026-12-13",
+"yt": "https://youtube.com/shorts/Y1YWApfbT98",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718005575799393557"
+},
+{
+"ten": "Unlimited-SVG",
+"nhom": "anh",
+"mota": "Biến ảnh mờ thành hình vector SVG sắc nét. Dự án của Baidu.",
+"github": "https://github.com/baidu/Unlimited-SVG",
+"ngay": "2026-12-13",
+"yt": "https://youtube.com/shorts/WXPkwpg9dVU",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718005817374575892"
 },
 {
 "ten": "chrome-devtools-mcp",
@@ -45,31 +162,22 @@
 "tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718004564334529798"
 },
 {
-"ten": "Orca",
-"nhom": "skill",
-"mota": "Chạy Claude Code, Codex và các AI viết code khác cùng lúc, một mình mà như có cả đội.",
-"github": "",
-"ngay": "2026-12-13",
-"yt": "https://youtube.com/shorts/os1jp7fItJI",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718621099054894354"
+"ten": "Strata",
+"nhom": "tienich",
+"mota": "Thử chạy mô hình AI cỡ lớn trên card đồ họa chỉ 6GB.",
+"github": "https://github.com/Niko1221/Strata",
+"ngay": "2026-12-12",
+"yt": "https://youtube.com/shorts/vc9sbLayXEQ",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718020797612444948"
 },
 {
-"ten": "MoneyPrinterTurbo",
-"nhom": "video",
-"mota": "Gõ một chủ đề, AI tự viết kịch bản, ghép cảnh, lồng tiếng và phụ đề thành video ngắn.",
-"github": "https://github.com/harry0703/MoneyPrinterTurbo",
-"ngay": "2026-12-06",
-"yt": "https://youtube.com/shorts/JDPey6-o2mI",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715774451962350868"
-},
-{
-"ten": "AutoClip",
-"nhom": "video",
-"mota": "Cắt video dài cả tiếng thành các clip ngắn đáng xem nhất.",
-"github": "https://github.com/zhouxiaoka/autoclip",
-"ngay": "2026-12-07",
-"yt": "https://youtube.com/shorts/9osFpeMhAXs",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7716077497057643796"
+"ten": "OpenWorker",
+"nhom": "tienich",
+"mota": "App của Andrew Ng để AI làm việc thay bạn trên máy tính.",
+"github": "https://github.com/andrewyng/openworker",
+"ngay": "2026-12-11",
+"yt": "https://youtube.com/shorts/pkvldsr3yMk",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718020465217768725"
 },
 {
 "ten": "HyperFrames",
@@ -90,22 +198,40 @@
 "tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7716101839229439253"
 },
 {
-"ten": "papercraft",
-"nhom": "anh",
-"mota": "AI dựng cả thành phố theo phong cách giấy cắt.",
-"github": "https://github.com/xikhar/papercraft",
-"ngay": "2026-12-13",
-"yt": "https://youtube.com/shorts/Y1YWApfbT98",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718005575799393557"
+"ten": "Last30Days",
+"nhom": "skill",
+"mota": "Skill tổng hợp xem dân mạng nói gì về một chủ đề trong 30 ngày qua.",
+"github": "https://github.com/mvanhorn/last30days-skill",
+"ngay": "2026-12-07",
+"yt": "https://youtube.com/shorts/HR1x8da2sUY",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7716077825207454982"
 },
 {
-"ten": "Unlimited-SVG",
-"nhom": "anh",
-"mota": "Biến ảnh mờ thành hình vector SVG sắc nét. Dự án của Baidu.",
-"github": "https://github.com/baidu/Unlimited-SVG",
-"ngay": "2026-12-13",
-"yt": "https://youtube.com/shorts/WXPkwpg9dVU",
-"tt": ""
+"ten": "AutoClip",
+"nhom": "video",
+"mota": "Cắt video dài cả tiếng thành các clip ngắn đáng xem nhất.",
+"github": "https://github.com/zhouxiaoka/autoclip",
+"ngay": "2026-12-07",
+"yt": "https://youtube.com/shorts/9osFpeMhAXs",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7716077497057643796"
+},
+{
+"ten": "teardown",
+"nhom": "skill",
+"mota": "Hỏi Claude một cỗ máy chạy thế nào, skill dựng mô hình 3D tháo ra xem được, xuất một file HTML mở không cần mạng.",
+"github": "https://github.com/elvarofficial/teardown",
+"ngay": "2026-12-06",
+"yt": "https://youtube.com/shorts/s--i7B769HA",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715772362708290836"
+},
+{
+"ten": "MoneyPrinterTurbo",
+"nhom": "video",
+"mota": "Gõ một chủ đề, AI tự viết kịch bản, ghép cảnh, lồng tiếng và phụ đề thành video ngắn.",
+"github": "https://github.com/harry0703/MoneyPrinterTurbo",
+"ngay": "2026-12-06",
+"yt": "https://youtube.com/shorts/JDPey6-o2mI",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715774451962350868"
 },
 {
 "ten": "PhoneBox",
@@ -117,31 +243,31 @@
 "tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715769942540438804"
 },
 {
-"ten": "OpenWorker",
-"nhom": "tienich",
-"mota": "App của Andrew Ng để AI làm việc thay bạn trên máy tính.",
-"github": "https://github.com/andrewyng/openworker",
-"ngay": "2026-12-11",
-"yt": "https://youtube.com/shorts/pkvldsr3yMk",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718020465217768725"
-},
-{
-"ten": "Strata",
-"nhom": "tienich",
-"mota": "Thử chạy mô hình AI cỡ lớn trên card đồ họa chỉ 6GB.",
-"github": "https://github.com/Niko1221/Strata",
-"ngay": "2026-12-12",
-"yt": "https://youtube.com/shorts/vc9sbLayXEQ",
-"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7718020797612444948"
-},
-{
 "ten": "rea-video",
 "nhom": "video",
 "mota": "Dán một video triệu view, AI mổ xẻ xem nó quay thật, do AI tạo hay dựng bằng code.",
 "github": "",
-"yt": "",
+"yt": "https://youtube.com/shorts/Q3lIzvVi3z8",
 "tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715586924638981397",
 "ngay": "2026-12-05"
+},
+{
+"ten": "unslop",
+"nhom": "skill",
+"mota": "Skill giúp giao diện do AI làm bớt rập khuôn, nhìn có gu hơn.",
+"github": "https://github.com/heydamir/unslop",
+"ngay": "2026-12-04",
+"yt": "https://youtube.com/shorts/6ub0yK3gMv8",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715458023820676373"
+},
+{
+"ten": "diagram-design",
+"nhom": "skill",
+"mota": "Skill cho AI vẽ sơ đồ đẹp chỉ từ một câu mô tả.",
+"github": "https://github.com/cathrynlavery/diagram-design",
+"ngay": "2026-12-04",
+"yt": "https://youtube.com/shorts/R7Qv9Bhcse8",
+"tt": "https://www.tiktok.com/@nhaminhreviewvn/video/7715467153700359444"
 },
 {
 "ten": "OpenMontage",
